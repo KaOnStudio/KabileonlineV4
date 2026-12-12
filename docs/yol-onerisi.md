@@ -4,7 +4,7 @@ Direktif: KAON-0001. Öneridir; tarih verilmedi, sıra verildi. Her adım bir ö
 
 | Sıra | Belge | Sahibi | Dayandığı | Bitti sayılması için |
 | --- | --- | --- | --- | --- |
-| 0 | İşe alımların etkinleşmesi | `hr` | Patron'un yazma izni | Üç uzman `org/registry.yaml` kaydında |
+| 0 | İşe alımların etkinleşmesi | `hr` | Kadro korumasının düzeltilmesi | Üç uzman `org/registry.yaml` kaydında |
 | 1 | Eski sürüm inceleme raporu ve yeniden verilecek tasarım kararları | `game-design-systems` | Eski depo, Patron'un anlatımı | Her tespit dosyasıyla birlikte; tahminler işaretli |
 | 2 | Tasarım ilkeleri (tek sayfa) | `game-design-systems` | 1, Patron'un yanıtları | Her yeni mekanik bu sayfayla sınanabilir |
 | 3 | Dünya ve üç fraksiyon | `game-design-narrative` | 2 | Her fraksiyonun kimliği, sesi ve motifi belli; gerçek kişiye işaret yok |

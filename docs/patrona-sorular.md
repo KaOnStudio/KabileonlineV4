@@ -8,7 +8,7 @@ Direktif: KAON-0001. İlk sürüm. Eski sürüm incelemesi bitince yeni soru ekl
 
 | # | Soru | Önerim |
 | --- | --- | --- |
-| 1 | HR'ın `.claude/agents/` klasörüne yazmasına izin veriyor musun? Uzmanların tanımları oraya yazılıyor; izin olmadan ekip kurulamıyor. | Evet, yalnızca o klasör için |
+| 1 | Kadro koruması (`.claude/hooks/guard-org-writes.sh`) HR'ı `org/` için istisna tutacak biçimde düzeltilsin mi? Şu an HR'ı da durduruyor; ekip kurulamıyor. (İlk sürümdeki `.claude/agents/` izni sorusunu yanıtladın: tanımlar `org/agents/` altına yazılacak.) | Evet; `org/` yalnızca HR'a açık, `.claude/agents/` herkese kapalı |
 
 ## İncelemeyi iyileştirecek olanlar
 
@@ -38,4 +38,3 @@ Direktif: KAON-0001. İlk sürüm. Eski sürüm incelemesi bitince yeni soru ekl
 
 - **Olası parola sızıntısı.** Eski depoda `version_1.0/piyango.php` dosyasının 5. satırında boş olmayan bir veritabanı parolası alanı var. İçeriğini hiçbir yere yazmadık. Depo herkese açıksa ve parola hâlâ kullanılıyorsa değiştirilmeli.
 - **Eski kodun ve varlıkların hakları belirsiz.** README, oyunun `devana` adlı bir çalışmaya dayandığını ve MIT lisansını söylüyor, ama lisans dosyası depoda yok. `include/flash/music/` altında adı başka bir oyunun müziğini gösteren dosyalar var. Önerim: yeni oyuna eski koddan ve varlıklardan hiçbir şey taşımamak; yalnızca fikirleri taşımak.
-- **Yazma koruması Windows'ta çalışmayabilir.** Uzmanların kadro dosyalarına yazmasını engelleyen `.claude/hooks/guard-org-writes.sh` yalnızca `/` içeren yolları tanıyor. Windows yolları `\` ile gelirse koruma devreye girmeyebilir. Betik okunarak görüldü, denenmedi. Uzmanlar işe başlamadan platform tarafında denenmesi iyi olur.

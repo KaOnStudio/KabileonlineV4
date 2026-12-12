@@ -1,0 +1,33 @@
+# İlk kilometre taşına yol önerisi
+
+Direktif: KAON-0001. Öneridir; tarih verilmedi, sıra verildi. Her adım bir öncekinin kararına dayanır.
+
+| Sıra | Belge | Sahibi | Dayandığı | Bitti sayılması için |
+| --- | --- | --- | --- | --- |
+| 0 | İşe alımların etkinleşmesi | `hr` | Patron'un yazma izni | Üç uzman `org/registry.yaml` kaydında |
+| 1 | Eski sürüm inceleme raporu ve yeniden verilecek tasarım kararları | `game-design-systems` | Eski depo, Patron'un anlatımı | Her tespit dosyasıyla birlikte; tahminler işaretli |
+| 2 | Tasarım ilkeleri (tek sayfa) | `game-design-systems` | 1, Patron'un yanıtları | Her yeni mekanik bu sayfayla sınanabilir |
+| 3 | Dünya ve üç fraksiyon | `game-design-narrative` | 2 | Her fraksiyonun kimliği, sesi ve motifi belli; gerçek kişiye işaret yok |
+| 4 | Oyun kuralları: ekonomi, harita, savaş, üçüncü güç, ittifak | `game-design-systems` | 2, 3 | En az iki farklı strateji ayakta kalıyor; örnek savaş elle hesaplanabiliyor |
+| 5 | Oynanış akışları ve ekran listesi | `game-design-player-experience` | 4 | Olağan bir gün 30-60 dakikaya sığıyor |
+| 6 | Karakterler ve senaryolar | `game-design-narrative` | 3, 4, 5 | Her senaryo var olan bir kuralı ve akışı kullanıyor |
+| 7 | Tutarlılık okuması ve Patron'a sunum | `ceo` | 1-6 | Belgeler birbiriyle çelişmiyor; tek özet var |
+
+## Patron'a gösterilecek iki durak
+
+1. **2. adımdan sonra:** ilkeler yanlışsa en ucuz düzeltme burada yapılır.
+2. **4. adımdan sonra:** savaş ve üçüncü güç oyunun kimliğidir; akış ve senaryo bunların üstüne kurulur.
+
+## En riskli üç konu
+
+- **Üçüncü gücün en iyi oyuncuya göre büyümesi.** Yanlış kurulursa bir oyuncunun başarısı geride kalan herkesi cezalandırır. 4. adımda örneklerle sınanmalı.
+- **Savaşta çok etken.** Yükselti, hava, konum, teçhizat ve duruş hep birlikte okunmaz hâle gelebilir. Oyuncu kaybettiğinde nedenini anlamalı.
+- **Kapsam.** Bu bir hobi projesi. Her belge "ilk sürümde var" ve "sonra" diye ikiye ayrılır.
+
+## İş takibi
+
+Öneri: GitHub Projects. Ücretsizdir ve ürün depolarıyla aynı yerdedir; ikinci bir araç aynı bilgiyi iki yerde tutmak olur. Şirket içi iş kaydı `ledger/` altında kalır, panoda yalnızca belgeler ve ürün işleri görünür.
+
+## Sonrası
+
+Kilometre taşı onaylanınca yazılım mimarisi uzmanı alınır ve teknoloji kararı verilir. Sınır bellidir: orta halli tek bir VPS, abartısız bir mimari.

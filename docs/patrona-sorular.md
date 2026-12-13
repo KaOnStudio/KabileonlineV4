@@ -1,6 +1,6 @@
 # Patron'a sorular
 
-Direktif: KAON-0001; KAON-0003 ve KAON-0004 ile güncellendi.
+Direktif: KAON-0001; KAON-0003, KAON-0004 ve KAON-0005 ile güncellendi.
 
 Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" sütunu yalnızca öneridir; sen yanıtlayana kadar soru açık kalır, öneri karar sayılmaz. Soru numaraları değişmez. Parantezdeki T kodları [fark-analizi.md](fark-analizi.md) içindeki kararlardır.
 
@@ -8,20 +8,36 @@ Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" s�
 
 ### Önce bunlar
 
+Son yönlendirmenden doğanlar (KAON-0005). Hepsi bir arada, özetiyle: [kavram-revizyonu.md](kavram-revizyonu.md#karar-listesi). Parantezdeki S kodu [gerilimler.md](gerilimler.md#patrona-sorular) satırıdır.
+
 | # | Soru | Önerim |
 | --- | --- | --- |
-| 6 | Uyuyan oyuncu nasıl korunsun? İki fikrin de değerlendirildi. (T6) | [uyuyan-oyuncu-onerisi.md](uyuyan-oyuncu-onerisi.md) |
+| Taslak | Hangi dünya: A (Kuytu) mı, B (Yarım Kalan İşler) mi? | B; şartı [tavsiyede](kavram-revizyonu.md#ekibin-tavsiyesi) |
+| 29 | Kralı, servet ve ordu değil, halkının desteği mi belirlesin? (S7) | Evet; para ve ticaret aday yapar, desteği satın alamaz |
+| 31 | Sevilen kral da art arda birkaç dönemden sonra ara versin mi? (S9) | Evet |
+| 34 | Gece herkes için Türkiye'nin gecesi olsun mu? | Evet |
+| 35 | Şehre saldırı iki tam gündüz önceden görünsün mü? | Evet |
+| 36 | Gece kuralını bozan ordusunu, üçüncü güçle kişisel ilişkisini ve varsa tahtını yitirsin mi? | Evet |
+| 37 | Gece pazarı ve gece yapıları: A (teklifini bırak, sabah öğren), B (seyrek, canlı pazar gecesi), C (her gece canlı)? | A; gerekçesi [gece-kurali.md](gece-kurali.md#gece-pazarı-ve-gece-yapıları) |
+
+Kavramı değiştirebilecek 28. soru da (aşağıda) yanıtını bekliyor.
+
+Acele etmeyenler:
+
+| # | Soru | Önerim |
+| --- | --- | --- |
 | 19 | Eski sürümde morali yükselten yapı bir ibadethaneydi. Yeni oyunda gerçek bir inanca bağlı yapı olsun mu? Sunak fikrin bu soruyu öne aldı. (Y4) | Olmasın; moral meydan, çeşme ya da şenlik gibi yöresel bir yerden gelsin |
-| 20 | "Jitsu tarzı bir güç" ile ne düşünmüştün? | [uyuyan-oyuncu-onerisi.md](uyuyan-oyuncu-onerisi.md); tahminimiz savaşta seyrek kullanılan özel bir yetenek |
+| 30 | Taht krala ne versin? (S8) | Söz, saygınlık ve ortak işlerin sırası; üretim ya da savaş üstünlüğü değil |
+| 32 | Üçüncü gücün baskı kurduğu "en güçlü" kim: şehri ve ordusu en büyük olan mı, yanında en çok insan toplayan mı? (S10) | Şehri ve ordusu en büyük olan |
+| 33 | Özel güç oyunda olsun mu, kim taşısın? (S11) | Olsun, seyrek kalsın; general dönerse (17) o taşısın |
 
 ### Onayını bekleyen öneriler
 
-Piyasa araştırmasından sonra çıktı (KAON-0004). Yeni soru değil; "evet" ya da "hayır" yeter.
+Yeni soru değil; "evet" ya da "hayır" yeter.
 
 | Öneri | Ayrıntısı |
 | --- | --- |
-| Dünya için kavram: Kuytu'yu temel al, iki halkın bağını ve savaşma nedenini Uzun Defter'den al | [kavram-taslaklari.md](kavram-taslaklari.md#ekibin-tavsiyesi) |
-| 8. ilkenin sorusu savaşan oyuncuyu da gözetsin; koruma kuralları birikip onun yolunu kapatırsa o kurallar sadeleşsin | [arastirmanin-etkisi.md](arastirmanin-etkisi.md#üç-öneri), 1 |
+| Tasarım ilkelerinin son yönlendirmene uyarlanması; savaşan oyuncuyu da gözeten 8. ilke bunun içinde | [gerilimler.md](gerilimler.md#ilkelere-öneriler) |
 | Olağan günün yarım saate sığan kısa bir hâli olsun | [arastirmanin-etkisi.md](arastirmanin-etkisi.md#üç-öneri), 2 |
 
 ### Yanıtlarından doğan sorular
@@ -60,9 +76,9 @@ Tasarım ilkelerini yanıtlarınla sınarken iki soru daha çıktı:
 
 | # | Soru | Önerim |
 | --- | --- | --- |
-| 10 | İthaf edilen iki fraksiyon için aklında simge, yöre ya da huy var mı? Gerçek ad istemiyoruz; açık depoda da görünmeyecek. Arkadaşının ithaftan haberi ve rızası var mı? (T14) | Yöre seçimi bize kalır; ithafın kime olduğu belgelerde yazılmaz |
+| 10 | İthaf edilen iki fraksiyon için aklında simge, yöre ya da huy var mı? Gerçek ad istemiyoruz; açık depoda da görünmeyecek. (T14) Rıza kısmını yanıtladın: taslaklar tamamlanınca arkadaşına sen ileteceksin. O zamana kadar rıza alınmış saymıyoruz. | Yöre seçimi bize kalır; ithafın kime olduğu belgelerde yazılmaz |
 | 11 | Dünya tümüyle hayal ürünü mü olsun, yoksa yörelerin adı açıkça geçsin mi? | Hayalî dünya, tanınır motifler |
-| 12 | v3 tanıtım sayfasındaki ana fikir (beklenmedik karanlık bir güç, düşen kutsal kale, dağılan krallıklar) bugünkü üçüncü güçle örtüşüyor. Bu çekirdek sürsün mü? | Karanlık güç sürsün; düşen kale ve dağılan krallıklar sürmesin (KAON-0004'te değişti, önceki önerimiz çekirdeğin tümüydü). Kale kalsın dersen [kavram tavsiyemiz](kavram-taslaklari.md#ekibin-tavsiyesi) değişir |
+| 12 | v3 tanıtım sayfasındaki ana fikir: beklenmedik karanlık bir güç, düşen kutsal kale, dağılan krallıklar. Güç kısmını düzelttin: "safi karanlık" değil (yanıt 8). Kalan: düşen kale ve dağılan krallıklar sürsün mü? | Sürmesin; iki yeni taslakta da yok. Sürsün dersen kavram yeniden ele alınır |
 | 13 | İlk sürümde kaç kişi oynayacak: onlarca, yüzlerce, binlerce? Harita ve sunucu buna göre biçimlenir. (T13) | Yüzlerce |
 | 14 | Yalnızca tarayıcı mı? Telefonda tarayıcıdan oynanabilmesi şart mı? | Tarayıcı; telefonda da tam oynanabilir |
 | 15 | Yalnızca Türkçe mi? | İlk sürüm Türkçe |
@@ -80,6 +96,14 @@ Bunlar Patron'un kararıdır (2026-12-13). Tırnak içindekiler kendi sözleridi
 ### 5. Dünya sonsuz mu, sezonluk mu? (T11)
 
 Sonsuz. "Sezon istemiyorum. İnsanların bir son ile değil, hobim kapsamında açık tutabildiğim süre boyunca oyunu oynamaya devam etmelerini istiyorum."
+
+### 6. Uyuyan oyuncu nasıl korunsun? (T6)
+
+KAON-0005'te yanıtlandı.
+
+- Gece, gerçek gecedir: güneşin batımından doğumuna kadar. Amaç, oyuncunun "acaba saldırı alır mıyım" diye düşünmeden ailesiyle birlikte olması.
+- Bu sürede saldırı olmamalı. Yapılabilir, "ama bedeli çok ağır olmalı." Bedeli üçüncü güç uygular.
+- Ekibin kişisel gece sükûneti önerisi bu hâliyle kabul edilmedi. Nasıl işleyeceğine dair yeni önerimiz: [gece-kurali.md](gece-kurali.md) (34-37. sorular).
 
 ### 7. Şehir kaybı olsun mu? (T8)
 
@@ -99,9 +123,29 @@ Olsun, ama zor olsun.
 
 Yalnızca yapay zekânın; oyuncu seçemez. Saf kötülük değildir: bazen iyi oyuncuları, yeni oyuncuları ve düzenli oynayanları ödüllendirir. Üç ırk kendi arasında bir ilişki dinamiği kurar; bu ilişkinin durumu ırktaki tüm oyuncuları etkiler.
 
+KAON-0005'te düzelttin:
+
+- "Safi karanlık istemiyorum." Havası Yüzüklerin Efendisi'ndeki eski zaman elfleri gibidir: orada oldukları bilinir, ama dost sayılmazlar. Bu yalnızca esindir; ad, terim ya da öğe alınmaz.
+- Kendi ülkesi vardır ve "kadim kuralları" denetler; gece kuralı bunlardan biridir.
+- Irk düzeyindeki ilişkinin yanında ikinci bir katman vardır: oyuncunun kendi davranışından doğan kişisel ilişki. Yakındaki yapay zekâ kabilesiyle ilişki "bir yere kadar bireysel" olabilir.
+
 ### 9. Üçüncü gücün baskısı kime? (T15)
 
 Güçlü oyuncuya daha çok. Güçlü oyuncu, oyun bitmiş gibi etrafa saldıramaz; özellikle tedirgin edilir. Etrafında sürekli gözcüler görebilir ve bir yere sefer düzenlerken iki kere düşünür.
+
+KAON-0005'te genişlettin: en güçlüye baskı kurar, ama öteki oyuncuların da stratejilerine katması gereken bir etkendir.
+
+### 20. "Jitsu tarzı bir güç" ile ne düşünmüştün?
+
+"Jitsu", Naruto animesindeki özel güçlerin adıdır. Yalnızca esindir; belgelerde "özel güç" diyoruz. Oyundaki yeri 33. sorudur.
+
+### Taslaklar hakkında yönlendirmen (KAON-0005)
+
+Bir taslak seçmedin, revizyon istedin: "Şu anki taslaklar biraz daha ırk savaşı sadece. O yüzden revize istiyorum."
+
+- **Kabile:** "Biz zaten kabileyiz. O yüzden savaşlar az, insanlar değerli olmalı." Yine de savaşa itilebilir: ortak kaynak alanları ve "dungeon vari bazı yapılar" olabilir.
+- **Ticaret:** Öne çıkmalı. Yalnızca geceleri açılan, bütün ırklarla alım satım yapılabilen bir pazar olabilir.
+- **Kral yarışı:** Irkın içinde de rekabet olmalı; oyuncu ırkının kralı olabilmeli. "Tek oyuncu hiçbir şekilde güç değildir." Aday gücünü yanında toplananlardan, ittifaklardan, ticaretten ve oyun içi paradan alır.
 
 ### 1. İşe alım için yazma izni
 

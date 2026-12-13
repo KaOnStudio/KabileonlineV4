@@ -2,6 +2,8 @@
 
 Direktif: KAON-0003. [Soru 6](patrona-sorular.md) için ekibin önerisi; karar Patron'undur.
 
+> **Yerini [gece-kurali.md](gece-kurali.md) aldı (KAON-0005).** Patron gerçek geceyi seçti; B, kişisel gece sükûneti, bu hâliyle kabul edilmedi. Bu belge kayıt için duruyor.
+
 **Tavsiye: B, kişisel gece sükûneti.** Bedelsizdir, her gün kendiliğinden işler. Sunak, 19. sorunun yanıtına göre, korumanın değil ileride özel bir gücün yeri olabilir.
 
 ## Seçenekler

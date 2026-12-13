@@ -5,7 +5,7 @@ Direktif: KAON-0001, KAON-0003 ile güncellendi. Öneridir; tarih verilmedi, sı
 | Sıra | Belge | Sahibi | Dayandığı | Bitti sayılması için |
 | --- | --- | --- | --- | --- |
 | 1 (bitti) | [Eski sürüm inceleme raporu](eski-surum-inceleme.md) ve [yeniden verilecek tasarım kararları](fark-analizi.md) | `game-design-systems` | Eski depo, Patron'un anlatımı | Her tespit dosyasıyla birlikte; tahminler işaretli |
-| 2 (Patron'un onayında) | [Tasarım ilkeleri](tasarim-ilkeleri.md) (tek sayfa), [uyuyan oyuncu önerisi](uyuyan-oyuncu-onerisi.md), [gerilimler](gerilimler.md) | `game-design-systems` | 1, Patron'un yanıtları | Her yeni mekanik bu sayfayla sınanabilir |
+| 2 (Patron'un onayında) | [Tasarım ilkeleri](tasarim-ilkeleri.md) (tek sayfa), [gece kuralı](gece-kurali.md), [gerilimler](gerilimler.md), [kavram revizyonu](kavram-revizyonu.md) | `game-design-systems` | 1, Patron'un yanıtları | Her yeni mekanik bu sayfayla sınanabilir |
 | 3 | Dünya ve üç fraksiyon | `game-design-narrative` | 2 | Her fraksiyonun kimliği, sesi ve motifi belli; gerçek kişiye işaret yok |
 | 4 | Oyun kuralları: ekonomi, harita, savaş, üçüncü güç, ittifak | `game-design-systems` | 2, 3 | En az iki farklı strateji ayakta kalıyor; örnek savaş elle hesaplanabiliyor |
 | 5 | Oynanış akışları ve ekran listesi | `game-design-player-experience` | 4 | Olağan bir gün 30-60 dakikaya sığıyor |

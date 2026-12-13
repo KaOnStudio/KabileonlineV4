@@ -2,6 +2,8 @@
 
 Direktif: KAON-0004, 2. ve 3. kalem.
 
+> **Yerini [kavram-revizyonu.md](kavram-revizyonu.md) aldı (KAON-0005).** Patron hiçbirini seçmedi, revizyon istedi. Kuytu ile Uzun Defter karışımı oradaki Taslak A'ya dönüştü; tavsiye de orada yenilendi. Kapı ile Anahtar sürdürülmedi. Bu belge kayıt için duruyor; gece, üçüncü güç ve soru göndermeleri eski durumu anlatır.
+
 **Bunlar seçenektir, 3. adım başlamadı.** Patron birini seçebilir, ikisini karıştırabilir ya da hiçbirini beğenmeyebilir. [28. soruya](patrona-sorular.md#karar-bekleyenler) gelecek yanıt üçünü de değiştirebilir.
 
 | | 1. Kapı ile Anahtar | 2. Uzun Defter | 3. Kuytu |

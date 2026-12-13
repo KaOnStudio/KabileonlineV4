@@ -1,6 +1,6 @@
 # Patron'a sorular
 
-Direktif: KAON-0001, KAON-0003 ile güncellendi.
+Direktif: KAON-0001; KAON-0003 ve KAON-0004 ile güncellendi.
 
 Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" sütunu yalnızca öneridir; sen yanıtlayana kadar soru açık kalır, öneri karar sayılmaz. Soru numaraları değişmez. Parantezdeki T kodları [fark-analizi.md](fark-analizi.md) içindeki kararlardır.
 
@@ -12,8 +12,17 @@ Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" s�
 | --- | --- | --- |
 | 6 | Uyuyan oyuncu nasıl korunsun? İki fikrin de değerlendirildi. (T6) | [uyuyan-oyuncu-onerisi.md](uyuyan-oyuncu-onerisi.md) |
 | 19 | Eski sürümde morali yükselten yapı bir ibadethaneydi. Yeni oyunda gerçek bir inanca bağlı yapı olsun mu? Sunak fikrin bu soruyu öne aldı. (Y4) | Olmasın; moral meydan, çeşme ya da şenlik gibi yöresel bir yerden gelsin |
-
 | 20 | "Jitsu tarzı bir güç" ile ne düşünmüştün? | [uyuyan-oyuncu-onerisi.md](uyuyan-oyuncu-onerisi.md); tahminimiz savaşta seyrek kullanılan özel bir yetenek |
+
+### Onayını bekleyen öneriler
+
+Piyasa araştırmasından sonra çıktı (KAON-0004). Yeni soru değil; "evet" ya da "hayır" yeter.
+
+| Öneri | Ayrıntısı |
+| --- | --- |
+| Dünya için kavram: Kuytu'yu temel al, iki halkın bağını ve savaşma nedenini Uzun Defter'den al | [kavram-taslaklari.md](kavram-taslaklari.md#ekibin-tavsiyesi) |
+| 8. ilkenin sorusu savaşan oyuncuyu da gözetsin; koruma kuralları birikip onun yolunu kapatırsa o kurallar sadeleşsin | [arastirmanin-etkisi.md](arastirmanin-etkisi.md#üç-öneri), 1 |
+| Olağan günün yarım saate sığan kısa bir hâli olsun | [arastirmanin-etkisi.md](arastirmanin-etkisi.md#üç-öneri), 2 |
 
 ### Yanıtlarından doğan sorular
 
@@ -26,7 +35,9 @@ Gerekçeleri ve önerilerimiz [gerilimler.md](gerilimler.md) sonundaki tablodad�
 | 23 | Kötü ırk ilişkisi doğrudan zarar mı versin, yalnızca fırsatları mı daraltsın? (S3) |
 | 24 | Üçüncü gücün ödüllendireceği "düzenli oynayan" kim? (S4) |
 | 25 | Üçüncü gücün ödüllendireceği "iyi oyuncu" güçlü olan mı, iyi davranan mı? (S5) |
-| 26 | Tatil ya da hastalık yüzünden günlerce giremeyenin şehirleri korunsun mu? (S6) |
+| 26 | Tatil ya da hastalık yüzünden günlerce giremeyenin şehirleri korunsun mu? (S6) Araştırmadan sonra bir ek: süreli koruma bittikten çok sonra bile dönen de alan da olmazsa şehir ıssızlaşsın mı? |
+
+26'nın eki için önerimiz evet: sonsuz dünyada harita ölü şehirle dolmasın. Oyuncu silinmez; dönünce son şehri düşen gibi yeniden başlar. Bu, kuşatmasız tek şehir kaybı olur, o yüzden onayını istiyoruz. Ayrıntısı: [arastirmanin-etkisi.md](arastirmanin-etkisi.md#üç-öneri), 3.
 
 Tasarım ilkelerini yanıtlarınla sınarken iki soru daha çıktı:
 
@@ -51,7 +62,7 @@ Tasarım ilkelerini yanıtlarınla sınarken iki soru daha çıktı:
 | --- | --- | --- |
 | 10 | İthaf edilen iki fraksiyon için aklında simge, yöre ya da huy var mı? Gerçek ad istemiyoruz; açık depoda da görünmeyecek. Arkadaşının ithaftan haberi ve rızası var mı? (T14) | Yöre seçimi bize kalır; ithafın kime olduğu belgelerde yazılmaz |
 | 11 | Dünya tümüyle hayal ürünü mü olsun, yoksa yörelerin adı açıkça geçsin mi? | Hayalî dünya, tanınır motifler |
-| 12 | v3 tanıtım sayfasındaki ana fikir (beklenmedik karanlık bir güç, düşen kutsal kale, dağılan krallıklar) bugünkü üçüncü güçle örtüşüyor. Bu çekirdek sürsün mü? | Çekirdek sürsün, adlar ve metin yeniden yazılsın |
+| 12 | v3 tanıtım sayfasındaki ana fikir (beklenmedik karanlık bir güç, düşen kutsal kale, dağılan krallıklar) bugünkü üçüncü güçle örtüşüyor. Bu çekirdek sürsün mü? | Karanlık güç sürsün; düşen kale ve dağılan krallıklar sürmesin (KAON-0004'te değişti, önceki önerimiz çekirdeğin tümüydü). Kale kalsın dersen [kavram tavsiyemiz](kavram-taslaklari.md#ekibin-tavsiyesi) değişir |
 | 13 | İlk sürümde kaç kişi oynayacak: onlarca, yüzlerce, binlerce? Harita ve sunucu buna göre biçimlenir. (T13) | Yüzlerce |
 | 14 | Yalnızca tarayıcı mı? Telefonda tarayıcıdan oynanabilmesi şart mı? | Tarayıcı; telefonda da tam oynanabilir |
 | 15 | Yalnızca Türkçe mi? | İlk sürüm Türkçe |

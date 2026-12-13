@@ -4,6 +4,8 @@ Direktif: KAON-0004, 4. kalem. E kodları [piyasa raporundadır](piyasa-arastirm
 
 **Özet:** On ilke ve öncelik sırası yerinde kalıyor. On bir bulgudan üçü (E1, E2, E3) belgelerimizde birer boşluk gösteriyor; her biri için bir ekleme öneriyoruz. Yeni soru gerekmiyor. Sen onaylamadan hiçbir belge değişmez.
 
+> **Güncelleme (KAON-0005):** 3. önerinin ıssızlaşma kısmını Patron onayladı: köy yozlaşır, yıkılır, harabe kalır. Kalanı hâlâ öneridir; 1. önerinin daraltılmış hâli de [gerilimler.md](gerilimler.md#ilkelere-öneriler) içindedir.
+
 ## Baş risk doğru mu: savaş hiç başlamaz mı?
 
 **Yargımız: Risk gerçek, "hiç" sözü fazla.**

@@ -8,7 +8,7 @@ Direktif: KAON-0003 (G1-G4), KAON-0005 (G5-G7). Patron'un yanıtlarından doğan
 - **Kral ve üçüncü güç (G6):** Baskı güce, bedel davranışa bakar. Taht tek başına ikisini de getirmez.
 - **Az savaş (G7):** Asker en çok korur, yol açar, yardıma gider; şehir almak en seyrek işidir.
 
-Patron'un seçmesi gerekenler sondaki tabloda: S1-S6 hâlâ açık, S7-S11 yeni. En sonda [ilkelere öneriler](#ilkelere-öneriler) var.
+Patron'un seçmesi gerekenler sondaki tabloda. S1-S11 hâlâ açık; S12, dönmeyen oyuncunun köyü hakkındaki yeni karardan (P16) doğdu. En sonda [ilkelere öneriler](#ilkelere-öneriler) var.
 
 ## G1. Sonsuz dünyada geç katılan nasıl tutunur?
 
@@ -35,7 +35,7 @@ Patron'un seçmesi gerekenler sondaki tabloda: S1-S6 hâlâ açık, S7-S11 yeni.
 - Emirler önceden verilir; sonuç kimin ne zaman girdiğine bağlı olmaz. Lojistikte yol ve koruma seçilir, akış kendiliğinden sürer.
 - Şehrin kaderini etkileyen her gelişmeden sonra, dönüşü olmayan adımdan önce yanıt fırsatı kalır. Bu süreler birbirine eklenmez; ölçüsü gece kuralındadır.
 
-Gece saldırı olmaması Patron'un kararıdır (P10, P11); nasıl işleyeceğine dair önerimiz [gece-kurali.md](gece-kurali.md) belgesindedir. Orada üç şey daha öneriyoruz: şehre saldırı iki tam gündüz önceden görünsün; hafta sonundan hafta sonuna giren de şehri düşmeden önce yanıt verebilsin; yalnızca savunma değil, her emir önceden sıraya konabilsin.
+Gece saldırı olmaması Patron'un kararıdır (P10, P11); nasıl işleyeceğine dair önerimiz [gece-kurali.md](gece-kurali.md) belgesindedir. Orada dört şey daha öneriyoruz: şehre saldırı iki tam gündüz önceden görünsün; hafta sonundan hafta sonuna giren de şehri düşmeden önce yanıt verebilsin; yalnızca savunma değil, her emir önceden sıraya konabilsin; küçük bir ekip, riski bilerek gece de yürüyebilsin (P15).
 
 **Kötüye kullanım:** Nöbetleşe ya da göstermelik kuşatmalarla birini bezdirmek. **Önlem:** kuşatma, kuşatana her gün pahalıya mal olur. Atlatan şehre bir süre hiç kimse yeni kuşatma kuramaz. Bu nefes payı yalnızca şehri gerçekten zorlayan kuşatmadan doğar; sahibi saldırıya geçerse biter.
 
@@ -66,7 +66,23 @@ Gece saldırı olmaması Patron'un kararıdır (P10, P11); nasıl işleyeceğine
 - **Kin için kovalamak:** Şehri düşüren ve ittifakı, yeniden başlayana uzunca bir süre saldıramaz; ilk saldıran o olursa bu koruma biter.
 - **Güçlü ırka göçmek:** Irkın kalabalığı ya da sırası güç vermez.
 
-**Patron'un kararı:** S1, S2, S6.
+**Patron'un kararı:** S1, S2, S6, S12.
+
+### Oyuncu hiç dönmezse: harabe
+
+**Karar (P16):** Dönmeyen oyuncunun köyü yavaş yavaş yozlaşır, sonra yıkılır ve haritada harabe olarak kalır. Kuşatmasız tek şehir kaybı budur.
+
+**Nasıl işlesin? (öneri)**
+
+- **Ne zaman başlar?** S6'ya bağlı. Koruma olursa sıra şudur: ara, koruma, korumanın bitişi, yozlaşma, yıkım, harabe. Olmazsa yozlaşma yalnızca çok uzun bir yokluktan sonra başlar. İki durumda da hafta sonundan hafta sonuna girenin köyü yozlaşmaz.
+- **Haber:** Yozlaşma başlamadan önce sahibine tek, sakin bir haber gider; geri sayım yoktur. Oyuna girmediği için haber, izin verdiyse oyunun dışından da ulaşmalı.
+- **Nasıl durur?** Oyuncunun girmesi yeter; hazır emir sırası girmek sayılmaz. Köyü hâlâ ayaktaysa aşınanı emekle onarır. Harabe olduysa: S12.
+- **Yozlaşırken saldırı:** Köy yine ancak kuşatmayla alınır; kuşatma sürerken kendiliğinden yıkılmaz.
+- **Harabe ne işe yarar?** Herkesin keşfe çıkabileceği küçük bir yapıdır: eski yaşamın izleri, bir anı, emeğe değen az bir buluntu. Buluntu kişi başınadır: herkes kendi payını bir kez bulur, sonra gelen boş dönmez. Haritayı kapatmaz; yanına ya da üstüne yeni köy kurulabilir, izi kalır.
+
+**Kötüye kullanım:** Ganimet için köyü bilerek terk etmek ya da ikinci hesabın köyünü harabeye çevirmek. **Önlem:** Mal, yozlaşırken yok olur; harabeden çıkan, köyün eski servetine bağlı değildir ve oraya ilk varana, eski sahibine ya da ittifakına ayrıcalık vermez. Harabe çoğaltmak kazandırmaz: yakındaki harabeler bir kişiye tek pay verir. İkinci hesapla pay toplanmasın diye yalnızca yerleşik oyuncu pay alır.
+
+**Çözülmeyen:** Uzun süre hasta yatan oyuncu da köyünü böyle yitirebilir. Onun ne kadar korunacağı S6'nın yanıtına bağlı.
 
 ### Oyuncunun gözünden
 
@@ -188,11 +204,14 @@ Kurala uyan kral karşılık da bulur: üçüncü güç ırkla ilgili sözünü 
 | S6 | Tatil ya da hastalık yüzünden günlerce giremeyenin şehirleri korunsun mu? | Korunsun: ara önceden ilan edilir ya da uzun süre girmeyince kendiliğinden başlar; hafta sonundan hafta sonuna girenin üretimi durmasın. Arada şehir düşmez, üretmez, saldırmaz |
 | S7 | Kralı ne belirlesin: en çok destek mi, en çok servet ve ordu mu? | Destek. Para ve ticaret ortak işlere katkıyla aday yapar, desteği satın alamaz |
 | S8 | Taht krala ne versin? | Söz, saygınlık ve ortak işlerin sırası; üretim ya da savaş üstünlüğü değil |
-| S9 | Destek sürdükçe aynı kişi hep kral kalabilsin mi? | Hayır: art arda sınırlı sayıda dönem, sonra bir dönem ara. Yoksa sevilen bir kral ya da büyük bir ittifak tahtı yıllarca kapatabilir |
+| S9 | Sevilen kral da art arda birkaç dönemden sonra ara versin mi? | Evet, bir dönem ara versin. Yoksa sevilen bir kral ya da büyük bir ittifak tahtı yıllarca kapatabilir |
 | S10 | Üçüncü gücün baskı kurduğu "en güçlü" kim: en büyük şehir ve ordunun sahibi mi, yanında en çok insan toplayan mı? | Şehri ve ordusu en büyük olan. İnsan toplamak cezalandırılmasın |
 | S11 | Özel güç oyunda olsun mu, kim taşısın? | Olsun; seyrek kalsın. Generalin dönmesini onaylarsan ([soru 17](patrona-sorular.md#eski-sürümle-ilgili-olanlar)) o taşısın |
+| S12 (soru 39) | Köyü harabe olduktan sonra dönen oyuncu, son şehri düşen gibi yeniden başlasın mı? | Evet: oyuncu silinmez, yeni bir yerde başlar; yanında ne kalacağı S1'e bağlı. Eski harabesini ziyaret edebilir. Başka şehri ayaktaysa oradan sürer |
 
-**S6'nın riski:** Kuşatma gelince araya kaçmak ve terk edilmiş şehrin sonsuza dek korunması; bu yüzden ara, saldırı yoldayken ya da kuşatmada başlamaz (o sırada hastalanan da korunmaz) ve süresi sınırlıdır. Gece kuralı bu soruyu yanıtlamaz; o geceyi ve hafta sonundan hafta sonuna gireni gözetir, daha uzun arayı değil.
+**26'nın ekinden ne onaylandı?** Dönen de alan da olmayan köyün yozlaşıp yıkılması ve harabe kalması **karardır** (P16). [Araştırmanın 3. önerisinin](arastirmanin-etkisi.md#üç-öneri) kalanı hâlâ **öneridir**: koruma süresi dolunca şehrin yeniden kuşatılabilmesi (S6) ve dönenin yeniden başlaması (S12). 26'nın kendisi, yani tatil ve hastalık koruması, **açıktır**.
+
+**S6'nın riski:** Kuşatma gelince araya kaçmak ve korumanın hiç bitmemesi; bu yüzden ara, saldırı yoldayken ya da kuşatmada başlamaz (o sırada hastalanan da korunmaz) ve süresi sınırlıdır. Gece kuralı bu soruyu yanıtlamaz; o geceyi ve hafta sonundan hafta sonuna gireni gözetir, daha uzun arayı değil.
 
 ## İlkelere öneriler
 
@@ -200,7 +219,9 @@ Kurala uyan kral karşılık da bulur: üçüncü güç ırkla ilgili sözünü 
 
 | Yeri | Bugün | Önerilen | Gerekçe |
 | --- | --- | --- | --- |
+| 1. ilke | "Amaç gülümsetmektir, para kazanmak değil." Soru: "Gelir ve giriş sayısı hiç ölçülmeseydi de bunu ekler miydik?" | "Amaç gülümsetmektir, para kazanmak değil; **tebessüm küçük ayrıntılarda saklıdır.**" Soru: "Gelir ve giriş sayısı hiç ölçülmeseydi de bunu ekler miydik **ve şakası, varsa, oyuncunun kaybından uzak duruyor mu?**" | P14 ve ona bağlı ek istek. Yenileni iğneleyen raporu eler |
 | 2. ilke | "Günde yarım saat ile bir saat yeter." Soru: "Bu kadar süre ayıran oyuncu bundan geri kalmadan yararlanabilir mi?" | "Günde yarım saat ile bir saat yeter; gece aileye kalır." Soru: "Bu kadar süre ayıran **ve gece hiç girmeyen** oyuncu bundan geri kalmadan yararlanabilir mi?" | P10. Bugünkü soru, yalnızca gece açılan canlı pazarı geçirebiliyor |
+| 5. ilkenin sorusu | "Şehir yalnızca uğraştırıcı bir kuşatmayla mı düşürülebiliyor?" | "**Sahibi çok uzun süre dönmeyen köyün yozlaşması dışında,** şehir yalnızca uğraştırıcı bir kuşatmayla mı düşürülebiliyor?" | P16. İstisna karardır, önerdiğimiz yalnızca yazılışı; başka istisna yok |
 | 8. ilkenin sorusu | "Bunu seçmeyen oyuncunun da başarıya giden bir yolu kalıyor mu?" | "Bunu seçen de seçmeyen de başarıya gidebiliyor mu?" | Araştırmanın 1. önerisi; aşağıya bak |
 | 9. ilke | "... mantıklı davranır, en çok güçlüyü zorlar, bazen ödüllendirir." Soru: "Davranışının mantıklı bir nedeni var mı ve baskısı, varsa, güçlüye daha mı ağır?" | "... mantıklı davranır, kadim kuralları denetler, en çok güçlüyü zorlar, bazen ödüllendirir; ne safi karanlıktır ne dost." Soru: "Davranışının **oyuncunun görebildiği** mantıklı bir nedeni var mı; baskısı, varsa, güçlüye daha ağır, **kuralı herkese aynı mı**?" | P6, P7, P9 |
 | Yeni 11. ilke | Yok | "Biz kabileyiz: tek oyuncu güç değildir." Soru: "Irkına söz geçirmek isteyen, başkalarının isteyerek verdiği desteğe muhtaç mı?" | P1, P5. Tahtı orduyla ya da parayla almayı eler |
@@ -208,5 +229,7 @@ Kurala uyan kral karşılık da bulur: üçüncü güç ırkla ilgili sözünü 
 | Çekişme tablosu | Uyku ve uzun ara (2) ile şehrin düşmesi (5): soru 6, 26 | Uzun ara (2) ile şehrin düşmesi (5): soru 26 | 6. soru yanıtlandı (P10, P11) |
 
 **Araştırmanın [1. önerisi](arastirmanin-etkisi.md#üç-öneri) hâlâ geçerli mi?** Evet, daha da gerekli; ama anlamı daraldı. Savaşın azalması artık risk değil, Patron'un isteği (P1). Risk, hazırlanan askerin hiçbir işe yaramamasıdır. 8. ilkenin sorusu olduğu gibi kalabilir; öncelik sırasına eklenecek cümlenin yerini yukarıdaki dar hâli alır.
+
+**Ara etkinlikler (P14) için öneri:** Hikâyeye yedirilmiş etkinlik anı, süs ve gülümseme verir; güç ya da başka yoldan edinilemeyen bir üstünlük vermez. Hafta sonundan hafta sonuna giren de yetişir: etkinlik tek girişte biter ya da adımları önceden sıraya konabilir. Kaçıran, olanları sonradan okur; süsü de sonradan edinebilir. Ayrı ilke gerekmiyor: bunu 2. ve 3. ilkenin soruları zaten sınıyor.
 
 **Sayfa sınırı:** 11. ilke bir satır ekler, hiçbir ilke çıkmaz; belge yine tek sayfada kalır. "Savaşlar az olmalı" sözü için ayrı ilke önermiyoruz: 8. ilke savaşmayanın yolunu zaten koruyor.

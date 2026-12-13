@@ -19,8 +19,7 @@ Son yönlendirmenden doğanlar (KAON-0005). Hepsi bir arada, özetiyle: [kavram-
 | 35 | Şehre saldırı iki tam gündüz önceden görünsün mü? | Evet |
 | 36 | Gece kuralını bozan ordusunu, üçüncü güçle kişisel ilişkisini ve varsa tahtını yitirsin mi? | Evet |
 | 37 | Gece pazarı ve gece yapıları: A (teklifini bırak, sabah öğren), B (seyrek, canlı pazar gecesi), C (her gece canlı)? | A; gerekçesi [gece-kurali.md](gece-kurali.md#gece-pazarı-ve-gece-yapıları) |
-
-Kavramı değiştirebilecek 28. soru da (aşağıda) yanıtını bekliyor.
+| 38 | Gece haritada tehlike dünyadan gelsin ve yalnızca bilerek yürüyeni mi bulsun? "Tekin olmamalı" sözünü böyle okuduk: şehir rahat, yolda konaklayan güvende, gece yürüyen risk alır. | Evet; konaklayan da tehlikede olsun dersen [gece kuralı](gece-kurali.md#gece-yolu) değişir |
 
 Acele etmeyenler:
 
@@ -30,6 +29,7 @@ Acele etmeyenler:
 | 30 | Taht krala ne versin? (S8) | Söz, saygınlık ve ortak işlerin sırası; üretim ya da savaş üstünlüğü değil |
 | 32 | Üçüncü gücün baskı kurduğu "en güçlü" kim: şehri ve ordusu en büyük olan mı, yanında en çok insan toplayan mı? (S10) | Şehri ve ordusu en büyük olan |
 | 33 | Özel güç oyunda olsun mu, kim taşısın? (S11) | Olsun, seyrek kalsın; general dönerse (17) o taşısın |
+| 39 | Köyü harabe olduktan sonra dönen oyuncu, son şehri düşen gibi yeniden başlasın mı? (S12) | Evet; oyuncu silinmez, yanında ne kalacağı 21. soruya bağlı |
 
 ### Onayını bekleyen öneriler
 
@@ -51,16 +51,13 @@ Gerekçeleri ve önerilerimiz [gerilimler.md](gerilimler.md) sonundaki tablodad�
 | 23 | Kötü ırk ilişkisi doğrudan zarar mı versin, yalnızca fırsatları mı daraltsın? (S3) |
 | 24 | Üçüncü gücün ödüllendireceği "düzenli oynayan" kim? (S4) |
 | 25 | Üçüncü gücün ödüllendireceği "iyi oyuncu" güçlü olan mı, iyi davranan mı? (S5) |
-| 26 | Tatil ya da hastalık yüzünden günlerce giremeyenin şehirleri korunsun mu? (S6) Araştırmadan sonra bir ek: süreli koruma bittikten çok sonra bile dönen de alan da olmazsa şehir ıssızlaşsın mı? |
+| 26 | Tatil ya da hastalık yüzünden günlerce giremeyenin şehirleri korunsun mu? (S6) Sorunun ekini yanıtladın: [dönmeyen oyuncunun köyü](#26nın-eki-hiç-dönmeyen-oyuncunun-köyü-ne-olsun). |
 
-26'nın eki için önerimiz evet: sonsuz dünyada harita ölü şehirle dolmasın. Oyuncu silinmez; dönünce son şehri düşen gibi yeniden başlar. Bu, kuşatmasız tek şehir kaybı olur, o yüzden onayını istiyoruz. Ayrıntısı: [arastirmanin-etkisi.md](arastirmanin-etkisi.md#üç-öneri), 3.
-
-Tasarım ilkelerini yanıtlarınla sınarken iki soru daha çıktı:
+Tasarım ilkelerini yanıtlarınla sınarken bir soru daha çıktı:
 
 | # | Soru | Önerim |
 | --- | --- | --- |
 | 27 | Ticaretteki "en düşük düzey" sınırı herkes için mi, yoksa tüccar oyuncu emek vererek aşabilsin mi? Sınır bütün ticareti kapsarsa tüccarlık geçerli bir strateji olmaktan çıkar; bu, "birden çok strateji geçerlidir" ilkesiyle çelişir. | Kendiliğinden gelen geçim payı düşük kalsın; kervan ve pazar emeği veren daha çoğunu taşıyabilsin. Kuşatma ikisini de kessin |
-| 28 | "Arkadaşla kurgularken aklımızdan geçenler" arasından, bugün de mutlaka olsun dediğin bir iki fikir neydi? | Yok; dünya ve fraksiyonlar adımından önce bilmek isteriz |
 
 ### Eski sürümle ilgili olanlar
 
@@ -103,7 +100,8 @@ KAON-0005'te yanıtlandı.
 
 - Gece, gerçek gecedir: güneşin batımından doğumuna kadar. Amaç, oyuncunun "acaba saldırı alır mıyım" diye düşünmeden ailesiyle birlikte olması.
 - Bu sürede saldırı olmamalı. Yapılabilir, "ama bedeli çok ağır olmalı." Bedeli üçüncü güç uygular.
-- Ekibin kişisel gece sükûneti önerisi bu hâliyle kabul edilmedi. Nasıl işleyeceğine dair yeni önerimiz: [gece-kurali.md](gece-kurali.md) (34-37. sorular).
+- "Geceleri haritalar tekin olmamalı." Bunu nasıl okuduğumuz 38. sorudur.
+- Ekibin kişisel gece sükûneti önerisi bu hâliyle kabul edilmedi. Nasıl işleyeceğine dair yeni önerimiz: [gece-kurali.md](gece-kurali.md) (34-38. sorular).
 
 ### 7. Şehir kaybı olsun mu? (T8)
 
@@ -138,6 +136,14 @@ KAON-0005'te genişlettin: en güçlüye baskı kurar, ama öteki oyuncuların d
 ### 20. "Jitsu tarzı bir güç" ile ne düşünmüştün?
 
 "Jitsu", Naruto animesindeki özel güçlerin adıdır. Yalnızca esindir; belgelerde "özel güç" diyoruz. Oyundaki yeri 33. sorudur.
+
+### 26'nın eki. Hiç dönmeyen oyuncunun köyü ne olsun?
+
+Köy yavaş yavaş yozlaşır, sonra yıkılır ve haritada harabe olarak kalır. Kuşatmasız tek şehir kaybı budur. Tatil ve hastalıkta koruma (26'nın kendisi) hâlâ açıktır; yozlaşmanın ne zaman başlayacağı ona bağlıdır.
+
+### 28. Arkadaşınla kurduğunuz fikirlerden hangisi mutlaka olsun?
+
+En önemlisi "oyunun insanlarda tebessüme neden olması." "Öyle ufak küçük noktalar olmalı ki oyuncu görünce belki kahkaha değil ama bir tebessüm etmeli. Detaylara önem vermeliyiz. Sadece vurdu, gitti, geldi değil. Ara senaryolar, belki hikâyeye yedirilmiş etkinlikler olmalı."
 
 ### Taslaklar hakkında yönlendirmen (KAON-0005)
 

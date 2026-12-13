@@ -2,11 +2,35 @@
 
 Direktif: KAON-0006. Bu belge [önceki iki taslağın](kavram-revizyonu.md) yerine geçen tek kavram önerisidir.
 
-**Önerimiz** dediğimiz yerde kural hazır, onayını bekliyor. **Varsayım** dediğimiz yerde kural henüz yok. [doğrulanmalı] işaretli bilgiler kaynakla sınanacak.
+**Önerimiz** dediğimiz yerde kural hazır, onayını bekliyor. **Varsayım** dediğimiz yerde kural henüz yok. Neyin gerçek hayattan, neyin bizim kurgumuzdan geldiği [Nereden esinlendik?](#nereden-esinlendik) bölümündedir.
 
 ## İki dakikalık özet
 
-(9. kalemde yazılacak)
+Kabile Online, büyüyen bir kabilenin hayatını anlatsın istiyoruz. Savaş da var, ama bu hayatın bir parçası. Senin kararlarının üstüne önerilerimizi koyduk; halkların adları da öneridir.
+
+**Denkliler göçer.** Kış gelirken oyuncu neyi taşıyacağını seçer: hayvana tezgâhı mı yüklesin, yapağıyı mı? Uzun ama rahat yoldan mı insin, dik geçitten mi?
+
+**Saçaklılar yerleşiktir.** Aynı kış oyuncu neyi kuracağını seçer: eldeki taşla kileri mi büyütsün, çatıyı mı onarsın? Yapıyı koyduğu yerle yıllarca yaşar.
+
+Birbirlerine muhtaçlar: biri yük taşır, öteki kırılanı onarır.
+
+**Kabile gelişir.** Dere iki kez taşarsa ustan bir çare düşünür. Zaman ve malzeme verirsen su yolunu yana alır, suyun çıktığı yeri taşa çizer. Çocuklar artık boyunu o çizgiyle ölçer. Eski köyün anısı çoğalır, gücü değil; geç gelen de yetişsin diye.
+
+**Kral,** halkın desteğiyle ve güçlü bir ittifakla başa geçer. Süresi yoktur; desteği azalırsa muhalefetten yeni kral çıkabilir.
+
+**Gece** saldırıya izin yoktur, şehir düşmez. Yine de vuran, yolda asker yitirir, yaralı savaşır, dönüşte de öder. Tüccarlar şehirlere sığınıp pazar kurar. Orada başka yerde olmayan küçük mallar satılır; girmeyen geri kalmaz.
+
+**Kadimler,** kimsenin dostu da düşmanı da olmayan, geceyi koruyan, en güçlüyü gözleyen, bazen de ödül bırakan eski bir halktır.
+
+**Tam karşılayamadıklarımız:**
+
+- Gündüz işte olan oyuncu, yağmalandığını sonradan öğrenir. Önceden verdiği emirler kaybını azaltır, sıfırlamaz.
+- Gündüz uyuyan vardiyalıyı ve saati farklı ülkede yaşayanı koruyamıyoruz; saldırı uykusuna gelebilir.
+- İki halkın denk olduğunu kanıtlamadık. Önce kâğıt üstünde deneyeceğiz.
+- Oyunun hep yeni kalması ekibin emeğine bağlı: her mevsim elle yeni parçalar yazılmalı.
+- Halk kültürü bilgilerinin bir kısmına kaynak bulamadık. Bunları şimdilik gerçek âdet değil, kurgu sayıyoruz.
+
+Senden sekiz kısa karar bekliyoruz; hepsi belgenin sonlarındaki karar listesinde.
 
 ## Hangi ikili?
 
@@ -43,9 +67,9 @@ Oyuncu işin en başındadır. Yanındaki birkaç hanenin ilk türküsü, ilk de
 
 ### Denkliler: göçenler
 
-**Geçimi:** Koyun, keçi, yük hayvanı; yün, keçe, peynir, dokuma. Yazın yaylaya çıkar, kışın ılık ovaya inerler [doğrulanmalı: D1]. Başkasının yükünü de taşırlar [doğrulanmalı: D2]. Göç başıboş dolaşmak değildir; otun, suyun, havanın ve yol hakkının ince hesabıdır.
+**Geçimi:** Koyun, keçi, yük hayvanı; yün, keçe, peynir, dokuma. Toroslar'ın göçerleri gibi yazın yaylaya çıkar, kışın ılık kıyı ovasına inerler. Demiryolundan önceki kervancılar gibi, ücretiyle başkasının yükünü de taşırlar. Göç başıboş dolaşmak değildir; otun, suyun, havanın ve yol hakkının ince hesabıdır.
 
-**Değerleri:** Denge ve söz. Yük hayvanın iki yanına denk bağlanır, yoksa yokuşta kayar [doğrulanmalı: D3]. Hayatı da böyle tartarlar: aldığın kadar ver, taşıyamayacağını isteme.
+**Değerleri:** Denge ve söz. Bir Denkli yükü hayvanın iki yanına denk bağlar, yoksa yokuşta kayar. Hayatı da böyle tartarlar: aldığın kadar ver, taşıyamayacağını isteme.
 
 **Ne ister?** Yolların açık kalmasını. **Neden haklı?** "Toprak da dinlenmek ister. Biz kalksak da o bir otursa."
 
@@ -57,11 +81,11 @@ Oyuncu işin en başındadır. Yanındaki birkaç hanenin ilk türküsü, ilk de
 
 **Bir an: Göç sabahı.** Çadırlar söküldü, denkler bağlandı, çocuklar sayıldı. Herkes hazır, kedi yok. Kimse telaşlanmaz; en yaşlı kadın son yükün üstüne oturur, yününü eğirir. Bir süre sonra yük kıpırdar, içinden kedi çıkar. Herkesten önce yerleşmiş.
 
-**Hepsi aynı değildir:** Yağmurlu dağın yaylacısı sisle [doğrulanmalı: D4], bozkırın koyuncusu rüzgârla geçinir. Bir hane yazın da kışlakta kalıp bahçe beller. Bir genç, obanın hesabını heybesindeki defterde tutar. Bir dede her yıl "bu son göçüm" der; her yıl en önde o yürür.
+**Hepsi aynı değildir:** Yağmurlu dağın yaylacısı sisle, bozkırın koyuncusu rüzgârla geçinir. Bir hane yazın da kışlakta kalıp bahçe beller. Bir genç, obanın hesabını heybesindeki defterde tutar. Bir dede her yıl "bu son göçüm" der; her yıl en önde o yürür.
 
 ### Saçaklılar: yerleşenler
 
-**Geçimi:** Tahıl, bağ, zeytin; demir, bakır, çömlek, yapı. Kasabalarının geniş saçakları sokağa taşar [doğrulanmalı: D5]. Çarşı vardır, ama asıl iş onarımdır: su yolu, çatı, kapı, komşunun kapısı.
+**Geçimi:** Tahıl, bağ, zeytin; demir, bakır, çömlek, yapı. Kasabalarının geniş saçakları sokağa taşar. Çarşı vardır, ama asıl iş onarımdır: su yolu, çatı, kapı, komşunun kapısı.
 
 **Değerleri:** Emek ve emanet. Saçak, evin sokağa verdiği paydır; yağmurda altına kim girerse misafirdir.
 
@@ -75,11 +99,11 @@ Oyuncu işin en başındadır. Yanındaki birkaç hanenin ilk türküsü, ilk de
 
 **Bir an: Saçak altı.** Yağmur bastırır; bir çömlekçi, bir yolcu, bir de yolcunun keçisi aynı saçağın altına sığınır. Ev sahibi önce tabure, sonra çorba çıkarır. Yağmur dineli epey olmuştur. Herkes fark etmiştir, kimse söylemez.
 
-**Hepsi aynı değildir:** Bozkır kasabası taş evlidir, yağmurlu yamacınki ahşap; kıyıda zeytinci yaşar. Yola vurgun katırcılar, ömründe köprüyü geçmemiş bakırcılar vardır. Bazı haneler de yazın topluca bağ evine taşınır [doğrulanmalı: D6]. Buna göç demezler. Denkliler bir keresinde geçen yükü saymış, o günden beri bir şey demiyorlar, yalnızca gülümsüyorlar.
+**Hepsi aynı değildir:** Bozkır kasabası taş evlidir, yağmurlu yamacınki ahşap; kıyıda zeytinci yaşar. Yola vurgun katırcılar, ömründe köprüyü geçmemiş bakırcılar vardır. Bazı haneler de yazın kasabanın az ötesindeki bağ evine taşınır. Buna göç demezler. Denkliler bir keresinde geçen yükü saymış, o günden beri bir şey demiyorlar, yalnızca gülümsüyorlar.
 
 ### Neden birbirine muhtaçlar?
 
-Hasat bitince sürü tarlaya girer, kalan sapla doyar, gübresini bırakır [doğrulanmalı: D7]. Saçaklı'nın buğdayı, Denkli'nin koyunu bundan gelişir. Denkli'nin kırılan sacı çarşıda onarılır; Saçaklı'nın bakırı uzağa Denkli'nin katarıyla gider. Haber de çoğu kez o katarla gelir.
+Bu dünyada iki halkın eski bir anlaşması vardır: Hasat bitince sürü tarlaya girer, kalan sapla doyar, gübresini bırakır. Saçaklı'nın buğdayı, Denkli'nin koyunu bundan gelişir. Denkli'nin kırılan sacı çarşıda onarılır; Saçaklı'nın bakırı uzağa Denkli'nin katarıyla gider. Haber de çoğu kez o katarla gelir.
 
 Bu karşılıklı işler (otlatma, taşıma, onarım) gündüz, anlaşmayla görülür; bu bizim önerimiz. Öteki halkın özel malı ise senin dediğin gibi gece pazarındadır; hoş bir ektir, yokluğu kimseyi durdurmaz.
 
@@ -93,7 +117,7 @@ Aşağıda iki oyuncunun adını da halkını da kapattık. Hangisi hangisi?
 | --- | --- | --- |
 | **Kış geliyor** | "Neyi bırakayım?" Tezgâhı mı yüklesin, yapağıyı mı? Uzun ama rahat yoldan mı insin, dik geçitten mi? | "Neyi tamamlayayım?" Kileri mi büyütsün, çatıyı mı onarsın? İkisine birden taş yetmiyor. |
 | **Mevsim dönerken kapıya yolda kalmış misafirler geldi** | "Yer açmak için neyi bırakayım?" Tezgâhın birini burada bırakırsa çocuklar hayvana biner. Tezgâhı öbür mevsim alır. | "Nerede yer açayım?" Kuyunun yanı serin, çarşının yanı gürültülü. Kurduğu oda, misafir gidince de kalır; yanındaki yapıların işini değiştirir. |
-| **Baskın haberi var** | "Neyi uzaklaştırayım?" Sürüyü sırta çeker, ağır eşyayı gözden çıkarır, geçidi tutar. | "Neyi tutayım?" Kuyuyu, ambarı ve kapıyı sayar; kimin nerede duracağını seçer. |
+| **Baskın gelirse ne yapılsın?** (Emir önceden verilir, o gün kendiliğinden işler.) | "Neyi uzaklaştırsınlar?" Emri yazar: sürü sırta çekilsin, ağır eşya gözden çıkarılsın, geçit tutulsun. | "Neyi tutsunlar?" Kuyuyu, ambarı ve kapıyı sayar; kimin nerede duracağını baştan yazar. |
 | **Yeni yer aranıyor** | Her mevsim yeniden sorar: bildiğim yere mi döneyim, yenisini mi deneyeyim? Orada ot var mı, su var mı? | Bir kez sorar: taş nerede, dere taşar mı? Cevabıyla yıllarca yaşar. |
 | **Bir yıl geçti** | Haritası bir yola benzer: konak yerleri, geçitler, tanıdık kapılar. | Haritası ağaç gövdesine benzer: meydanın çevresinde halka halka sokaklar. |
 
@@ -144,12 +168,12 @@ Aynı olay iki halkta başka iz bırakır: kentte sokağa eklenir, obada yüke s
 
 | | Neden doğdu? | Kentte ne değişti? | Obada ne değişti? |
 | --- | --- | --- | --- |
-| **Bilim** | Dere ikinci kez taştı | Su yolu yana alındı. Taşına suyun çıktığı yer çizildi; çocuklar boyunu o çizgiyle ölçüyor | Çadırlar yamaca çıktı, çevrelerine ince su arkları kazıldı [doğrulanmalı: D11] |
-| **Bilim** | Kışlık yiyecek yine küflendi | Kilerlerin sokağa bakan küçük hava delikleri oldu [doğrulanmalı: D12] | Peynir tulumları yerden kalktı, gölgede sırıklara asıldı [doğrulanmalı: D13] |
+| **Bilim** | Dere ikinci kez taştı | Su yolu yana alındı. Taşına suyun çıktığı yer çizildi; çocuklar boyunu o çizgiyle ölçüyor | Çadırlar yamaca çıktı, çevrelerine ince su arkları kazıldı |
+| **Bilim** | Kışlık yiyecek yine küflendi | Kilerlerin sokağa bakan küçük hava delikleri oldu | Peynir tulumları yerden kalktı, gölgede sırıklara asıldı |
 | **Sanat** | Kayıp katar sağ döndü | Çeşmenin taşına katarın yolu oyuldu; su o yoldan dolana dolana iniyor | Yol kilime işlendi; çocuklar parmakla yürüyüp dönemeçte kayboluyor |
-| **Sanat** | Kar yolu kapadı, yabancılar günlerce birlikte bekledi | Bekledikleri odanın ahşap tavanına her misafir için ayrı bir çiçek oyuldu [doğrulanmalı: D14] | Bir çoban o günlerin ezgisini kavalla çalıyor, sürü ardına diziliyor [doğrulanmalı: D15] |
-| **Kültür** | Kimin işi ağırsa hep birlikte koşuldu [doğrulanmalı: D16] | Meydanda ortak bir merdiven asılı. Kimin olduğunu kimse hatırlamıyor | Çadırları herkes birlikte kuruyor; en son, en çok acele edeninki kuruluyor |
-| **Kültür** | Misafir hep akşam üstü geldi | Kapısı kilitlenmeyen bir misafir odası açıldı [doğrulanmalı: D17] | Ateşin başında bir minder hep boş duruyor |
+| **Sanat** | Kar yolu kapadı, yabancılar günlerce birlikte bekledi | Bekledikleri odanın ahşap tavanına her misafir için ayrı bir çiçek oyuldu | Bir çoban o günlerin ezgisini kavalla çalıyor, sürü ardına diziliyor |
+| **Kültür** | Kimin işi ağırsa, çağrılmadan hep birlikte koşuldu | Meydanda ortak bir merdiven asılı. Kimin olduğunu kimse hatırlamıyor | Çadırları herkes birlikte kuruyor; en son, en çok acele edeninki kuruluyor |
+| **Kültür** | Misafir hep akşam üstü geldi | Yoldan geçenler için, kapısı kilitlenmeyen bir misafir odası açıldı | Ateşin başında bir minder hep boş duruyor |
 
 **İlk sürüm:** her alandan birer satır. **Sonra:** ötekiler.
 
@@ -159,7 +183,7 @@ Bir Saçaklı köyü; üç kişiyi izle: Karış Usta, Kepçe Hala ve durmadan s
 
 **İlk gün**
 
-> Birkaç hane, bir çuval tohumluk, bir kazan. Karış Usta kazanın yerini karışıyla ölçtü [doğrulanmalı: D18]. Üç kez ölçtü, üç ayrı sonuç buldu. "Zemin oynuyor," dedi.
+> Birkaç hane, bir çuval tohumluk, bir kazan. Karış Usta kazanın yerini karışıyla ölçtü. Üç kez ölçtü, üç ayrı sonuç buldu. "Zemin oynuyor," dedi.
 >
 > Kepçe Hala kazanı kucakladı: "Siz ölçün. Biz acıktık."
 >
@@ -183,7 +207,7 @@ Bir Saçaklı köyü; üç kişiyi izle: Karış Usta, Kepçe Hala ve durmadan s
 
 > Meşenin çevresi artık meydan. Niye çırak oldu. Elini duvardaki ize koydu, sığmadı. "Duvar küçülmüş," dedi. Usta iskeleden seslendi: "Duvar küçülmez. Çeker."
 >
-> Bir Denkli katarcı sandığına kapak ısmarlıyor: "Beş niye olsun." Ölçüyü geçen gelişinde öğrenmiş. Meydandaki kazana baktı: "Bizimkinin yerini katır seçer. Nerede yorulursa."
+> Bir Denkli katarcı kırılan sandık kapağını onartıyor: "Beş niye olsun." Ölçüyü geçen gelişinde öğrenmiş. Meydandaki kazana baktı: "Bizimkinin yerini katır seçer. Nerede yorulursa."
 >
 > Köy defterinde eski bir âdet duruyor. Bir zamanlar her ay başı, kazanın yeri yeniden tartışılırdı.
 >
@@ -205,7 +229,8 @@ Hiçbiri güç vermez, hiçbiri beklenmez; rastlayan gülümser.
 
 **Köye bakarken**
 
-- **Leylek kimin?** Kentin bacasına leylek yuva yapar [doğrulanmalı: D19]. Usta o bacayı yakmaz, yanına yenisini örer. Saçaklılar "Evi var, bizden" der; Denkliler "Göçüyor, bizden." *İlk sürüm.*
+- **Leylek kimin?** Kentin bacasına leylek yuva yapar. Usta o bacayı yakmaz, yanına yenisini örer. Saçaklılar "Evi var, bizden" der; Denkliler "Göçüyor, bizden." *İlk sürüm.*
+- **Dağ gören buğday:** Kentin tahılı Denkli katarıyla gelir. Ambarcı çuvalı okşar: "Bizim buğday." Katarcı düğümü çözer: "Sizin. Ama dağları bizimle gördü." *İlk sürüm.*
 - **Önden giden kardan adam:** Oba inerken çocuklar kardan adamlarını yükletemez. Yaylaya çıkınca gölgede bir avuç kar bulurlar: "Bizden önce gelmiş." *İlk sürüm.*
 - **Aşınan eşik (beklenmedik):** Kentte en çok uğradığın kapının eşik taşı yavaş yavaş aşınır; obada çadırın önünde patika belirir. Yıllar sonra usta, taşı düzgün yüzü üste gelsin diye çevirir. Öteki yüzü de aşınmıştır. Senden çok önce biri de en çok buraya gelmiş. *Aşınma ilk sürüm, öteki yüz sonra.*
 
@@ -217,15 +242,15 @@ Hiçbiri güç vermez, hiçbiri beklenmez; rastlayan gülümser.
 
 **Başka oyuncularla**
 
-- **Dönmeyen tabak:** Komşu bir oyuncuyla alışverişin bitince tabağı geri gelir, içinde üç ceviz. Boş göndermek ayıptır [doğrulanmalı: D20]. Sen de boş göndermezsin. Bir süre sonra iki köy de ona "bizim tabak" der. Cevizler ambara girmez, çocuklara gider. *İlk sürüm.*
-- **Köyünün öteki adı (beklenmedik):** Komşular köyüne, en çok yaptığın işe bakarak aralarında bir ad takar: Merdiven Verenler, Hep Soğan Alanlar. Sen bunu bir gün onların tüccarından duyarsın. Adlar hazır ve incitmeyen sözlerden seçilir. *Sonra.*
-- **Gezmiş tas (beklenmedik):** Yıllar önce sattığın bakır tas bir gün bir yolcunun heybesinden çıkar. Dibinde senin ustanın işareti [doğrulanmalı: D21], kenarında başka köylerin yamaları. "Eski mi?" diye sorana yolcu alınır: "Eski değil, görmüş geçirmiş." *Sonra.*
+- **Dönmeyen tabak:** Komşu bir oyuncuyla alışverişin bitince tabağı geri gelir, içinde üç ceviz. Bu dünyanın iki halkında da boş göndermek ayıptır. Sen de boş göndermezsin. Bir süre sonra iki köy de ona "bizim tabak" der. Cevizler ambara girmez, çocuklara gider. *İlk sürüm.*
+- **Köyünün öteki adı (beklenmedik):** Komşular köyüne, onlarla birlikte gördüğün barışçı işlere bakarak aralarında bir ad takar: Merdiven Verenler, Tabağı Cevizli Gönderenler. Sen bunu bir gün onların tüccarından duyarsın. Ad, ordundan ya da ambarından söz etmez; hazır ve incitmeyen sözlerden seçilir. *Sonra.*
+- **Gezmiş tas (beklenmedik):** Yıllar önce sattığın bakır tas bir gün bir yolcunun heybesinden çıkar. Dibinde senin ustanın işareti, kenarında başka köylerin yamaları. "Eski mi?" diye sorana yolcu alınır: "Eski değil, görmüş geçirmiş." *Sonra.*
 
 **Savaşta ve gecede**
 
 - **Dolu miğfer:** Barış uzun sürünce kışlada bir miğfere serçe yuva yapar. Teçhizat listesinde yazar: "Miğfer: dolu." Sefer çıkarsa asker eski miğferini takar, serçe rahatsız edilmez; savaşta bir şey değişmez. *İlk sürüm.*
 - **Nöbetçinin raporu:** Olaysız bir gecenin sabahında: "Üç ses duydum. İkisi bendim. Üçüncüsüyle tanıştık, baykuşmuş." *İlk sürüm.*
-- **Satılık olmayan taş:** Gece pazarında Denkli tüccarın tezgâhında kocaman bir taş durur. "Satılık değil. Katırın öbür yanı boş kalmasın" [doğrulanmalı: D22]. Tezgâh hafta boyunca aynıdır, söz her gece değişir. Bir gece Saçaklı bir usta taşın çevresinde dolanır: "Yazık. Bundan ne güzel köşe olurdu." *İlk sürüm.*
+- **Satılık olmayan taş:** Gece pazarında Denkli tüccarın tezgâhında kocaman bir taş durur. "Satılık değil. Katırın öbür yanı boş kalmasın." Tezgâh hafta boyunca aynıdır, söz her gece değişir. Bir gece Saçaklı bir usta taşın çevresinde dolanır: "Yazık. Bundan ne güzel köşe olurdu." *İlk sürüm.*
 
 **Yıllar sonra**
 
@@ -238,13 +263,15 @@ Oyunda "Yörük" adı geçsin mi? Bu, hâlâ açık olan 11. soruna bağlı; kar
 | | Gerçek ad: Yörükler | Hayalî ad: Denkliler |
 | --- | --- | --- |
 | Artısı | Anında tanınır, sıcaktır, bir kültüre açıkça selam verir | Özgürce yazılır, yanılınca kimse incinmez, oyunun kendi malı olur |
-| Riski | Bugün de yaşayan bir topluluğun adıdır [doğrulanmalı: D8]. Oyundaki her yağma ve her yanlış ayrıntı onların hanesine yazılır | İlk gün bir cümlelik tanıtım ister |
+| Riski | Bugün de yaşayan bir topluluğun adıdır. Oyundaki her yağma ve her yanlış ayrıntı onların hanesine yazılır | İlk gün bir cümlelik tanıtım ister |
+
+Okuduğumuz birkaç kaynakta dernekler bu adı kendileri için kullanıyor; ada yönelik bir itiraza rastlamadık, ama bu kadarı topluluğun tamamı adına konuşmaya yetmez. [Bir festival haberinde](https://haber.sol.org.tr/haber/yoruk-festivaline-mehter-tepkisi-yorukler-mehteri-duyunca-daga-kacarmis-ne-ilgisi-var-330358) tartışılan ad değil, kültürün nasıl ve kimin eliyle sunulduğuydu; asıl özen orada gerekiyor.
 
 **Tavsiyemiz: oyunda hayalî ad.** Esini de saklamayalım; oyunun tanıtımında "Bu halk, Anadolu'nun konargöçerlerinden esinlendi" diyelim.
 
 **Önerdiğimiz adlar:**
 
-- **Denkliler:** "Denk" hem bağlanmış yüktür hem denge [doğrulanmalı: D9].
+- **Denkliler:** Bu halkın dilinde "denk" hem bağlanmış yüktür hem denge.
 - **Saçaklılar:** Saçak, damın sokağa uzanan ucudur. Denkliler'e göre ise saçak kilimde olur. Bu tartışma sürüyor.
 
 **İlk sürüm:** iki ad ve saçak tartışması.
@@ -257,7 +284,7 @@ Oyunda "Yörük" adı geçsin mi? Bu, hâlâ açık olan 11. soruna bağlı; kar
 
 **Gece konusunda neden bu kadar katılar?** Eskiden onlar da gece savaşırdı. Bir gece iki ordu karanlıkta çarpıştı. Gün doğunca iki taraf da karşısında kendi akrabalarını gördü. O sabahtan kalan kural kısadır: **"Yüzünü görmediğine vurma."**
 
-Gece yürüyen ordunun bedelini onlar keser. Asker yolda eksilir, varan yaralı varır, dönüşte yaralar yeniden kanar. Halk buna lanet der; kadimler bu sözü ne doğrular ne düzeltir. Geceyi bozanı da unutmazlar: kin değil, kayıt tutarlar. Arayı düzeltmek uzun ve zor iştir. Ambarın çevresinde dolanan küçük hırsıza ise karışmazlar: "Onun yüzünü görmek, nöbetçinin işi." (Önerimiz. Hırsızlığı kimin yapacağı senin kararın.)
+Gece vurmaya giden ordunun bedelini onlar keser. Asker yolda eksilir, varan yaralı varır, dönüşte yaralar yeniden kanar. Halk buna lanet der; kadimler bu sözü ne doğrular ne düzeltir. Geceyi bozanı da unutmazlar: kin değil, kayıt tutarlar. Arayı düzeltmek uzun ve zor iştir. Ambarın çevresinde dolanan küçük hırsıza ise karışmazlar: "Onun yüzünü görmek, nöbetçinin işi." (Önerimiz. Hırsızlığı kimin yapacağı senin kararın.)
 
 **Neden en güçlüye bakarlar?** Çünkü bir zamanlar en güçlü onlardı ve sonunu biliyorlar. Büyüyenin çevresinde önce bir, sonra birkaç gözcü belirir. Sefere çıkarken iki kere düşündürürler. Nedenini sorana: "İlk siz değilsiniz."
 
@@ -310,8 +337,72 @@ Yanıtlar önerimizdir. Hepsi "ilk sürüm" içindir.
 
 - **Köprü levhaları:** Artık ölçenle hissedeni değil, kalanla geçeni konuşturuyor.
 - **Mesafeli komşu:** Kuytu'nun az konuşan havası kadimlere geçti.
-- **Harabe:** Dönmeyen Saçaklı'nın kentinden aşınmış bir eşik, dönmeyen Denkli'nin yurdundan ocak taşları ve başka yeşil biten bir ot halkası kalır [doğrulanmalı: D10]. **İlk sürüm.**
+- **Harabe:** Dönmeyen Saçaklı'nın kentinden aşınmış bir eşik, dönmeyen Denkli'nin yurdundan ocak taşları ve başka yeşil biten bir ot halkası kalır. **İlk sürüm.**
+
+## Sınama
+
+### Tasarım ilkeleriyle
+
+Açık bir sorunun yanıtına bağlı olan ya da kuralı henüz yazılmayan "geçti" sayılmadı. İlkelerin tam metni: [tasarım ilkeleri](tasarim-ilkeleri.md).
+
+| # | İlke | Sonuç | Neden |
+| --- | --- | --- | --- |
+| 1 | Amaç gülümsetmek | Geçti | Ayrıntıların hiçbiri güç satmaz, girişi zorlamaz |
+| 2 | Kısa günlük süre yeter | **Kaldı** | Vardiyalının ve yurt dışındakinin uykusu korunmuyor; kral olmak isteyen muhalifin süresi de ölçülmedi |
+| 3 | Öne emek geçirir | Bilgi yetmiyor | Son yerini yitirene ne kalacağı (21) ve halk ilişkisinin etkisi (23) açık |
+| 4 | Oyun kimse için bitmez | Bilgi yetmiyor | Köyü harabe olan dönerse ne olacağı (39) açık |
+| 5 | Şehir çok zor düşer | Geçti | Kent de oba da yalnızca günler süren kuşatmayla, gündüz düşer |
+| 6 | Asker değerlidir | Bilgi yetmiyor | Tezgâhının bir kısmını geride bırakan obanın teçhizatı nasıl hazırlayacağı yazılmadı |
+| 7 | Savaş gerçeğe yakındır | Bilgi yetmiyor | Savaş kuralları sonraki adımda; gecenin laneti ise bilerek gerçek dışıdır |
+| 8 | Birden çok strateji geçerli | Bilgi yetmiyor | İki halkın dengesi denenmedi |
+| 9 | Üçüncü güç mantıklıdır, en çok güçlüyü zorlar | Bilgi yetmiyor | Nedeni var; "en güçlü" kim (32), ödül kime (24, 25) açık |
+| 10 | Halklar arası ilişki herkesi etkiler | Bilgi yetmiyor | Nasıl etkileyeceği (23) açık |
+
+**En zayıf ilke: kısa günlük süre.** Geçmesi için bu oyunculara ayrı bir dinlenme saati gerekir. Bu, herkese Türkiye'nin gecesi kararınla çelişir; o yüzden önermiyoruz, eksiği açıkça yazıyoruz.
+
+### Senin yanıtlarınla
+
+| Yanıtın | Sonuç | Neden |
+| --- | --- | --- |
+| Yeni yön | Kısmen | İki halk, gelişen kabile ve ayrıntılar var; savaş mekaniği ile halkların dengesi sonraki adımda |
+| Önceki taslaklar | Karşılandı | İkisi de seçilmedi, yalnızca beğenilen parçalar taşındı |
+| Kral ve destek | Karşılandı | Destek belirler; ortak iş, güçlü ittifak olmadan bitmez |
+| Kralın süresi | Kısmen | Süre yok, muhalefetin yolu açık; bu yolun kısa güne sığdığı gösterilmedi |
+| Türkiye'nin gecesi ve hırsızlık | Kısmen | Saldırıya izin yok, nöbetçi sonucu belirler; hırsızlığı kimin yapacağını sana soruyoruz |
+| Varış anı | Kısmen | Varış sayılır, önceden haber yok; gece yürüyüp sabah varanın cezasını sana soruyoruz |
+| Gece saldırısının bedeli | Kısmen | Örneğin adım adım işlendi; gece yürümenin hiçbir mevsimde kârlı olmadığı henüz gösterilmedi |
+| Gece pazarı | Kısmen | Mal geceye özel, etki küçük, katılım isteğe bağlı; çok önemsediğin sınırlar ve denge sonraki adımda sınanacak |
+| Tüccar ve tehlike | Karşılandı | Tehlike yürüyeni bulur; tüccar şehre sığınır, ilk ışıkla ayrılır |
+| Kadimler adı | Karşılandı | Üçüncü gücün adı her yerde bu |
 
 ## Karar listesi
 
-(9. kalemde yazılacak)
+"Evet" ya da "hayır" demen yeter.
+
+| # | Soru | Önerimiz |
+| --- | --- | --- |
+| Kavram | Oyunu bu göçenler ile yerleşenler üstüne kuralım mı? | Evet |
+| 11 | Gerçek topluluk ve yöre adları yerine hayalî adlar mı kullanalım? | Evet; esini tanıtımda açıkça söyleyelim |
+| 40 | Göç, en küçük hâliyle ilk sürümde olsun mu? | Evet; göçsüz iki halk birbirine benzer. Kâğıt üstündeki deneme tutmazsa ilk sürüm tek halkla açılır |
+| 41 | Mevsimler gerçek takvimi değil, oyunun kendi takvimini mi izlesin? | Evet; yoksa yılda yalnızca iki göç olur. Bedeli: temmuzda kar yağabilir |
+| 42 | Gece yürüyüp sabah varan ordu yalnızca kayıp mı versin, kadimlerden ceza almasın mı? | Evet; ceza, gece vurana kalsın |
+| 43 | Gece hırsızlığını oyuncular değil, dünyanın haydutları mı yapsın? | Evet; yoksa yatarken "bu gece kim gelir?" diye düşünülür |
+| 44 | Ele geçirilen oba oba, kent kent kalsın mı? | Evet; bedeli, alanın öteki halkın kurallarını da öğrenmesi |
+| 45 | Gece hiç giremeyen, tüccarına kalıcı sipariş verebilsin mi? Reddettiğin "bırak, sabah öğren" yoluna yakındır. | İlk sürümde hayır; eksikliği duyulursa sonra |
+
+Acele etmeyen sorular [soru listesinde](patrona-sorular.md#karar-bekleyenler) duruyor.
+
+## Nereden esinlendik?
+
+Kaynakların ne kadar güçlü olduğu [araştırma raporunda](halk-kulturu-arastirmasi.md) yazılıdır; akademik makalelerin yalnızca özetleri okundu.
+
+| Bilgi | Yöresi, dönemi | Kaynak | Biz neyi değiştirdik? |
+| --- | --- | --- | --- |
+| Göçer Yörükler yazı yaylada, kışı ılık kıyıda geçirir. Birçoğu 19. yüzyıl ortasından sonra çiftçiliğe yerleşti | Toroslar, Ege ve Akdeniz kıyısı; bugün de süren örnekleri var | [Ansiklopedi maddesi](https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/yoruk), [haber, 2023](https://hurriyetdailynews.com/turkish-nomads-embark-on-winter-migration-188159) | Halk hayalîdir; yükü ve yolu oyuncu seçer |
+| Göçerler kirayla yük taşırdı; şehirlerin tahılı da bu yüklerdendi | Osmanlı dönemi, demiryolundan önce; yöresi belirtilmemiş | [Makale, 2019](https://dergipark.org.tr/tr/pub/deusosbil/issue/43017/527854), [makale, 2014](https://repository.bilkent.edu.tr/items/23966488-69c8-4f70-9cf6-168c9a536b44/full) | Deve yerine çoğu kez katır var; "Dağ gören buğday" sahnesi bizim |
+| Şehirliler yazın yakındaki bağ evlerine taşınır | Kayseri, bugün; tek ve zayıf kaynak | [Gezi yazısı, 2026](https://www.yeniasir.com.tr/pazar/2026/04/05/selcuklunun-kalbi-kayseri-1) | "Buna göç demezler" şakası bizim |
+| İmece: bir işi çok kişinin gönüllü olarak birlikte görmesi | Türkiye kırsalı; dönemi belirtilmemiş | [Makale, 2020](https://agris.fao.org/search/en/records/675981a0c7a957febdf99ada) | Ortak merdiven ve sırayla kurulan çadırlar bizim |
+| Yoldan geçeni ağırlayan köy odası | Gümüşhane'nin Sarıçiçek köyü, 1873'ten bugüne; tek kaynak | [Haber, 2023](https://www.gzt.com/gundem/150-yillik-ahsap-islemeli-koy-odalarinda-bulusma-gelenegi-surduruluyor-2038983) | Kilitlenmeyen kapı ve obadaki boş minder bizim |
+| "Yörük", bugün de kullanılan bir topluluk adıdır | Antalya ve Afyonkarahisar dernekleri, 2022 | [Haber, 2022](https://haber.sol.org.tr/haber/yoruk-festivaline-mehter-tepkisi-yorukler-mehteri-duyunca-daga-kacarmis-ne-ilgisi-var-330358) | Oyunda hayalî ad öneriyoruz |
+
+Şunlar dünyamızın kurgusudur, kaynağı henüz doğrulanmadı ve gerçek âdet diye sunulacaksa oyuna girmeden doğrulanacak: anızda otlatma, iki yana denk bağlanan yük ve "denk"in iki anlamı, dengeyi tutan taş, sisli yayla, sokağa taşan saçak, çadır çevresindeki su arkı, kilerin hava deliği, sırığa asılan peynir tulumu, çiçek oymalı tavan, kavalın ardına dizilen sürü, karışla ölçmek, bacadaki leylek, boş dönmeyen tabak, ustanın damgası, eski yurtta kalan ot halkası.

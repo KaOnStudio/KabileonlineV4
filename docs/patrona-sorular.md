@@ -14,11 +14,11 @@ Yeni yönünden doğanlar (KAON-0006). Hepsi bir arada, özetiyle: [yasayan-anad
 | --- | --- | --- |
 | Kavram | Yaşayan Anadolu'nun göçenleri ile yerleşenleri üstüne kuralım mı? | Evet |
 | 11 | Oyunda gerçek bir topluluk ya da yöre adı geçsin mi, yoksa dünya hayalî mi olsun? | Hayalî adlar; esin, tanıtımda açıkça söylensin ([ad meselesi](yasayan-anadolu.md#ad-meselesi)) |
-| 40 | Göç, en küçük hâliyle ilk sürümde olsun mu? (S15) | Evet; göçsüz iki halkın farkı görünüşte kalır. Kâğıt üstündeki deneme tutmazsa ilk sürüm tek halkla açılır |
-| 41 | Mevsimler, gerçek takvimi değil, oyunun kendi takvimini mi izlesin? (S13) | Evet; gerçek takvimde yılda yalnızca iki göç olur. Bedeli: temmuzda kar yağabilir |
+| 40 | Göç, en küçük hâliyle ilk sürümde olsun mu? | Evet; göçsüz iki halkın farkı görünüşte kalır. Kâğıt üstündeki deneme tutmazsa ilk sürüm tek halkla açılır |
+| 41 | Mevsimler, gerçek takvimi değil, oyunun kendi takvimini mi izlesin? | Evet; gerçek takvimde yılda yalnızca iki göç olur. Bedeli: temmuzda kar yağabilir |
 | 42 | Gece yürüyüp sabah varan ordu yalnızca kayıp mı versin, kadim ceza almasın mı? | Evet; ceza gece vurana kalsın ([gece kuralı](gece-kurali.md#varış-kuralı)) |
 | 43 | Gece hırsızlığını oyuncular değil, dünya mı yapsın? | Evet; oyuncu yaparsa "bu gece kim gelir?" sorusu geri döner ([karşılaştırma](gece-kurali.md#hırsızlık-ve-kundaklama)) |
-| 44 | Ele geçirilen oba ya da kent kendi yaşayışını korusun mu? (S14) | Evet; bedeli, fethedenin öteki halkın kurallarını da öğrenmesi |
+| 44 | Ele geçirilen oba ya da kent kendi yaşayışını korusun mu? | Evet; bedeli, fethedenin öteki halkın kurallarını da öğrenmesi |
 | 45 | Gece hiç giremeyen, tüccarına kalıcı sipariş verebilsin mi? Reddettiğin "bırak, sabah öğren" yoluna yakındır. | İlk sürümde hayır; eksikliği duyulursa sonra |
 
 Acele etmeyenler:

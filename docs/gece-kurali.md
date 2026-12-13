@@ -109,15 +109,15 @@ Gece hücum da çembere vurmak da gece saldırısıdır; taban bedeli ve kadim c
 
 ## Oyuncunun gününde sınama
 
-Süreler, saatler tahmindir: gündüz kışın yaklaşık 08.00-17.15, yazın 05.15-20.05. Sonuçlar son düzeltmelerden öncedir; yeniden sınanana dek yükseltilmedi.
+Süreler, saatler tahmindir: gündüz kışın yaklaşık 08.00-17.15, yazın 05.15-20.05.
 
 | Oyuncu | Sonuç | Neden |
 | --- | --- | --- |
-| Akşam oynayan | Kısmen | Seferini de hücumunu da sabaha bırakır, geri kalmaz; hücum emri yeniden sınanmadı |
-| Gündüz işte olan | Kısmen | Koşullu emir askerini korur; çekilince malından verir, yağmayı sonradan öğrenir |
+| Akşam oynayan | Kısmen | Sefer, hücum ve yarma sabaha kalır, yetişir. Ama koşul yalnızca sefere yazılı; gece gelen takviyeye karşın hücum işler |
+| Gündüz işte olan | Kısmen | Yağmada koşullu emir askerini korur. Kuşatmada çekilemez; ilk hücumun o eve dönmeden gelmeyeceği yazılı değil |
 | Gece hiç girmeyen | Geçti | Yararda ve satışta geri kalmaz, gece mallarını görmez. Gündüz emeği daha uzun sürmemeli |
-| Yalnızca hafta sonu gündüz giren | Kısmen | Kuşatmaya yetişir; yanlış seçtiği ölçüyü bir hafta düzeltemez |
-| Göçen (akşam, hafta sonu) | Kısmen | Göç sığar, gece rahattır. Önü kesilirse bekleyişi sınırlıdır, ama o sırada üretmez |
+| Yalnızca hafta sonu gündüz giren | Kısmen | Şehri düşmeden yetişir; ama ordusu hafta içi hücumda eriyebilir, yanlış ölçüyü bir hafta düzeltemez |
+| Göçen (akşam, hafta sonu) | Kısmen | Göç sığar, gece rahattır; önü kesilirse kilitlenmez. Ama üretimi durur, geri dönerse o mevsim sürüsü az verir |
 | Vardiyalı, yurt dışındaki | Kaldı | Uyurken saldırı gelebilir |
 | Çalışan kral | Geçti | İşi sığar, yarışların arası açıktır |
 | Çalışan muhalif aday | Bilgi yetmiyor | Günlük süresi belli değil |
@@ -129,6 +129,8 @@ Süreler, saatler tahmindir: gündüz kışın yaklaşık 08.00-17.15, yazın 05
 **Pazar:** Haftada bir, 5-10 dakika yeter; yazın 21.30'da yatan da yetişir.
 
 **Göç:** 40-75 dakika, birkaç akşama ya da iki hafta sonuna bölünür.
+
+**4. adıma kalan iki öneri:** Sefer koşulu, hücum ve yarma emrine de konabilsin. Kuşatmanın en kısa süresi dolmadan ilk hücum yapılamasın; dengesi ayrıca sınanır.
 
 ## Patron'a sorular
 

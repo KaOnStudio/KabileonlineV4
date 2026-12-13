@@ -1,21 +1,41 @@
 # Patron'a sorular
 
-Direktif: KAON-0001. Eski sürüm incelemesinden sonra gözden geçirildi.
+Direktif: KAON-0001, KAON-0003 ile güncellendi.
 
-"Önerim" sütunu yalnızca öneridir. Sen yanıtlayana kadar soru açık kalır, öneri karar sayılmaz. 1. soru (işe alım için yazma izni) yanıtlandı ve çözüldü; numaralar değişmesin diye liste 2'den başlıyor. Gerekçeler ve öteki seçenekler [fark-analizi.md](fark-analizi.md) içinde; parantezdeki T kodları oradaki kararlardır.
+Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" sütunu yalnızca öneridir; sen yanıtlayana kadar soru açık kalır, öneri karar sayılmaz. Soru numaraları değişmez. Parantezdeki T kodları [fark-analizi.md](fark-analizi.md) içindeki kararlardır.
 
-## Önce bunlar: ilkeler sayfasını belirliyor
+## Karar bekleyenler
+
+### Önce bunlar
 
 | # | Soru | Önerim |
 | --- | --- | --- |
-| 4 | Eski oyundan seni en çok gülümseten üç an ya da özellik neydi? Koddan okuyamayacağımız tek şey bu. | Yok; yanıtın ilkeler sayfasının başına yazılır |
-| 5 | Dünya sonsuz mu sürsün, yoksa sezonlar hâlinde bitip yeniden mi başlasın? (T11) | Sezon (3-4 ay): geç katılana yeni başlangıç verir |
-| 6 | Uyuyan oyuncu nasıl korunsun? Eski sürümde gece koruması yok; kötü haberle uyanmak "günde yarım saat" hedefiyle çelişir. (T6) | Oyuncunun seçtiği 8 saatlik koruma ve sınırlı kayıp |
-| 7 | Şehir kaybı yeni oyunda olsun mu? Eski sürümde 100 göçmeni sağ kalan saldıran şehri alıyor; kazanması gerekmiyor, başkent de alınabiliyor (`version_1.0/func.php`, 1268-1280. satırlar). (T8) | Olsun; ama galibiyet şart, başkent alınamaz, hazırlığı önceden görülür |
-| 8 | Üçüncü güç yalnızca yapay zekânın mı, yoksa oyuncu o tarafa geçebilsin mi? (T15) | Yalnızca yapay zekânın |
-| 9 | Üçüncü gücün gelişimi en iyi oyuncuya göre ayarlanacak. Baskısı herkese eşit mi gelsin, yoksa güçlüye daha mı çok? (T15) | Güçlüye daha çok; yeni başlayan ezilmemeli |
+| 6 | Uyuyan oyuncu nasıl korunsun? İki fikrin de değerlendirildi. (T6) | [uyuyan-oyuncu-onerisi.md](uyuyan-oyuncu-onerisi.md) |
+| 19 | Eski sürümde morali yükselten yapı bir ibadethaneydi. Yeni oyunda gerçek bir inanca bağlı yapı olsun mu? Sunak fikrin bu soruyu öne aldı. (Y4) | Olmasın; moral meydan, çeşme ya da şenlik gibi yöresel bir yerden gelsin |
 
-## Eski sürümle ilgili olanlar
+| 20 | "Jitsu tarzı bir güç" ile ne düşünmüştün? | [uyuyan-oyuncu-onerisi.md](uyuyan-oyuncu-onerisi.md); tahminimiz savaşta seyrek kullanılan özel bir yetenek |
+
+### Yanıtlarından doğan sorular
+
+Gerekçeleri ve önerilerimiz [gerilimler.md](gerilimler.md) sonundaki tablodadır; parantezdeki S kodu oradaki satırdır.
+
+| # | Soru |
+| --- | --- |
+| 21 | Yeniden başlayan oyuncunun yanında kalan "kendisi" neyi kapsar? (S1) |
+| 22 | Bir ittifakta farklı ırklardan oyuncular olabilir mi? (S2) |
+| 23 | Kötü ırk ilişkisi doğrudan zarar mı versin, yalnızca fırsatları mı daraltsın? (S3) |
+| 24 | Üçüncü gücün ödüllendireceği "düzenli oynayan" kim? (S4) |
+| 25 | Üçüncü gücün ödüllendireceği "iyi oyuncu" güçlü olan mı, iyi davranan mı? (S5) |
+| 26 | Tatil ya da hastalık yüzünden günlerce giremeyenin şehirleri korunsun mu? (S6) |
+
+Tasarım ilkelerini yanıtlarınla sınarken iki soru daha çıktı:
+
+| # | Soru | Önerim |
+| --- | --- | --- |
+| 27 | Ticaretteki "en düşük düzey" sınırı herkes için mi, yoksa tüccar oyuncu emek vererek aşabilsin mi? Sınır bütün ticareti kapsarsa tüccarlık geçerli bir strateji olmaktan çıkar; bu, "birden çok strateji geçerlidir" ilkesiyle çelişir. | Kendiliğinden gelen geçim payı düşük kalsın; kervan ve pazar emeği veren daha çoğunu taşıyabilsin. Kuşatma ikisini de kessin |
+| 28 | "Arkadaşla kurgularken aklımızdan geçenler" arasından, bugün de mutlaka olsun dediğin bir iki fikir neydi? | Yok; dünya ve fraksiyonlar adımından önce bilmek isteriz |
+
+### Eski sürümle ilgili olanlar
 
 | # | Soru | Önerim |
 | --- | --- | --- |
@@ -25,20 +45,59 @@ Direktif: KAON-0001. Eski sürüm incelemesinden sonra gözden geçirildi.
 | 17 | v2'de general ve deniz ekrandan kaldırılmış. Bilerek mi, vakit yetmediği için mi? İkisini de özlüyor musun? (Y2, T18) | General dönsün, deniz sonraki sürüme kalsın |
 | 18 | Eski piyango her şehre asker ve altın dağıtıyordu. Böyle sürpriz günler oyunun sevilen bir parçası mıydı? (Y3, T16) | Sürpriz kalsın; askerî güç değil, süs ve ortak etkinlik versin |
 
-## Dünya ve kapsam
+### Dünya ve kapsam
 
 | # | Soru | Önerim |
 | --- | --- | --- |
 | 10 | İthaf edilen iki fraksiyon için aklında simge, yöre ya da huy var mı? Gerçek ad istemiyoruz; açık depoda da görünmeyecek. Arkadaşının ithaftan haberi ve rızası var mı? (T14) | Yöre seçimi bize kalır; ithafın kime olduğu belgelerde yazılmaz |
 | 11 | Dünya tümüyle hayal ürünü mü olsun, yoksa yörelerin adı açıkça geçsin mi? | Hayalî dünya, tanınır motifler |
 | 12 | v3 tanıtım sayfasındaki ana fikir (beklenmedik karanlık bir güç, düşen kutsal kale, dağılan krallıklar) bugünkü üçüncü güçle örtüşüyor. Bu çekirdek sürsün mü? | Çekirdek sürsün, adlar ve metin yeniden yazılsın |
-| 19 | Eski sürümde morali yükselten yapı bir ibadethaneydi. Yeni oyunda gerçek bir inanca bağlı yapı olsun mu? (Y4) | Olmasın; moral meydan, çeşme ya da şenlik gibi yöresel bir yerden gelsin |
 | 13 | İlk sürümde kaç kişi oynayacak: onlarca, yüzlerce, binlerce? Harita ve sunucu buna göre biçimlenir. (T13) | Yüzlerce |
 | 14 | Yalnızca tarayıcı mı? Telefonda tarayıcıdan oynanabilmesi şart mı? | Tarayıcı; telefonda da tam oynanabilir |
 | 15 | Yalnızca Türkçe mi? | İlk sürüm Türkçe |
 
+## Yanıtlananlar
+
+Bunlar Patron'un kararıdır (2026-12-13). Tırnak içindekiler kendi sözleridir.
+
+### 4. Seni en çok gülümseten üç şey
+
+1. Slogan: "El emeği göz nuru online strateji oyunu".
+2. "Arkadaşla kurgularken aklımızdan geçenler."
+3. "Oyunumu oynayan kullanıcıları gördükçe gelen o mutluluk."
+
+### 5. Dünya sonsuz mu, sezonluk mu? (T11)
+
+Sonsuz. "Sezon istemiyorum. İnsanların bir son ile değil, hobim kapsamında açık tutabildiğim süre boyunca oyunu oynamaya devam etmelerini istiyorum."
+
+### 7. Şehir kaybı olsun mu? (T8)
+
+Olsun, ama zor olsun.
+
+- **Yıkım ve fetih:** Şehir yıkılabilir; yıkmak "bayağı zor", ele geçirmek de aynı zorlukta.
+- **Başkent:** Fethedilebilir ama "baya zor". Başkenti düşen oyuncunun başka şehri varsa oraya kaçar ve orayı başkent yapar.
+- **Son şehir:** Düşünce "game over" denmez, oyuncu 0'dan başlar. Yanında yalnızca kendisi ve ilk başlangıçtaki kadar kaynak olur. İsterse öteki ırka geçer. Haritada buna göre, ıssız bir bölgeye yerleştirilir.
+- **Askerin değeri:** Birlik üretmek zordur: önce kılıç, zırh, ayakkabı ve yiyecek hazırlanır, sonra nüfusla birlikte birlik oluşur. "Diğer oyunlardaki gibi 100 tane bas saldır, ölsün, bir 100 tane daha bas gönder tarzı olmamalı."
+- **Kuşatma:** Vardır. Şehir, kendisinde olmayan kaynağı serbest ticaretle en düşük düzeyde bulabilir; kuşatma bunu keser.
+- **Lojistik:** Kuşatanın ikmali akmazsa isyan ve askerden kaçma gibi sonuçlar doğar.
+- **Bilerek düşürtme:** Kolay olmaz, çünkü "şehir yıkmak gerçekten uğraştırıcı olmalı."
+- **Geri çekilme ve iyileştirme:** Vardır; yaralıları kurtaran ve iyileştiren birlikler gerekir, mümkünse bunları destekleyen savaş stratejileri de.
+- **Genel:** "Savaş mekaniği mümkün olduğunca gerçeğe yakın olmalı."
+
+### 8. Üçüncü güç kimin? (T15)
+
+Yalnızca yapay zekânın; oyuncu seçemez. Saf kötülük değildir: bazen iyi oyuncuları, yeni oyuncuları ve düzenli oynayanları ödüllendirir. Üç ırk kendi arasında bir ilişki dinamiği kurar; bu ilişkinin durumu ırktaki tüm oyuncuları etkiler.
+
+### 9. Üçüncü gücün baskısı kime? (T15)
+
+Güçlü oyuncuya daha çok. Güçlü oyuncu, oyun bitmiş gibi etrafa saldıramaz; özellikle tedirgin edilir. Etrafında sürekli gözcüler görebilir ve bir yere sefer düzenlerken iki kere düşünür.
+
+### 1. İşe alım için yazma izni
+
+KAON-0001 içinde çözüldü.
+
 ## Bilmen gerekenler
 
-- **Olası parola sızıntısı.** Eski depoda boş olmayan veritabanı parolası alanları var: `version_1.0/piyango.php:5`, `version_1.0/antet.php:8` ve `include/asdc4we.php` (12 ve 22. satırlardaki bağlantılardan en az biri). İçeriklerini hiçbir yere yazmadık. Depo herkese açıksa ve bu parolalar herhangi bir yerde hâlâ kullanılıyorsa değiştirilmeli.
-- **Takma adlar.** Eski depoda geliştiricilerin takma adları geçiyor (`README.md:15-16`, `version_1.0/guide.php:38`, `version_1.0/piyango.php:58`). Yeni depolardaki "yalnızca KAON ve KaonStudio" kuralını eski depoya da uygulamak istersen buralar değişmeli.
+- **Takma adlar.** Eski depoda geliştiricilerin takma adları geçiyor (`README.md:15-16`, `version_1.0/guide.php:38`, `version_1.0/piyango.php:59`). Yeni depolardaki "yalnızca KAON ve KaonStudio" kuralını eski depoya da uygulamak istersen buralar değişmeli.
 - **Eski kodun ve varlıkların hakları belirsiz.** README, oyunun `devana` adlı bir çalışmaya dayandığını ve MIT lisansını söylüyor, ama lisans dosyası depoda yok. `include/flash/music/` altında adı başka bir oyunun müziğini gösteren dosyalar var. Önerim: yeni oyuna eski koddan ve varlıklardan hiçbir şey taşımamak; yalnızca fikirleri taşımak.
+- **Parola uyarısı kapandı.** Eski depo, proje kapatıldıktan sonra yayımlandı; değerlendirmene göre bugün risk oluşturmuyor.

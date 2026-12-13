@@ -1,6 +1,6 @@
 # Patron'a sorular
 
-Direktif: KAON-0001; KAON-0003, KAON-0004 ve KAON-0005 ile güncellendi.
+Direktif: KAON-0001; KAON-0003, KAON-0004, KAON-0005 ve KAON-0006 ile güncellendi.
 
 Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" sütunu yalnızca öneridir; sen yanıtlayana kadar soru açık kalır, öneri karar sayılmaz. Soru numaraları değişmez. Parantezdeki T kodları [fark-analizi.md](fark-analizi.md) içindeki kararlardır.
 
@@ -8,18 +8,18 @@ Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" s�
 
 ### Önce bunlar
 
-Son yönlendirmenden doğanlar (KAON-0005). Hepsi bir arada, özetiyle: [kavram-revizyonu.md](kavram-revizyonu.md#karar-listesi). Parantezdeki S kodu [gerilimler.md](gerilimler.md#patrona-sorular) satırıdır.
+Yeni yönünden doğanlar (KAON-0006). Hepsi bir arada, özetiyle: [yasayan-anadolu.md](yasayan-anadolu.md#karar-listesi). Parantezdeki S kodu [gerilimler.md](gerilimler.md#patrona-sorular) satırıdır.
 
 | # | Soru | Önerim |
 | --- | --- | --- |
-| Taslak | Hangi dünya: A (Kuytu) mı, B (Yarım Kalan İşler) mi? | B; şartı [tavsiyede](kavram-revizyonu.md#ekibin-tavsiyesi) |
-| 29 | Kralı, servet ve ordu değil, halkının desteği mi belirlesin? (S7) | Evet; para ve ticaret aday yapar, desteği satın alamaz |
-| 31 | Sevilen kral da art arda birkaç dönemden sonra ara versin mi? (S9) | Evet |
-| 34 | Gece herkes için Türkiye'nin gecesi olsun mu? | Evet |
-| 35 | Şehre saldırı iki tam gündüz önceden görünsün mü? | Evet |
-| 36 | Gece kuralını bozan ordusunu, üçüncü güçle kişisel ilişkisini ve varsa tahtını yitirsin mi? | Evet |
-| 37 | Gece pazarı ve gece yapıları: A (teklifini bırak, sabah öğren), B (seyrek, canlı pazar gecesi), C (her gece canlı)? | A; gerekçesi [gece-kurali.md](gece-kurali.md#gece-pazarı-ve-gece-yapıları) |
-| 38 | Gece haritada tehlike dünyadan gelsin ve yalnızca bilerek yürüyeni mi bulsun? "Tekin olmamalı" sözünü böyle okuduk: şehir rahat, yolda konaklayan güvende, gece yürüyen risk alır. | Evet; konaklayan da tehlikede olsun dersen [gece kuralı](gece-kurali.md#gece-yolu) değişir |
+| Kavram | Yaşayan Anadolu'nun göçenleri ile yerleşenleri üstüne kuralım mı? | Evet |
+| 11 | Oyunda gerçek bir topluluk ya da yöre adı geçsin mi, yoksa dünya hayalî mi olsun? | Hayalî adlar; esin, tanıtımda açıkça söylensin ([ad meselesi](yasayan-anadolu.md#ad-meselesi)) |
+| 40 | Göç, en küçük hâliyle ilk sürümde olsun mu? (S15) | Evet; göçsüz iki halkın farkı görünüşte kalır. Kâğıt üstündeki deneme tutmazsa ilk sürüm tek halkla açılır |
+| 41 | Mevsimler, gerçek takvimi değil, oyunun kendi takvimini mi izlesin? (S13) | Evet; gerçek takvimde yılda yalnızca iki göç olur. Bedeli: temmuzda kar yağabilir |
+| 42 | Gece yürüyüp sabah varan ordu yalnızca kayıp mı versin, kadim ceza almasın mı? | Evet; ceza gece vurana kalsın ([gece kuralı](gece-kurali.md#varış-kuralı)) |
+| 43 | Gece hırsızlığını oyuncular değil, dünya mı yapsın? | Evet; oyuncu yaparsa "bu gece kim gelir?" sorusu geri döner ([karşılaştırma](gece-kurali.md#hırsızlık-ve-kundaklama)) |
+| 44 | Ele geçirilen oba ya da kent kendi yaşayışını korusun mu? (S14) | Evet; bedeli, fethedenin öteki halkın kurallarını da öğrenmesi |
+| 45 | Gece hiç giremeyen, tüccarına kalıcı sipariş verebilsin mi? Reddettiğin "bırak, sabah öğren" yoluna yakındır. | İlk sürümde hayır; eksikliği duyulursa sonra |
 
 Acele etmeyenler:
 
@@ -74,8 +74,7 @@ Tasarım ilkelerini yanıtlarınla sınarken bir soru daha çıktı:
 | # | Soru | Önerim |
 | --- | --- | --- |
 | 10 | İthaf edilen iki fraksiyon için aklında simge, yöre ya da huy var mı? Gerçek ad istemiyoruz; açık depoda da görünmeyecek. (T14) Rıza kısmını yanıtladın: taslaklar tamamlanınca arkadaşına sen ileteceksin. O zamana kadar rıza alınmış saymıyoruz. | Yöre seçimi bize kalır; ithafın kime olduğu belgelerde yazılmaz |
-| 11 | Dünya tümüyle hayal ürünü mü olsun, yoksa yörelerin adı açıkça geçsin mi? | Hayalî dünya, tanınır motifler |
-| 12 | v3 tanıtım sayfasındaki ana fikir: beklenmedik karanlık bir güç, düşen kutsal kale, dağılan krallıklar. Güç kısmını düzelttin: "safi karanlık" değil (yanıt 8). Kalan: düşen kale ve dağılan krallıklar sürsün mü? | Sürmesin; iki yeni taslakta da yok. Sürsün dersen kavram yeniden ele alınır |
+| 12 | v3 tanıtım sayfasındaki ana fikir: beklenmedik karanlık bir güç, düşen kutsal kale, dağılan krallıklar. Güç kısmını düzelttin: "safi karanlık" değil (yanıt 8). Kalan: düşen kale ve dağılan krallıklar sürsün mü? | Sürmesin; yeni kavramda da yok. Sürsün dersen kavram yeniden ele alınır |
 | 13 | İlk sürümde kaç kişi oynayacak: onlarca, yüzlerce, binlerce? Harita ve sunucu buna göre biçimlenir. (T13) | Yüzlerce |
 | 14 | Yalnızca tarayıcı mı? Telefonda tarayıcıdan oynanabilmesi şart mı? | Tarayıcı; telefonda da tam oynanabilir |
 | 15 | Yalnızca Türkçe mi? | İlk sürüm Türkçe |
@@ -101,7 +100,7 @@ KAON-0005'te yanıtlandı.
 - Gece, gerçek gecedir: güneşin batımından doğumuna kadar. Amaç, oyuncunun "acaba saldırı alır mıyım" diye düşünmeden ailesiyle birlikte olması.
 - Bu sürede saldırı olmamalı. Yapılabilir, "ama bedeli çok ağır olmalı." Bedeli üçüncü güç uygular.
 - "Geceleri haritalar tekin olmamalı." Bunu nasıl okuduğumuz 38. sorudur.
-- Ekibin kişisel gece sükûneti önerisi bu hâliyle kabul edilmedi. Nasıl işleyeceğine dair yeni önerimiz: [gece-kurali.md](gece-kurali.md) (34-38. sorular).
+- Ekibin kişisel gece sükûneti önerisi bu hâliyle kabul edilmedi. KAON-0006'da 34-38. soruları da yanıtladın (aşağıda); bunlara göre yazılan kural: [gece-kurali.md](gece-kurali.md).
 
 ### 7. Şehir kaybı olsun mu? (T8)
 
@@ -152,6 +151,45 @@ Bir taslak seçmedin, revizyon istedin: "Şu anki taslaklar biraz daha ırk sava
 - **Kabile:** "Biz zaten kabileyiz. O yüzden savaşlar az, insanlar değerli olmalı." Yine de savaşa itilebilir: ortak kaynak alanları ve "dungeon vari bazı yapılar" olabilir.
 - **Ticaret:** Öne çıkmalı. Yalnızca geceleri açılan, bütün ırklarla alım satım yapılabilen bir pazar olabilir.
 - **Kral yarışı:** Irkın içinde de rekabet olmalı; oyuncu ırkının kralı olabilmeli. "Tek oyuncu hiçbir şekilde güç değildir." Aday gücünü yanında toplananlardan, ittifaklardan, ticaretten ve oyun içi paradan alır.
+
+### Yeni yön: yaşayan bir Anadolu (KAON-0006)
+
+KAON-0005'in iki taslağını (Kuytu, Yarım Kalan İşler) olduğu gibi seçmedin; beğenilen parçalar yeni yöne taşınabilir.
+
+"Daha Anadolu vari bir şey istiyorum aslında. Yörükler ile şehirliler gibi. Farklı özellikler de kazandırmalıyız ama. Sanat, kültür, bilim de olmalı kabile isek. En başındaysak işin, bunların da gelişmesini izlemeliyiz. Bir de dünyamız sınırsız, bunlar sürekli gelişmeli. Buradaki daha standart bir ırk kavramı gibi. Beni biraz şaşırtmalı, detayı ile gülümsetmeli. Ne demiştik: el emeği göz nuru. Yani detaylar, savaş mekaniği ve kültürü ile yaşayan bir oyun olmalı."
+
+Üçüncü güçten "kadimler" diye söz ediyorsun; belgelerde bu adı kullanıyoruz.
+
+### 29. Kralı halkının desteği mi belirlesin? (S7)
+
+Şimdilik evet; "bunu değiştirebiliriz." Ek: "Kralın güçlü bir ittifaka da ihtiyacı var."
+
+### 31. Sevilen kral ara versin mi? (S9)
+
+Hayır. Gücü azalınca yerine başkası kral olabilir; "muhalif güçlerden yeni kral doğabilir. O yüzden kral ve ittifakı her zaman uyanık olmalı."
+
+### 34. Gece herkes için Türkiye'nin gecesi mi?
+
+Evet. Gece saldırıya izin yok, ama "küçük hırsızlıklar, kundaklamalar" olabilir. Sonucu, şehrin kendini ne kadar koruduğuna ve geceye ne kadar nöbetçi ayırdığına bağlıdır. Hırsızlığı kimin yapacağı 43. sorudur.
+
+### 35. Saldırı iki gündüz önceden görünsün mü?
+
+Gerek yok. Saldırının başlatıldığı değil, ulaştığı zaman dikkate alınır. Ordunun gecede kaldığı süre, kaybını ve kadim cezayı etkiler. Gece saldırısı kadimlerle ilişkiyi kalıcı olarak değiştirir; iyileştirmek zor olmalıdır.
+
+### 36. Gece kuralını bozmanın bedeli ne?
+
+Ağır, ama taht ya da bütün ordu yitirilmez; bedel yolda kayıptır. Örneğin: A'dan B'ye gece saldıran, B'ye ulaşmadan kayıp verir, askerlerinin çoğu yaralı hâlde savaşır. Dönüşte gece yine üzerine çöker; dönüş geceye denk gelmezse "lanetin etkisi ile askerlerde kanama" gibi etkiler olur.
+
+### 37. Gece pazarı nasıl olsun?
+
+- Teklifi bırakıp sabah öğrenme reddedildi.
+- Gece etkinlikleri oyuncuyu bir anda ileri atmamalı, ama gece girene "neden girdim" de dedirtmemeli.
+- Pazarda bütün ırklar bulunur. Kadimlerin ürünleri çok güçlü değildir, ama yalnızca gece pazarından alınır; öteki ırkın malı da gece alınır.
+- Zorunlu değil, isteğe bağlıdır; küçük küçük etkileri olur. "Limitler ve denge çok önemli."
+
+### 38. Gece tehlikesi dünyadan gelsin, yürüyeni mi bulsun?
+
+Evet, ama ticaret korunmalı ve gecede ticaret olmalı. "Tüccarlar gece çöktüğünde şehirlere sığınır ve orada gece pazarlarını kurarlar, sabahın ilk ışıkları ile ayrılırlar."
 
 ### 1. İşe alım için yazma izni
 

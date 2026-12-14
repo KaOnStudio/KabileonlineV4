@@ -52,10 +52,10 @@ Bu ilkelerin savaşa, geç katılana ve ırk ilişkisine nasıl uygulandığı: 
 | Çekişme | Soru |
 | --- | --- |
 | Uzun ara (2) ile şehrin düşebilmesi (5) | 26 |
-| Gece aileye kalır (2) ile gece kuralı: gündüz uyuyan vardiyalı çalışan ile saati farklı ülkedeki oyuncu kuralda korunmuyor | 46 |
+| Gece aileye kalır (2) ile gece kuralı: gündüz uyuyan vardiyalı çalışan ile saati farklı ülkedeki oyuncu da korunacak (karar, KAON-0017); yolu [öneridir](gece-korumasi.md) | 47, 48 |
 | Emeğin karşılığı (3) ile sıfırdan başlamak (4) | 21 |
 | Emeğin karşılığı (3) ile ırk ilişkisinin herkesi etkilemesi (10) | 23 |
 | Kısa günlük süre (2) ile düzenli oynayana ödül (9) | 24 |
 | Güçlüye baskı ile iyi oyuncuya ödül (ikisi de 9) | 25 |
 
-Sonucu bu yanıtlara ya da başka bir açık soruya bağlı olan mekaniğe "geçti" denmez, "bilgi yetmiyor" denir. Örnek: 2. ilkenin sorusu, gündüz uyuyan vardiyalı çalışan ile saati farklı ülkedeki oyuncu için "bilgi yetmiyor" der (46. soru).
+Sonucu bu yanıtlara ya da başka bir açık soruya bağlı olan mekaniğe "geçti" denmez, "bilgi yetmiyor" denir. Örnek: 2. ilkenin sorusu, gündüz uyuyan vardiyalı çalışan ile saati farklı ülkedeki oyuncu için "bilgi yetmiyor" der (47. soru).

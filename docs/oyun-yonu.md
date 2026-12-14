@@ -8,7 +8,8 @@ Patron'un oyunu bağlayan ilke ve kararları, geliş sırasıyla. Sonraki karar 
 - KAON-0003: sonsuz dünya, çok zor şehir kaybı, değerli asker.
 - KAON-0005: "biz zaten kabileyiz", kral yarışı, gerçek gece, tebessüm.
 - KAON-0006: Anadolu, iki halk örneği, yaşayan kültür, gece kuralı, kadimler.
-- KAON-0015: hikâye prototiple birlikte sürer; göçen ve yerleşen ikilisi kesin değil; ilkelerin uyarlanması onaylandı.
+- KAON-0015: hikâye prototiple birlikte sürer; ilkelerin uyarlanması onaylandı.
+- KAON-0017: kurgu "3+2", emek zinciri kabul, vardiyalı ve yurt dışındaki oyuncu da korunur.
 - Sonda: sınırlar ve eski sürümden kalan dersler.
 
 ## İlkeler (KAON-0001)
@@ -53,15 +54,25 @@ Patron'un belirlediği ve her tasarım kararını bağlayan ilkeler:
 
 Kavram önerisi [yasayan-anadolu.md](yasayan-anadolu.md), gece kuralı önerisi [gece-kurali.md](gece-kurali.md) dosyasındadır; Patron ikisini de henüz onaylamadı.
 
-## Son kararlar (KAON-0015)
+## Son kararlar (KAON-0017)
 
 Öncekilerle çelişirse bu bölüm geçerlidir:
 
+- **Kurgu yönü:** "3+2 olsun." Ana yön Tuhaf Tezgâh'tır: köy, insanların yan yana oturtulmasıyla gelişir. Üstüne Keçi mi, Dev mi? yönünün söylentileri eklenir. Göçen ve yerleşen ikilisi ile Dünür Kapısı seçilmedi; eski belgelerde bunlara dayanan kurallar (göç, oba, mevsim) geçersizdir.
+- **Emek zinciri kabul edildi:** "emek zinciri de ok. zaten prototip için detaylı bir şey istemiyorum." Prototip sade tutulur, savaş kuralı olmadan ve deneme sayılarıyla yapılır; kurgu ona yeni kural eklemez. Kural: [emek-zinciri.md](emek-zinciri.md).
+- **Vardiyalı çalışan ve yurt dışındaki oyuncu da korunur:** "evet onlarıda korumalıyız. bunu ekip düşünmeli bence. zamanlarıda var kaynaklarıda." KAON-0006'nın gece kararları yerinde durur.
+
+Bu kararların ayrıntısı öneridir, Patron henüz onaylamadı: birleşik kurgu, halklar ve adlar [kurgu.md](kurgu.md), koruma yolu [gece-korumasi.md](gece-korumasi.md) dosyasındadır.
+
+## Önceki kararlar (KAON-0015)
+
+Kurgu yönü ve gece koruması için KAON-0017 geçerlidir:
+
 - **Prototip ve hikâye birlikte yürür.** "evet. ama ekip hikayeye devam etmeli. hikaye ve kurgu oturdukça aslında bazı şeylerde daha netleşecek."
 - **Göçen ve yerleşen ikilisi kesin değildir:** onaylanmadı, reddedilmedi. "Kadimler vs 3. güç olmayacak mı? o sadece fikirdi. henüz bende emin değilim. ama herkesin yapmadığı eğlenceli bir şey istiyorum." KAON-0006'daki "yörükler ile şehirliler gibi" sözü bu yüzden örnek sayılır; ona dayanan her kural öneridir.
-- **Tasarım ilkelerinin uyarlanması onaylandı** ve [tasarim-ilkeleri.md](tasarim-ilkeleri.md) belgesine işlendi. Gündüz uyuyan vardiyalı ile yurt dışındaki oyuncunun gece kuralında korunmaması açıktır ([46. soru](patrona-sorular.md#önce-bunlar)).
+- **Tasarım ilkelerinin uyarlanması onaylandı** ve [tasarim-ilkeleri.md](tasarim-ilkeleri.md) belgesine işlendi.
 
-Patron'un seçimini bekleyen üç kurgu yönü [kurgu-yonleri.md](kurgu-yonleri.md) dosyasındadır; üçü de öneridir.
+Patron'un arasından seçtiği üç kurgu yönü [kurgu-yonleri.md](kurgu-yonleri.md) dosyasında kayıt olarak durur.
 
 ## Sınırlar
 

@@ -3,14 +3,14 @@
 ## Özet
 
 - Patron'un yanıtını bekleyen soruların ve verdiği yanıtların tek listesidir. Yanıtların kısa hâli [oyun-yonu.md](oyun-yonu.md) dosyasındadır.
-- Önce yanıtlanması istenen: üç kurgu yönünden hangisi? Ardından 11, 42, 43, 45 ve 46. sorular.
-- 40, 41 ve 44. sorular yalnızca göçen ve yerleşen ikilisi seçilirse gerekir.
+- Önce yanıtlanması istenen: 47-51 (son kararlarından doğanlar), ardından 11, 42, 43 ve 45. sorular.
+- Kurgu yönü seçildi ("3+2 olsun."). 40, 41 ve 44. sorular bu seçimle düştü; 46. soru yanıtlandı.
 - Onay bekleyen tek öneri: olağan günün yarım saatlik kısa hâli.
 - Patron'un yanıtları "Yanıtlananlar" bölümünde, soru numarasıyla durur.
 
 ## Nasıl okunur?
 
-Direktif: KAON-0001; KAON-0003, KAON-0004, KAON-0005, KAON-0006 ve KAON-0015 ile güncellendi.
+Direktif: KAON-0001; KAON-0003, KAON-0004, KAON-0005, KAON-0006, KAON-0015 ve KAON-0017 ile güncellendi.
 
 Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" sütunu yalnızca öneridir; sen yanıtlayana kadar soru açık kalır, öneri karar sayılmaz. Soru numaraları değişmez. Parantezdeki T kodları [fark-analizi.md](fark-analizi.md) içindeki kararlardır.
 
@@ -18,18 +18,18 @@ Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" s�
 
 ### Önce bunlar
 
-Yeni yönünden doğanlar (KAON-0006, KAON-0015). Göçen ve yerleşen ikilisinin ayrıntısı: [yasayan-anadolu-kadimler-ve-karar.md](yasayan-anadolu-kadimler-ve-karar.md#karar-listesi). Parantezdeki S kodu [gerilimler-sonuc.md](gerilimler-sonuc.md#patrona-sorular) satırıdır.
+Yeni yönünden ve son kararlarından doğanlar (KAON-0006, KAON-0017). Parantezdeki S kodu [gerilimler-sonuc.md](gerilimler-sonuc.md#patrona-sorular) satırıdır.
 
 | # | Soru | Önerim |
 | --- | --- | --- |
-| Kavram | Üç kurgu yönünden hangisini seçersin, ya da hangi parçalarını birleştirelim? | 3. yön (Tuhaf Tezgâh), üstüne 2. yönün söylentisi ([gerekçesi ve bedeli](kurgu-yonleri.md#tavsiyemiz)) |
-| 46 | Gündüz uyuyan vardiyalı çalışan ile saati farklı ülkedeki oyuncu, uykusunda saldırı alabiliyor. Onlar için ayrı bir koruma olsun mu? | Önerim yok. Ayrı dinlenme saati onları korur, ama herkese Türkiye'nin gecesi kararınla (34) çelişir |
+| 47 | Türkiye'nin gecesi herkes için aynen kalırken, uykusu gündüze düşen oyuncunun şehri o saatlerde de saldırıya kapansın mı? | Evet; gelen ordu geri dönmez, kapı açılınca varır. Kabul etmediğin kişisel sükûnete benzer, [farkları](gece-korumasi.md#tavsiye-a) yazılıdır |
+| 48 | Bu korumayı neden sormadan herkes seçebilsin, bedeli de "kapıdan kervan geçmez, saldırdığın gün korunmazsın" olsun mu? | Evet; savaşmayan ve ticaret yapmayan bunu neredeyse bedelsiz kullanır, [bu açık kapanmıyor](gece-korumasi.md#kötüye-kullanım) |
+| 49 | Halkların adı Düğümlüler ve Yamalılar kalsın mı? | Evet ([iki halk](kurgu.md#iki-halk)) |
+| 50 | Tezgâhtan çıkan tuhaf şey köye güç versin mi? | Hayır; süs, ün ve köyde görünen bir iz yeter |
+| 51 | Söylenti, çıktığı köyün adını taşısın mı? | Taşımasın; sahibi kendi işini ayrıntısından tanısın |
 | 11 | Oyunda gerçek bir topluluk ya da yöre adı geçsin mi, yoksa dünya hayalî mi olsun? | Hayalî adlar; esin, tanıtımda açıkça söylensin ([ad meselesi](yasayan-anadolu-kadimler-ve-karar.md#ad-meselesi)) |
-| 40 | *(Yalnızca göçen ve yerleşen seçilirse.)* Göç, en küçük hâliyle ilk sürümde olsun mu? | Evet; göçsüz iki halkın farkı görünüşte kalır. Kâğıt üstündeki deneme tutmazsa ilk sürüm tek halkla açılır |
-| 41 | *(Yalnızca göçen ve yerleşen seçilirse.)* Mevsimler, gerçek takvimi değil, oyunun kendi takvimini mi izlesin? | Evet; gerçek takvimde yılda yalnızca iki göç olur. Bedeli: temmuzda kar yağabilir |
 | 42 | Gece yürüyüp sabah varan ordu yalnızca kayıp mı versin, kadim ceza almasın mı? | Evet; ceza gece vurana kalsın ([gece kuralı](gece-kurali.md#varış-kuralı)) |
 | 43 | Gece hırsızlığını oyuncular değil, dünya mı yapsın? | Evet; oyuncu yaparsa "bu gece kim gelir?" sorusu geri döner ([karşılaştırma](gece-kurali.md#hırsızlık-ve-kundaklama)) |
-| 44 | *(Yalnızca göçen ve yerleşen seçilirse.)* Ele geçirilen oba ya da kent kendi yaşayışını korusun mu? | Evet; bedeli, fethedenin öteki halkın kurallarını da öğrenmesi |
 | 45 | Gece hiç giremeyen, tüccarına kalıcı sipariş verebilsin mi? Reddettiğin "bırak, sabah öğren" yoluna yakındır. | İlk sürümde hayır; eksikliği duyulursa sonra |
 
 Acele etmeyenler:
@@ -93,7 +93,20 @@ Tasarım ilkelerini yanıtlarınla sınarken bir soru daha çıktı:
 
 Bunlar Patron'un kararıdır; başlığında başka direktif yazmayanlar 2026-12-13 tarihlidir. Tırnak içindekiler kendi sözleridir.
 
-### Son kararların (KAON-0015, 2026-12-15)
+### Son kararların (KAON-0017, 2026-12-15)
+
+- **Kurgu yönü:** "3+2 olsun." Tuhaf Tezgâh seçildi; üstüne Keçi mi, Dev mi? yönünün söylentileri eklenir. Göçen ve yerleşen ikilisi ile Dünür Kapısı seçilmedi. Bu yüzden 40, 41 ve 44. sorular düştü. Birleşik kurgu önerimiz: [kurgu.md](kurgu.md).
+- **Emek zinciri:** "emek zinciri de ok. zaten prototip için detaylı bir şey istemiyorum." Kabul ettiğin beş öneri [emek-zinciri.md](emek-zinciri.md) belgesine işlendi:
+  1. Günde bir hesap, 06.00'da.
+  2. Malzemesi olmadığı için boşta kalan kişi, plan kaydedilirken tarlada sayılmaz.
+  3. Üç kişilik tek birlik tipi; dağıtılınca teçhizat döner, yiyecek dönmez.
+  4. Yapımı süren tezgâha önceden usta ve iş yazılamaz.
+  5. İlk prototip savaş kuralı olmadan, deneme sayılarıyla yapılır.
+- **46. Vardiyalı çalışan ve yurt dışındaki oyuncu:** "evet onlarıda korumalıyız. bunu ekip düşünmeli bence. zamanlarıda var kaynaklarıda." Korunacakları karardır; nasıl korunacakları önerimizdir: [gece-korumasi.md](gece-korumasi.md).
+
+### Önceki kararların (KAON-0015, 2026-12-15)
+
+Kurgu yönü ve 46. soru için KAON-0017 geçerlidir.
 
 - **Prototip yolu:** "evet. ama ekip hikayeye devam etmeli. hikaye ve kurgu oturdukça aslında bazı şeylerde daha netleşecek."
 - **İki halk kavramı:** Onaylanmadı, reddedilmedi; soru açık kalır. "Kadimler vs 3. güç olmayacak mı? o sadece fikirdi. henüz bende emin değilim. ama herkesin yapmadığı eğlenceli bir şey istiyorum." Okumamız (senin sözün değil): göçen ve yerleşen ikilisi bir fikirdi; kadimlerin bu kavramdaki yeri de sana açık görünmüyor. Sorunun yanıtı: [kurgu-yonleri.md](kurgu-yonleri.md#kadimler-ile-üçüncü-güç-aynı-şey-mi).

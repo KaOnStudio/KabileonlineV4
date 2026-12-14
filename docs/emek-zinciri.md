@@ -1,18 +1,32 @@
 # Emek zinciri: ilk prototipin çekirdek kuralı
 
-Direktif: KAON-0012. Durum: öneri. **Bu belgedeki bütün sayılar denemedir**; oynandıkça değişir.
+Direktif: KAON-0012; kural boşlukları KAON-0014, karar KAON-0017. Durum: **beş kural Patron'un kararı** (2026-12-15), gerisi öneri. **Bu belgedeki bütün sayılar denemedir**; oynandıkça değişir.
 
 ## Özet
 
 - Bir köyün var, içinde 12 kişi. Her gün kimin ne iş yapacağını sen söylersin.
-- Köy günde bir kez, sabah 06.00'da hesabını yapar. Buna **gün dönümü** diyoruz.
+- **Karar:** Köy günde bir kez, sabah 06.00'da hesabını yapar. Buna **gün dönümü** diyoruz. Beş karar ve Patron'un sözü aşağıdadır.
 - Toplanan malzeme yapıya, yapı tezgâha, tezgâh kılıca, zırha ve ayakkabıya dönüşür.
-- Üç takım teçhizat, dokuz yiyecek ve üç kişi bir araya gelince bir **birlik** kurulur. Biri eksikse kurulmaz.
-- Birliğe giden üç kişi artık çalışmaz ama sofraya oturur. Asker bu yüzden değerlidir.
-- Günde bir giriş yeter. Yüz kez giren, bir kez girenden fazlasını alamaz.
-- Girmediğin gün köy son planınla çalışır, hiçbir şey eksilmez. Örnekte bedeli, ikinci birliğin bir gün gecikmesidir.
+- **Karar:** Tek birlik tipi var, üç kişilik. Bir **birlik** üç takım teçhizat, dokuz yiyecek (deneme) ve üç kişi ister; biri eksikse kurulmaz. Dağıtılırsa teçhizat döner, yiyecek dönmez. Birliğe giden üç kişi çalışmaz ama sofraya oturur; asker bu yüzden değerlidir.
+- Günde bir giriş yeter. Yüz kez giren, bir kez girenden fazlasını alamaz. Girmediğin gün köy son planınla çalışır, hiçbir şey eksilmez; örnekte bedeli, ikinci birliğin bir gün gecikmesidir.
+- **Karar:** Malzemesi yetmediği için boşta kalan kişi, plan kaydedilirken tarlada sayılmaz; ama o gün gerçekten tarlaya gider. Hiç iş verilmemiş kişi plan kaydında da tarlada sayılır.
+- **Karar:** Yapımı süren tezgâha önceden usta ve iş yazılamaz; tezgâh bitince yazılır.
 - "Önce tezgâh" ilk birliği 4. günde kurar. "Önce ev" 6. günde kurar ama köyü daha kalabalık olur.
-- En zayıf yanı: savaş kuralı olmadığı için birliği erken kurmanın bu sürümde henüz bir getirisi yok.
+- **Karar:** İlk prototip savaş kuralı olmadan, deneme sayılarıyla yapılır. En zayıf yanı bundan doğar: birliği erken kurmanın henüz bir getirisi yok.
+
+## Patron'un kararı
+
+Patron'un sözü (2026-12-15), aynen: "emek zinciri de ok. zaten prototip için detaylı bir şey istemiyorum."
+
+Bu söz KAON-0014'ün beş önerisini kabul eder. Beşi karardır; sayıları ve örnekleri deneme kalır. Beşinin dışındaki ayrıntılar (sofra biçimi, depo ve liste sınırları) öneridir. Tablodaki cümleler önerinin sözleridir.
+
+| # | Karar | Deneme kalan |
+| --- | --- | --- |
+| 1 | Günde bir hesap, 06.00'da | Adım sırası, depo sınırı |
+| 2 | Malzemesi olmadığı için boşta kalan kişi plan kaydedilirken tarlada sayılmaz | Yok |
+| 3 | Üç kişilik tek birlik tipi; dağıtılınca teçhizat döner, yiyecek dönmez | Teçhizat ve yiyecek sayıları |
+| 4 | Yapımı süren tezgâha önceden usta ve iş yazılamaz | Yapı odun ve emek sayıları |
+| 5 | İlk prototip savaş kuralı olmadan, deneme sayılarıyla yapılır | Bütün sayılar |
 
 ## 1. Kural
 
@@ -60,20 +74,25 @@ Tarla, orman, ocak ve ağıl baştan vardır, yapılmaz.
 
 1. **Birlik kurar.** Hepsi hazırsa birlik hemen kurulur. Teçhizat ve yiyecek stoktan düşer, seçtiğin üç çalışan asker olur. Biri bile eksikse kurulmaz; kurulum kuyruğa alınmaz.
 2. **İş dağıtır.** Her çalışana bir iş verir. Plan, sen değiştirene kadar her gün aynen sürer. Gün dönümüne kadar istediğin kadar değiştirebilirsin; yalnızca son hâli sayılır.
-3. **Liste yazar.** Yapı listesinde en çok 3 yapı, her tezgâhın listesinde en çok 6 parça durur. Malzeme listeye yazınca değil, iş başlarken düşer; başlamamış iş bedelsiz silinir. Başlamış yapı silinmez, bitene kadar ilk sırada kalır.
-4. **Birlik dağıtabilir.** Üç kişi çalışan olur, teçhizat geri döner; 9 yiyecek dönmez.
+3. **Liste yazar.** Yapı listesinde en çok 3 yapı, her tezgâhın listesinde en çok 6 parça durur. Malzeme listeye yazınca değil, iş başlarken düşer; başlamamış iş bedelsiz silinir. Başlamış yapı silinmez, bitene kadar ilk sırada kalır. **Karar:** Yapımı süren tezgâha önceden usta ve iş yazılamaz; plan yazılırken tezgâhın bitmiş olması gerekir.
+4. **Birlik dağıtabilir.** Üç kişi çalışan olur ve iş verilmemiş sayılır (aşağıdaki boşta kalma kuralı). **Karar:** Teçhizat geri döner, yiyecek dönmez (deneme: 9 yiyecek).
 5. **Yarını görür.** Oyun, planın şu anki hâliyle yarın sabahki stok ve nüfusu önceden gösterir. Kuralda şans yoktur, sonuç aynen çıkar.
 
-**Sofra kuralı:** Tarladaki kişi sayısının 4 katı, nüfustan az olamaz. Az ise plan kaydedilmez, birlik de kurulmaz. Asker de günde 1 yiyecek yer ve yer tutar. Köy böylece aç kalmaz, stoktaki yiyecek yemekle azalmaz. Stok sıfırlansa bile sofra o günün hasadıyla kurulur; yalnızca yeni birlik bekler.
+**Sofra kuralı:** Tarlada sayılan kişinin (bkz. aşağıdaki kural) 4 katı, nüfustan az olamaz. Az ise plan kaydedilmez, birlik de kurulmaz. Asker de günde 1 yiyecek yer ve yer tutar. Köy böylece aç kalmaz, stoktaki yiyecek yemekle azalmaz. Stok sıfırlansa bile sofra o günün hasadıyla kurulur; yalnızca yeni birlik bekler.
 
-**Boşta kalma kuralı:** Yapacak işi olmayan o gün tarlaya gider. Bu, yeni gelen için, listesi biten için ve malzemesi yetmeyen usta için aynıdır. İş verilmemiş kişi, sofra kuralında da tarlada sayılır.
+**Boşta kalma kuralı (karar):** Gün dönümünde yapacak işi olmayan herkes tarlaya gider. Bu; yeni gelen, dağıtılan birliğin kişisi, listesi biten usta, malzemesi yetmeyen usta ya da yapıcı ve gereğinden fazla yapıcı için aynıdır. Plan kaydedilirken ise ikisi ayrılır:
+
+- **Sayılır:** Hiç iş verilmemiş kişi (ve tarlaya yazılan).
+- **Sayılmaz:** Bir işe yazılmış ama o işi o gün yapamayacak kişi; örnek, tezgâha yazılıp malzemesi yetmeyen usta. Yine de o gün gerçekten tarlaya gider ve hasada girer.
+
+Sayılan kişi hep gerçekten tarlaya gidenlerin içindedir; yalnızca fazlası sayılmaz. Bu yüzden plan girmediğin günlerde de köyü aç bırakmaz: yeni gelen iş verilmemiş olduğundan tarlaya gider (+4 yiyecek), nüfus en çok 1 artar. Kayıtta bakılan, 5. maddedeki yarın sabah hesabıdır.
 
 ### Gün dönümü
 
-Her sabah 06.00'da (Türkiye saati), hep bu sırayla:
+**Karar:** Günde bir hesap, her sabah 06.00'da (Türkiye saati). Adımların sırası ve sınırlar deneme; sıra hep şudur:
 
-1. **Yapı.** Yalnızca listedeki ilk yapı üzerinde çalışılır. Başlarken odununun tamamı düşer; odun yetmezse başlamaz. Emek birikir, yarım kalan ertesi gün sürer. Gerekenden fazla yapıcı tarlaya gider. Biten tezgâhta o sabahtan sonra çalışılır.
-2. **Demirhane, sonra saraçhane.** Her usta listedeki sıradaki parçayı yapar. Sıradakinin malzemesi yetmiyorsa liste atlamaz, bekler. Biten parça rafa konur; rafın sınırı yoktur.
+1. **Yapı.** Yalnızca listedeki ilk yapı üzerinde çalışılır. Başlarken odununun tamamı düşer; odun yetmezse başlamaz ve yapıcılar tarlaya gider. Emek birikir, yarım kalan ertesi gün sürer. Gerekenden fazla yapıcı tarlaya gider. Biten tezgâh o sabah çalışmaz: ustası ve işi, bitmeden yazılamamıştı.
+2. **Demirhane, sonra saraçhane.** Her usta listedeki sıradaki parçayı yapar. Sıradakinin malzemesi yetmiyorsa liste atlamaz, bekler ve usta o gün tarlaya gider. Biten parça rafa konur; rafın sınırı yoktur.
 3. **Toplama.** Bütün ürünler eklenir. Yani bugün toplanan yarın işlenir.
 4. **Sofra.** Nüfus kadar yiyecek düşer. Sonra odun, demir, deri ve yiyeceğin her biri **30** ile sınırlanır; fazlası toplanmamış sayılır.
 5. **Nüfus.** Boş yer varsa 1 kişi gelir; aynı sabah biten evin yeri sayılır. Gelen, o günden sonra yer ve çalışır.
@@ -260,7 +279,7 @@ Dönünce toparlar:
 
 **Geri kaldığı miktar:** İkinci birlik 8. gün yerine 9. gün kurulur: bir gün. Nüfusta kaybı yoktur. Topladığı fazla malzeme elinde kalır, yani bir günün bir kısmını geri alır. Yine de gecikme gerçektir; giren oyuncu karar verdiği için öndedir.
 
-Başka günlerde sonuç değişebilir. Tezgâhında ustası, listesinde işi ve malzemesi olan köy teçhizat üretmeyi de sürdürür. Altı parçalık liste, üç ustaya iki gün yeter: girdiğin gün ve girmediğin ertesi gün.
+Başka günlerde sonuç değişebilir. Tezgâhında ustası, listesinde işi ve malzemesi olan köy teçhizat üretmeyi de sürdürür. Altı parçalık liste, üç ustaya iki gün yeter: girdiğin gün ve girmediğin ertesi gün. Karar 4'ün bedeli şudur: tezgâh bittiğinde ustası yazılı olamaz; bittiği günün ertesinde girmeyen oyuncunun tezgâhı o gün boş kalır.
 
 Uzun ara için kural **yazmadık**. Tatil ve hastalık [26. sorudur](patrona-sorular.md#yanıtlarından-doğan-sorular), yanıt bekliyor.
 
@@ -296,8 +315,8 @@ Uzun ara için kural **yazmadık**. Tatil ve hastalık [26. sorudur](patrona-sor
 | Tarlayı boşaltıp herkesi ocağa göndermek | Sofra kuralı planı kaydetmez |
 | Teçhizatsız, azıksız ya da kişisiz birlik | Kurulmaz. 8 yiyecek, 2 çift ayakkabı ya da tarlayı aç bırakacak seçim yetmez |
 | Çok asker kurup köyü kilitlemek | Olabilir: 12 kişilik köyde 9 asker, 3 çiftçi kalır, kimse ev yapamaz. Çıkışı birliği dağıtmaktır; teçhizat geri gelir |
-| Birliği gündüz kurup dönümden önce dağıtmak | Kazanç yok; her kuruş 9 yiyecek götürür |
-| Teçhizatı rafta tutup birliği hiç kurmamak | **Açık.** Üç kişi çalışmayı sürdürür. Savaş kuralı gelene kadar bu, köyü en hızlı büyüten yoldur |
+| Birliği gündüz kurup dönümden önce dağıtmak | Kazanç yok; her kurma 9 yiyecek götürür, teçhizat dışında hiçbir şey dönmez |
+| Malzemesiz ustayı tarlada saydırmak | Sayılmaz, plan kaydedilmez. Hiç iş vermemek sayılır ve gerçekten tarlaya gider || Teçhizatı rafta tutup birliği hiç kurmamak | **Açık.** Üç kişi çalışmayı sürdürür. Savaş kuralı gelene kadar bu, köyü en hızlı büyüten yoldur |
 | Listeye yazıp silerek malzeme saklamak | Kazanç yok; malzeme iş başlayınca düşer. Depo sınırını aşmanın tek yolu onu teçhizata çevirmektir, o da emek ister |
 | İkinci hesaptan beslemek | Bu sürümde köyler arasında hiçbir aktarım yok |
 
@@ -307,11 +326,11 @@ Sorular [tasarim-ilkeleri.md](tasarim-ilkeleri.md#ilkeler) belgesindedir.
 
 | İlke | Sonuç | Neden ve kalan zayıflık |
 | --- | --- | --- |
-| 2. Günde yarım saat ile bir saat yeter | **Geçti**, her gün giren için | Tek giriş, sürekli girenle aynı sonucu verir. Uzun ara için **bilgi yetmiyor** (26. soru). Hafta sonu oyuncusu geri kalır |
+| 2. Günde yarım saat ile bir saat yeter | **Geçti**, her gün giren için | Tek giriş, sürekli girenle aynı sonucu verir. Uzun ara için **bilgi yetmiyor** (26. soru). Hafta sonu oyuncusu geri kalır; yeni biten tezgâhı da bir gün boş bekler (karar 4) |
 | 3. Öne emek geçirir; para ya da araç geçirmez | **Geçti**, bir açıkla | Para, hızlandırma, aktarım ve sık giriş kazancı yok. Ama kuralda şans olmadığı için bir hesap aracı en iyi sırayı bulabilir. Önlem: oyun "bu planla yarın sabah" sonucunu herkese kendisi göstersin. Bu açığı daraltır, kapatmaz |
 | 6. Asker değerlidir | **Geçti** | Bir birlik 9 emeklik teçhizat, 12 demir, 6 deri, 3 odun, 9 yiyecek ve 3 kişi ister. Birlik durdukça bu kişiler çalışmaz, yer tutar; yerlerine yenisi için ev gerekir. Zayıflık: dağıtılan birlik aynı teçhizatla yeniden kurulabilir; yeni emek yalnızca 9 yiyecektir |
 
-**En zayıf yer:** Birliğin değeri şimdilik yalnızca maliyetidir. Ne işe yaradığı savaş kuralıyla belli olur. O yüzden bu prototip "birlik hazırlamak keyifli mi?" sorusunu sınar, "birlik kurmaya değer mi?" sorusunu sınamaz.
+**En zayıf yer:** Birliğin değeri şimdilik yalnızca maliyetidir. Ne işe yaradığı savaş kuralıyla belli olur; ilk prototip savaş kuralı olmadan yapılacağı için (karar 5) bu bilerek böyledir. O yüzden bu prototip "birlik hazırlamak keyifli mi?" sorusunu sınar, "birlik kurmaya değer mi?" sorusunu sınamaz.
 
 **İkinci zayıflık:** Sabah gelene kadar ekranda hiçbir şey değişmez. Adildir ama ilk gün durgun gelebilir. Prototipte ilk bakılacak şey budur.
 
@@ -330,16 +349,15 @@ Sorular [tasarim-ilkeleri.md](tasarim-ilkeleri.md#ilkeler) belgesindedir.
 
 ## 10. Varsayımlar ve yazılmayanlar
 
-Bunlar Patron'un kararı değildir; prototip ilerleyebilsin diye seçildi.
+Beş karar ("Patron'un kararı" bölümü) bu tabloda yoktur. Aşağıdakiler Patron'un kararı değildir; prototip ilerleyebilsin diye seçildi.
 
 | Varsayım | Neden | İlgili soru |
 | --- | --- | --- |
-| Köy günde bir kez, 06.00'da hesap yapar | Sık girişin kazancını sıfırlar, kâğıtta oynanır | - |
 | Bütün sayılar sıfırdan seçildi | Eski denge sayıları elimizde yok | 2 |
 | Taş ve altın yok, deri var | Ayakkabı ve zırh için deri gerekir; ötekiler zinciri kurmaya gerekmez | - |
-| Birlik üç kişidir | Küçük sayı; her kişi görünür | - |
 | Asker köyde çalışmaz, yer tutar, yemek yer | Nüfus gerçekten verilmiş olsun | - |
-| Birlik dağıtılabilir, teçhizat geri gelir | Yanlış karar köyü kilitlemesin | - |
+| Dağıtılan üç kişi iş verilmemiş sayılır | Boşta kalma kuralının sonucu; Patron ayrıca kararlamadı | - |
+| Listesi biten usta ve fazla yapıcı kayıtta sayılmaz | Kararın ayrımı (hiç iş verilmemiş / işe yazılmış) aynı yöne uzar | - |
 | Köyde açlık yoktur | Girmeyen oyuncu kayba uğramasın | 26 ile ilgili, onu yanıtlamaz |
 
-**Bilerek yazılmayanlar:** iki halkın farkı ve göç (kavram onayı, 40), ticaret (27), moral yapısı (19), savaş, harita, uzun ara (26). Köy tarafsızdır; "ev" ve "tarla" bir halkı seçmez. Yapı adları geçicidir.
+**Bilerek yazılmayanlar:** iki halkın farkı, ticaret (27), moral yapısı (19), savaş (karar 5), harita, uzun ara (26). Köy tarafsızdır; "ev" ve "tarla" bir halkı seçmez. Yapı adları geçicidir.

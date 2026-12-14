@@ -1,5 +1,7 @@
 # Kavram revizyonu: iki dünya, iki kabile anlayışı
 
+> **Yerini [yasayan-anadolu.md](yasayan-anadolu.md) aldı (KAON-0006).** Patron iki taslağı da olduğu gibi seçmedi, yeni bir yön verdi. Bu belge kayıt için duruyor; gece, pazar, kral ve karar listesi eski durumu anlatır. Taşınan parçalar yeni belgenin [sonundadır](yasayan-anadolu.md#eski-taslaklardan-gelenler).
+
 Direktif: KAON-0005. P kodları Patron'un [son yönlendirmesidir](../ledger/KAON-0005.md#patronun-yönlendirmesi-2026-12-13).
 
 ## İki dakikalık özet

@@ -306,3 +306,25 @@ test("girdi nesneleri değişmez", () => {
   assert.deepEqual(k, kopya);
   assert.deepEqual(p, plan({ yapi: 4, demirhane: 3, orman: 1 }, ["ev"], K3));
 });
+
+// ---- Boşta kalanlar ve bekleyen öğeler (ekran kural hesaplamasın diye) ----
+test("boşta: malzemesi yetmeyen Ev, 15 odun eksik", () => {
+  const k = koyu({ odun: 1, demir: 6, deri: 6, yiyecek: 4, plan: plan({ yapi: 1 }, ["ev"]) });
+  const { sabah } = ok(gunDonumu(k, 1));
+  assert.deepEqual(sabah.bosta, { yapi: 1, demirhane: 0, sarachane: 0 });
+  assert.deepEqual(sabah.bekleyen, [{ is: "yapi", oge: "ev", eksik: { odun: 15 } }]);
+});
+
+test("boşta: deri yetmeyen zırh, üç usta boşta, 1 deri eksik", () => {
+  const k = koyu({ odun: 1, demir: 4, deri: 0, yiyecek: 1, zirh: 3, demirhaneHazir: true, plan: plan({ demirhane: 3, agil: 3 }, [], Z3) });
+  const { sabah } = ok(gunDonumu(k, 1));
+  assert.deepEqual(sabah.bosta, { yapi: 0, demirhane: 3, sarachane: 0 });
+  assert.deepEqual(sabah.bekleyen, [{ is: "demirhane", oge: "zirh", eksik: { deri: 1 } }]);
+});
+
+test("boşta: liste bitince ya da yapı sürerken bekleyen yok", () => {
+  const k = koyu({ demirhaneHazir: true, plan: plan({ yapi: 4, demirhane: 3 }, ["ev"], ["kilic"]) });
+  const { sabah } = ok(gunDonumu(k, 1));
+  assert.deepEqual(sabah.bosta, { yapi: 0, demirhane: 2, sarachane: 0 });
+  assert.deepEqual(sabah.bekleyen, []);
+});

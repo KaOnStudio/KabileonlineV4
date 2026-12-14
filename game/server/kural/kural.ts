@@ -18,10 +18,14 @@ export type Koy = Depo & {
   yapiEmek: number; // ilk yapıya o ana dek verilen emek; 0 = başlamamış
   plan: Plan;
 };
+export type IsAdi = "yapi" | "demirhane" | "sarachane";
+// Malzemesi yetmediği için başlayamayan ilk öge; yalnızca o işte boşta kişi varsa yazılır.
+export type Bekleyen = { is: IsAdi; oge: string; eksik: Partial<Depo> };
 // Sabah hesabı: once - giden + gelen - sigmayan = sonra
+// bosta: o işe yazılıp gerçekte tarlaya giden kişi sayısı.
 export type Sabah = {
   gun: number; once: Depo; giden: Depo; gelen: Depo; sigmayan: Depo; sonra: Depo;
-  biten: string[]; gelenKisi: number;
+  biten: string[]; gelenKisi: number; bosta: Record<IsAdi, number>; bekleyen: Bekleyen[];
 };
 export type Secim = Record<"tarla" | "yapi" | "demirhane" | "sarachane" | "orman" | "ocak" | "agil", number>;
 
@@ -126,6 +130,8 @@ function sabahHesapla(koy: Koy): { koy: Koy; sabah: Sabah } {
   const yapiListe = [...p.yapiListe];
   const demirhaneListe = [...p.demirhaneListe];
   const sarachaneListe = [...p.sarachaneListe];
+  const bosta: Record<IsAdi, number> = { yapi: 0, demirhane: 0, sarachane: 0 };
+  const bekleyen: Bekleyen[] = [];
   const raf = { kilic: koy.kilic, zirh: koy.zirh, ayakkabi: koy.ayakkabi };
   let { yer, yapiEmek, demirhaneHazir, sarachaneHazir } = koy;
   let tarla = tarlaOf(koy.calisan, p); // T: gerçekten tarlada çalışanlar
@@ -138,11 +144,14 @@ function sabahHesapla(koy: Koy): { koy: Koy; sabah: Sabah } {
   const ilk = yapiListe[0];
   if (ilk === undefined || p.yapi === 0 || (yapiEmek === 0 && d.odun < YAPILAR[ilk].odun)) {
     tarla += p.yapi;
+    bosta.yapi = p.yapi;
+    if (ilk !== undefined && p.yapi > 0) bekleyen.push({ is: "yapi", oge: ilk, eksik: { odun: YAPILAR[ilk].odun - d.odun } });
   } else {
     if (yapiEmek === 0) harca({ odun: YAPILAR[ilk].odun });
     const katki = Math.min(p.yapi, YAPILAR[ilk].emek - yapiEmek);
     yapiEmek += katki;
     tarla += p.yapi - katki;
+    bosta.yapi = p.yapi - katki;
     if (yapiEmek >= YAPILAR[ilk].emek) {
       yapiListe.shift();
       yapiEmek = 0;
@@ -154,12 +163,17 @@ function sabahHesapla(koy: Koy): { koy: Koy; sabah: Sabah } {
   }
 
   // 5-6. Tezgâhlar: sıra demirhane, saraçhane; malzemesi yetmeyen ilk parçada durur.
-  const tezgah = (usta: number, liste: Parca[]) => {
+  const tezgah = (ad: "demirhane" | "sarachane", usta: number, liste: Parca[]) => {
     let kalan = usta;
     while (kalan > 0 && liste.length > 0) {
       const parca = liste[0];
       const tarif: Partial<Depo> = TARIFLER[parca];
-      if (MALZEME.some((k) => d[k] < (tarif[k] ?? 0))) break;
+      if (MALZEME.some((k) => d[k] < (tarif[k] ?? 0))) {
+        const eksik: Partial<Depo> = {};
+        for (const k of MALZEME) if (d[k] < (tarif[k] ?? 0)) eksik[k] = (tarif[k] ?? 0) - d[k];
+        bekleyen.push({ is: ad, oge: parca, eksik });
+        break;
+      }
       harca(tarif);
       raf[parca] += 1;
       liste.shift();
@@ -167,9 +181,10 @@ function sabahHesapla(koy: Koy): { koy: Koy; sabah: Sabah } {
       kalan -= 1;
     }
     tarla += kalan;
+    bosta[ad] = kalan;
   };
-  tezgah(p.demirhane, demirhaneListe);
-  tezgah(p.sarachane, sarachaneListe);
+  tezgah("demirhane", p.demirhane, demirhaneListe);
+  tezgah("sarachane", p.sarachane, sarachaneListe);
 
   // 7. Toplama
   gelen.odun = URUN.orman * p.orman;
@@ -192,7 +207,7 @@ function sabahHesapla(koy: Koy): { koy: Koy; sabah: Sabah } {
     calisan: koy.calisan + gelenKisi,
     plan: { ...p, yapiListe, demirhaneListe, sarachaneListe },
   };
-  return { koy: yeni, sabah: { gun: koy.gun, once, giden, gelen, sigmayan, sonra, biten, gelenKisi } };
+  return { koy: yeni, sabah: { gun: koy.gun, once, giden, gelen, sigmayan, sonra, biten, gelenKisi, bosta, bekleyen } };
 }
 
 // "Günü çevir": kayıtlı planla bir gün dönümü.
@@ -208,6 +223,18 @@ export function yariniGor(koy: Koy, gun: unknown, girdi: unknown): Sonuc<{ yarin
   return { tamam: true, yarin, sabah };
 }
 
+// Bir birlik için köyde eksik olan teçhizat ve yiyecek (boşsa kurulabilir).
+export function birlikEksik(koy: Koy): Record<string, number> {
+  const eksik: Record<string, number> = {};
+  for (const k of ["kilic", "zirh", "ayakkabi", "yiyecek"] as const) {
+    if (koy[k] < BIRLIK[k]) eksik[k] = BIRLIK[k] - koy[k];
+  }
+  return eksik;
+}
+
+// Tarlada çalışan kişi sayısı: çalışan - altı işin toplamı.
+export const koyTarlasi = (koy: Koy): number => tarlaOf(koy.calisan, koy.plan);
+
 // Birlik kur: ESKI_GUN, GECERSIZ, BIRLIK_EKSIK, SECIM_HATALI, SOFRA. Seçim iş başına kişi sayısıdır (tarla dahil).
 export function birlikKur(koy: Koy, gun: unknown, girdi: unknown): Sonuc<{ koy: Koy }> {
   const eski = gunDenetle(koy, gun);
@@ -217,10 +244,7 @@ export function birlikKur(koy: Koy, gun: unknown, girdi: unknown): Sonuc<{ koy: 
       !Object.values(girdi).every(tamSayi)) return ret("GECERSIZ");
   const sec = Object.fromEntries(anahtarlar.map((k) => [k, (girdi[k] as number | undefined) ?? 0])) as Secim;
 
-  const eksik: Record<string, number> = {};
-  for (const k of ["kilic", "zirh", "ayakkabi", "yiyecek"] as const) {
-    if (koy[k] < BIRLIK[k]) eksik[k] = BIRLIK[k] - koy[k];
-  }
+  const eksik = birlikEksik(koy);
   if (Object.keys(eksik).length > 0) return ret("BIRLIK_EKSIK", eksik);
 
   const tarla = tarlaOf(koy.calisan, koy.plan);

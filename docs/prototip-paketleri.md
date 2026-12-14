@@ -39,7 +39,7 @@ npm --prefix game install --ignore-scripts --save-exact --save-dev vite@7.3.8 @v
 "test": "node --test",
 "typecheck": "tsc",
 "build": "vite build",
-"dev": "npm run build && node server/main.ts"
+"dev": "npm run build && node server/main.ts --deneme"
 ```
 
 - Çağrı: `npm --prefix game run dev` (ötekiler aynı biçimde). `dev` izlemez; değişiklikten sonra durdurulup yeniden başlatılır.

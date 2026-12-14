@@ -9,7 +9,7 @@
     "test": "node --test",
     "typecheck": "tsc",
     "build": "vite build",
-    "dev": "npm run build && node server/main.ts"
+    "dev": "npm run build && node server/main.ts --deneme"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.3.16",

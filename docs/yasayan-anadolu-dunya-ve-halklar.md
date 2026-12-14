@@ -8,7 +8,9 @@
 - Ana belge: [yasayan-anadolu](yasayan-anadolu.md)
 
 ---
-Direktif: KAON-0006. Bu belge [önceki iki taslağın](kavram-revizyonu.md) yerine geçen tek kavram önerisidir.
+Direktif: KAON-0006. Bu belge [önceki iki taslağın](kavram-revizyonu.md) yerine geçen kavram önerisidir.
+
+> **Güncelleme (KAON-0015):** Patron göçen ve yerleşen ikilisini onaylamadı, reddetmedi. Artık [üç kurgu yönünden](kurgu-yonleri.md) yalnızca biridir; aşağıdaki "seçimimiz" ekibin önerisidir.
 
 **Önerimiz** dediğimiz yerde kural hazır, onayını bekliyor. **Varsayım** dediğimiz yerde kural henüz yok. Neyin gerçek hayattan, neyin bizim kurgumuzdan geldiği [Nereden esinlendik?](yasayan-anadolu-kadimler-ve-karar.md#nereden-esinlendik) bölümündedir.
 

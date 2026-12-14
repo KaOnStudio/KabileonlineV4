@@ -5,7 +5,7 @@
 - Yanıtlar arası çelişki tablosu: çelişen adaylar burada, bazıları G ve N bölümlerinde çözülmüş olarak işaretli.
 - Patron'a sorular: S7 ve S9 yanıtlandı (P19, P20); S1-S6, S8, S10-S12 ile 40, 41 ve 44. sorular açık. Gece ile ilgili 42, 43 ve 45. sorular ayrı listede.
 - S6 riski ve 26. sorunun ekinde yalnızca harabe kararı (P16) onaylı; tatil ve hastalık koruması açık.
-- İlkelere öneriler: 1, 2, 5, 8, 9 numaralı ilkelerde soru ve metin değişikliği, yeni 11 ve 12. ilke, öncelik sırası ve çekişme tablosu. Hepsi Patron'un onayını bekliyor.
+- İlkelere öneriler: 1, 2, 5, 8, 9 numaralı ilkelerde soru ve metin değişikliği, yeni 11 ve 12. ilke, öncelik sırası ve çekişme tablosu. KAON-0015'te onaylandı ve uygulandı; tablo kayıt için duruyor.
 Ana belge: [gerilimler](gerilimler.md)
 
 ---
@@ -52,7 +52,7 @@ Gece ile ilgili 42, 43 ve 45. sorular [soru listesindedir](patrona-sorular.md#ö
 
 ## İlkelere öneriler
 
-[Tasarım ilkeleri](tasarim-ilkeleri.md) değişmedi; aşağıdakiler Patron'un onayını bekler.
+KAON-0015'te onaylandı ve uygulandı; tablo kayıt için duruyor. Güncel metin [tasarım ilkelerindedir](tasarim-ilkeleri.md).
 
 | Yeri | Bugün | Önerilen | Gerekçe |
 | --- | --- | --- | --- |

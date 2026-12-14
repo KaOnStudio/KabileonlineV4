@@ -13,7 +13,9 @@ Ana belge: [gerilimler](gerilimler.md)
 
 **Kısa yanıt:** Birine verilen üstünlüğün ötekinde aynısı aranmaz. İkisi farklı karar verir; kayıp ve kuşatma ikisinde de eşit ağırlıktadır.
 
-**Karar:** İki halk "Yörükler ile şehirliler gibi" olsun, "farklı özellikler de" kazandırsın (P17). Şehir çok zor düşer; başkent de son şehir de düşebilir. Bu bölümün kalanı **öneridir**. Göçenlerin yerleşimine *oba*, yerleşenlerinkine *kent* diyoruz. Halkların tanıtımı [yasayan-anadolu-dunya-ve-halklar.md](yasayan-anadolu-dunya-ve-halklar.md#iki-halk) belgesindedir.
+> **Güncelleme (KAON-0015):** Patron bu ikiliyi onaylamadı, reddetmedi: "o sadece fikirdi." Bu bölüm, ikili [üç kurgu yönü](kurgu-yonleri.md) arasından seçilirse geçerlidir.
+
+**Patron'un örneği (KAON-0006):** İki halk "Yörükler ile şehirliler gibi" olsun, "farklı özellikler de" kazandırsın (P17). Şehir çok zor düşer; başkent de son şehir de düşebilir. Bu bölümün kalanı **öneridir**. Göçenlerin yerleşimine *oba*, yerleşenlerinkine *kent* diyoruz. Halkların tanıtımı [yasayan-anadolu-dunya-ve-halklar.md](yasayan-anadolu-dunya-ve-halklar.md#iki-halk) belgesindedir.
 
 ### Temel fark
 

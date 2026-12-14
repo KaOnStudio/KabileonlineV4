@@ -8,27 +8,29 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 
 | Belge | Ne içeriyor | Son direktif |
 | --- | --- | --- |
-| [oyun-yonu.md](oyun-yonu.md) | Patron'un bağlayıcı kararları, sınırlar; oyunla ilgili her iş önce bunu okur | KAON-0010 |
-| [patrona-sorular.md](patrona-sorular.md) | Açık sorular, önerilerimiz ve Patron'un verdiği yanıtlar | KAON-0010 |
-| [tasarim-ilkeleri.md](tasarim-ilkeleri.md) | On ilke, sınama soruları, çekişince öncelik sırası | KAON-0010 |
-| [yol-onerisi.md](yol-onerisi.md) | İlk kilometre taşının yedi adımı, duraklar, riskler | KAON-0010 |
+| [oyun-yonu.md](oyun-yonu.md) | Patron'un bağlayıcı kararları, sınırlar; oyunla ilgili her iş önce bunu okur | KAON-0015 |
+| [patrona-sorular.md](patrona-sorular.md) | Açık sorular, önerilerimiz ve Patron'un verdiği yanıtlar | KAON-0015 |
+| [tasarim-ilkeleri.md](tasarim-ilkeleri.md) | On iki ilke, sınama soruları, çekişince öncelik sırası | KAON-0015 |
+| [yol-onerisi.md](yol-onerisi.md) | İlk kilometre taşının yedi adımı, duraklar, riskler | KAON-0015 |
 | [ihtiyac-ve-uzmanlik.md](ihtiyac-ve-uzmanlik.md) | İlk günün uzmanlık ihtiyaçları ve ertelenenler | KAON-0010 |
 
 ## Güncel tasarım önerileri
 
 | Belge | Ne içeriyor | Son direktif |
 | --- | --- | --- |
-| [yasayan-anadolu.md](yasayan-anadolu.md) | Güncel kavram önerisinin dizini; Patron'un onayını bekliyor | KAON-0010 |
-| [yasayan-anadolu-dunya-ve-halklar.md](yasayan-anadolu-dunya-ve-halklar.md) | Özet, dünya, iki halk (Denkliler, Saçaklılar), oyuncunun farklı düşünmesi | KAON-0010 |
+| [kurgu-yonleri.md](kurgu-yonleri.md) | Üç kurgu yönü, kısa sahneler, karakterler, tavsiye; kadimler ile üçüncü güç sorusunun yanıtı. Patron'un seçimini bekliyor | KAON-0015 |
+| [emek-zinciri.md](emek-zinciri.md) | İlk prototipin çekirdek kuralı: kaynaktan birliğe, elle izlenen yedi gün; öneri | KAON-0012 |
+| [yasayan-anadolu.md](yasayan-anadolu.md) | Göçen ve yerleşen kavram önerisinin dizini; onaylanmadı, reddedilmedi, üç yönden biri | KAON-0015 |
+| [yasayan-anadolu-dunya-ve-halklar.md](yasayan-anadolu-dunya-ve-halklar.md) | Özet, dünya, iki halk önerisi (Denkliler, Saçaklılar), oyuncunun farklı düşünmesi | KAON-0015 |
 | [yasayan-anadolu-gelisen-kabile.md](yasayan-anadolu-gelisen-kabile.md) | Bilim, sanat ve kültürün gelişmesi, bir köyün üç günü, küçük ayrıntılar | KAON-0010 |
-| [yasayan-anadolu-kadimler-ve-karar.md](yasayan-anadolu-kadimler-ve-karar.md) | Ad meselesi, kadimler, kral yarışı, sınama, karar listesi | KAON-0010 |
+| [yasayan-anadolu-kadimler-ve-karar.md](yasayan-anadolu-kadimler-ve-karar.md) | Ad meselesi, kadimler, kral yarışı, sınama, karar listesi | KAON-0015 |
 | [gece-kurali.md](gece-kurali.md) | Varış kuralı, gece saldırısının bedeli, hırsızlık, gece pazarı; onay bekliyor | KAON-0010 |
 | [gerilimler.md](gerilimler.md) | Dokuz gerilimin dizini | KAON-0010 |
 | [gerilimler-savas-ve-kayip.md](gerilimler-savas-ve-kayip.md) | N1-N6, G1 geç katılan, G2 savaş ve kısa oturum, G3 son şehir ve harabe | KAON-0010 |
 | [gerilimler-irk-ve-kral.md](gerilimler-irk-ve-kral.md) | G4 ırk cezası, G5 kral yarışı, G6 kral ve üçüncü güç, G7 az savaş | KAON-0010 |
-| [gerilimler-iki-halk.md](gerilimler-iki-halk.md) | G8 göçen ile yerleşenin dengesi, göç, mevsim, kuşatma | KAON-0010 |
+| [gerilimler-iki-halk.md](gerilimler-iki-halk.md) | G8 göçen ile yerleşenin dengesi, göç, mevsim, kuşatma; yalnızca bu ikili seçilirse geçerli | KAON-0015 |
 | [gerilimler-gelisen-kabile.md](gerilimler-gelisen-kabile.md) | G9 gelişen kabilede geç katılan | KAON-0010 |
-| [gerilimler-sonuc.md](gerilimler-sonuc.md) | Yanıtların tutarlılığı, Patron'a S1-S12, ilkelere öneriler | KAON-0010 |
+| [gerilimler-sonuc.md](gerilimler-sonuc.md) | Yanıtların tutarlılığı, Patron'a S1-S12, ilkelere öneriler (onaylandı, uygulandı) | KAON-0015 |
 
 ## Araştırma ve inceleme
 

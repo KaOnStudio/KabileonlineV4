@@ -7,7 +7,8 @@ Patron'un oyunu bağlayan ilke ve kararları, geliş sırasıyla. Sonraki karar 
 - KAON-0001: gülümsetmek, kısa oturum, birden çok strateji, üç fraksiyon.
 - KAON-0003: sonsuz dünya, çok zor şehir kaybı, değerli asker.
 - KAON-0005: "biz zaten kabileyiz", kral yarışı, gerçek gece, tebessüm.
-- KAON-0006: Anadolu, iki halk, yaşayan kültür, gece kuralı, kadimler.
+- KAON-0006: Anadolu, iki halk örneği, yaşayan kültür, gece kuralı, kadimler.
+- KAON-0015: hikâye prototiple birlikte sürer; göçen ve yerleşen ikilisi kesin değil; ilkelerin uyarlanması onaylandı.
 - Sonda: sınırlar ve eski sürümden kalan dersler.
 
 ## İlkeler (KAON-0001)
@@ -50,7 +51,17 @@ Patron'un belirlediği ve her tasarım kararını bağlayan ilkeler:
 - Gece tüccarlar şehirlere sığınır ve pazar kurar; kadimlerin ve öteki ırkın malı yalnızca orada alınır. Etkisi küçüktür, isteğe bağlıdır. Teklifi bırakıp sabah öğrenme reddedildi.
 - Üçüncü gücün adı "kadimler"dir.
 
-Güncel kavram önerisi [yasayan-anadolu.md](yasayan-anadolu.md), gece kuralı önerisi [gece-kurali.md](gece-kurali.md) dosyasındadır; Patron ikisini de henüz onaylamadı.
+Kavram önerisi [yasayan-anadolu.md](yasayan-anadolu.md), gece kuralı önerisi [gece-kurali.md](gece-kurali.md) dosyasındadır; Patron ikisini de henüz onaylamadı.
+
+## Son kararlar (KAON-0015)
+
+Öncekilerle çelişirse bu bölüm geçerlidir:
+
+- **Prototip ve hikâye birlikte yürür.** "evet. ama ekip hikayeye devam etmeli. hikaye ve kurgu oturdukça aslında bazı şeylerde daha netleşecek."
+- **Göçen ve yerleşen ikilisi kesin değildir:** onaylanmadı, reddedilmedi. "Kadimler vs 3. güç olmayacak mı? o sadece fikirdi. henüz bende emin değilim. ama herkesin yapmadığı eğlenceli bir şey istiyorum." KAON-0006'daki "yörükler ile şehirliler gibi" sözü bu yüzden örnek sayılır; ona dayanan her kural öneridir.
+- **Tasarım ilkelerinin uyarlanması onaylandı** ve [tasarim-ilkeleri.md](tasarim-ilkeleri.md) belgesine işlendi. Gündüz uyuyan vardiyalı ile yurt dışındaki oyuncunun gece kuralında korunmaması açıktır ([46. soru](patrona-sorular.md#önce-bunlar)).
+
+Patron'un seçimini bekleyen üç kurgu yönü [kurgu-yonleri.md](kurgu-yonleri.md) dosyasındadır; üçü de öneridir.
 
 ## Sınırlar
 

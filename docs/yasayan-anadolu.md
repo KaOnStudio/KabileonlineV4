@@ -2,7 +2,7 @@
 
 ## Özet
 
-Güncel kavram önerisi (KAON-0006); **Patron henüz onaylamadı.** Denkliler göçer ve neyi taşıyacağını, Saçaklılar yerleşiktir ve neyi nereye kuracağını seçer; birbirlerine muhtaçtırlar. Kabile bilim, sanat ve kültürle sürekli gelişir. Kralı halkın desteği çıkarır, geceyi kadimler korur. Patron'dan sekiz kısa karar bekleniyor. KAON-0010'da konu başına bölündü; bu dosya dizindir.
+Kavram önerisi (KAON-0006); **Patron onaylamadı, reddetmedi (KAON-0015).** Göçen ve yerleşen ikilisi kesin değildir: [kurgu-yonleri.md](kurgu-yonleri.md) içindeki üç yönden yalnızca biridir. Parçalardaki "seçimimiz" ve "evet" sözleri ekibin önerisidir. Denkliler göçer ve neyi taşıyacağını, Saçaklılar yerleşiktir ve neyi nereye kuracağını seçer; birbirlerine muhtaçtırlar. Kabile bilim, sanat ve kültürle sürekli gelişir. Kralı halkın desteği çıkarır, geceyi kadimler korur. Patron'dan sekiz kısa karar bekleniyor. KAON-0010'da konu başına bölündü; bu dosya dizindir.
 
 ## Parçalar
 

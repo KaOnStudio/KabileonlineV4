@@ -11,7 +11,7 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 | [oyun-yonu.md](oyun-yonu.md) | Patron'un bağlayıcı kararları, sınırlar; oyunla ilgili her iş önce bunu okur | KAON-0015 |
 | [patrona-sorular.md](patrona-sorular.md) | Açık sorular, önerilerimiz ve Patron'un verdiği yanıtlar | KAON-0015 |
 | [tasarim-ilkeleri.md](tasarim-ilkeleri.md) | On iki ilke, sınama soruları, çekişince öncelik sırası | KAON-0015 |
-| [yol-onerisi.md](yol-onerisi.md) | İlk kilometre taşının yedi adımı, duraklar, riskler | KAON-0015 |
+| [yol-onerisi.md](yol-onerisi.md) | İlk kilometre taşının yedi adımı, duraklar, riskler, sonrası (geliştirme, müzik) | KAON-0016 |
 | [ihtiyac-ve-uzmanlik.md](ihtiyac-ve-uzmanlik.md) | İlk günün uzmanlık ihtiyaçları ve ertelenenler | KAON-0010 |
 
 ## Güncel tasarım önerileri
@@ -20,6 +20,9 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 | --- | --- | --- |
 | [kurgu-yonleri.md](kurgu-yonleri.md) | Üç kurgu yönü, kısa sahneler, karakterler, tavsiye; kadimler ile üçüncü güç sorusunun yanıtı. Patron'un seçimini bekliyor | KAON-0015 |
 | [emek-zinciri.md](emek-zinciri.md) | İlk prototipin çekirdek kuralı: kaynaktan birliğe, elle izlenen yedi gün; öneri | KAON-0012 |
+| [koy-akisi.md](koy-akisi.md) | Öneri: prototipin iki ekranı, 1., 3. ve 7. günün akışı, bir gün girmeyenin dönüşü, taslaklar, hata durumları, kural boşlukları | KAON-0014 |
+| [teknoloji-karari.md](teknoloji-karari.md) | Öneri: üç teknoloji seçeneği, tavsiye, canlı oyunu emek yitirmeden değiştirme; Patron'un kararını bekliyor | KAON-0016 |
+| [gelistirme-plani.md](gelistirme-plani.md) | Öneri: işletme ekibi sınırı, kod öncesi kararlar, prototipin kalemleri, sahipleri ve maliyeti | KAON-0016 |
 | [yasayan-anadolu.md](yasayan-anadolu.md) | Göçen ve yerleşen kavram önerisinin dizini; onaylanmadı, reddedilmedi, üç yönden biri | KAON-0015 |
 | [yasayan-anadolu-dunya-ve-halklar.md](yasayan-anadolu-dunya-ve-halklar.md) | Özet, dünya, iki halk önerisi (Denkliler, Saçaklılar), oyuncunun farklı düşünmesi | KAON-0015 |
 | [yasayan-anadolu-gelisen-kabile.md](yasayan-anadolu-gelisen-kabile.md) | Bilim, sanat ve kültürün gelişmesi, bir köyün üç günü, küçük ayrıntılar | KAON-0010 |

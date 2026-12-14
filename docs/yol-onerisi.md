@@ -37,4 +37,5 @@ Direktif: KAON-0001, KAON-0003 ile güncellendi. Öneridir; tarih verilmedi, sı
 
 ## Sonrası
 
-Kilometre taşı onaylanınca yazılım mimarisi uzmanı alınır ve teknoloji kararı verilir. Sınır bellidir: orta halli tek bir VPS, abartısız bir mimari.
+- **Geliştirme:** Teknoloji önerisi ve geliştirme ekibi, Patron'un kararıyla (2026-12-15) prototip için öne alındı (KAON-0016). Sınır bellidir: orta halli tek bir VPS, abartısız bir mimari.
+- **Müzik:** Müzik KAON'un sorumluluğundadır. Uzmanı ilk müzik işi gelince alınır; prototipte müzik yoktur.

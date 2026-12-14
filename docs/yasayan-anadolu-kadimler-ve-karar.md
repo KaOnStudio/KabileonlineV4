@@ -129,6 +129,8 @@ Açık bir sorunun yanıtına bağlı olan ya da kuralı henüz yazılmayan "ge�
 
 ## Karar listesi
 
+> **Güncelleme (KAON-0015):** "Kavram" satırının yerini [üç kurgu yönü](kurgu-yonleri.md) arasındaki seçim aldı. 40, 41 ve 44 yalnızca göçen ve yerleşen ikilisi seçilirse gerekir. Güncel liste: [patrona-sorular.md](patrona-sorular.md#önce-bunlar).
+
 "Evet" ya da "hayır" demen yeter.
 
 | # | Soru | Önerimiz |

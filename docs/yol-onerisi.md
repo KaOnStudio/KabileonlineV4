@@ -2,7 +2,7 @@
 
 ## Özet
 
-- İlk kilometre taşı (yalnızca belge) yedi adımdır; her adım öncekinin kararına dayanır. 1. adım bitti, 2. adım Patron'un onayında.
+- İlk kilometre taşı (yalnızca belge) yedi adımdır; her adım öncekinin kararına dayanır. 1. adım bitti. 2. adımda ilkeler onaylandı (KAON-0015); gece kuralı ile kurgu yönü Patron'da.
 - Patron'a iki durak gösterilir: 2. adımdan (ilkeler) ve 4. adımdan (oyun kuralları) sonra.
 - En riskli üç konu: üçüncü gücün büyümesi, savaşta çok etken, kapsam.
 
@@ -13,7 +13,7 @@ Direktif: KAON-0001, KAON-0003 ile güncellendi. Öneridir; tarih verilmedi, sı
 | Sıra | Belge | Sahibi | Dayandığı | Bitti sayılması için |
 | --- | --- | --- | --- | --- |
 | 1 (bitti) | [Eski sürüm inceleme raporu](eski-surum-inceleme.md) ve [yeniden verilecek tasarım kararları](fark-analizi.md) | `game-design-systems` | Eski depo, Patron'un anlatımı | Her tespit dosyasıyla birlikte; tahminler işaretli |
-| 2 (Patron'un onayında) | [Tasarım ilkeleri](tasarim-ilkeleri.md) (tek sayfa), [gece kuralı](gece-kurali.md), [gerilimler](gerilimler.md), [yaşayan Anadolu](yasayan-anadolu.md) | `game-design-systems` | 1, Patron'un yanıtları | Her yeni mekanik bu sayfayla sınanabilir |
+| 2 (kısmen onaylandı) | [Tasarım ilkeleri](tasarim-ilkeleri.md) (onaylandı); [gece kuralı](gece-kurali.md), [gerilimler](gerilimler.md), [üç kurgu yönü](kurgu-yonleri.md) (Patron'da) | `game-design-systems` | 1, Patron'un yanıtları | Her yeni mekanik bu sayfayla sınanabilir |
 | 3 | Dünya ve üç fraksiyon | `game-design-narrative` | 2 | Her fraksiyonun kimliği, sesi ve motifi belli; gerçek kişiye işaret yok |
 | 4 | Oyun kuralları: ekonomi, harita, savaş, üçüncü güç, ittifak | `game-design-systems` | 2, 3 | En az iki farklı strateji ayakta kalıyor; örnek savaş elle hesaplanabiliyor |
 | 5 | Oynanış akışları ve ekran listesi | `game-design-player-experience` | 4 | Olağan bir gün 30-60 dakikaya sığıyor |

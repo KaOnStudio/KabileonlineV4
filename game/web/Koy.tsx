@@ -72,7 +72,7 @@ function BuSabah({ ozet }: { ozet: Ozet }) {
   );
 }
 
-function Siradaki({ yanit, planAc }: { yanit: KoyYaniti; planAc: () => void }) {
+function Siradaki({ yanit, planAc, kayitli }: { yanit: KoyYaniti; planAc: () => void; kayitli: boolean }) {
   const { plan } = yanit.koy;
   const bos = !plan.yapiListe.length && !plan.demirhaneListe.length && !plan.sarachaneListe.length;
   const ozet = yanit.ozet;
@@ -81,8 +81,8 @@ function Siradaki({ yanit, planAc }: { yanit: KoyYaniti; planAc: () => void }) {
       <h2>{t("koy.siradaki")}</h2>
       <ul className="duz">
         {bos && <li>{t("koy.siradaki_listeler_bos")}</li>}
-        {ozet && ozet.gelenKisi > 0 && <li>{t("koy.siradaki_yeni_kisi", { sayi: ozet.gelenKisi })}</li>}
-        {ozet && bitenOzet(ozet.biten).yapilar.length > 0 && <li>{t("koy.siradaki_yapici_tarlada")}</li>}
+        {ozet && !kayitli && ozet.gelenKisi > 0 && <li>{t("koy.siradaki_yeni_kisi", { sayi: ozet.gelenKisi })}</li>}
+        {ozet && !kayitli && plan.yapi > 0 && !plan.yapiListe.length && bitenOzet(ozet.biten).yapilar.length > 0 && <li>{t("koy.siradaki_yapici_tarlada")}</li>}
       </ul>
       <button type="button" className="birincil" onClick={planAc}>{t("koy.plani_ac")}</button>
     </section>
@@ -123,7 +123,9 @@ function BirlikKarti(
   );
 }
 
-function Deneme({ yanit, degistir, bastanKuruldu }: Pick<Props, "degistir" | "bastanKuruldu"> & { yanit: KoyYaniti }) {
+function Deneme(
+  { yanit, degistir, bastanKuruldu, basaDon }: Pick<Props, "degistir" | "bastanKuruldu"> & { yanit: KoyYaniti; basaDon: () => void },
+) {
   const kilit = useKilit();
   const [onay, setOnay] = useState(false);
   const [hata, setHata] = useState<Hata | null>(null);
@@ -141,7 +143,7 @@ function Deneme({ yanit, degistir, bastanKuruldu }: Pick<Props, "degistir" | "ba
       <p className="ek">{t("deneme.ipucu")}</p>
       <div className="duz-satir">
         <button type="button" className="ikincil" aria-disabled={kilit.mesgul}
-          onClick={() => { if (!kilit.mesgul) void calis(() => gunuCevir(yanit.koy.gun)); }}>{t("deneme.gunu_cevir")}</button>
+          onClick={() => { if (!kilit.mesgul) void calis(() => gunuCevir(yanit.koy.gun), basaDon); }}>{t("deneme.gunu_cevir")}</button>
         <button type="button" className="ikincil" aria-expanded={onay} onClick={() => setOnay(!onay)}>{t("deneme.koyu_bastan_kur")}</button>
       </div>
       {onay && (
@@ -149,7 +151,7 @@ function Deneme({ yanit, degistir, bastanKuruldu }: Pick<Props, "degistir" | "ba
           <p>{t("deneme.onay_soru")}</p>
           <div className="duz-satir">
             <button type="button" className="birincil" aria-disabled={kilit.mesgul}
-              onClick={() => { if (!kilit.mesgul) void calis(bastanKur, bastanKuruldu); }}>{t("deneme.onay_evet")}</button>
+              onClick={() => { if (!kilit.mesgul) void calis(bastanKur, () => { bastanKuruldu(); basaDon(); }); }}>{t("deneme.onay_evet")}</button>
             <button type="button" className="ikincil" onClick={() => setOnay(false)}>{t("genel.vazgec")}</button>
           </div>
         </div>
@@ -192,6 +194,7 @@ export function Koy({ yanit, hata, yenile, degistir, planAc, kayitliGun, odak, b
   }, [yanit, yenile]);
 
   const yenidenDene = () => { void yenile(); };
+  const basaDon = () => { baslik.current?.focus(); window.scrollTo?.(0, 0); };
   if (!yanit) {
     return (
       <main>
@@ -211,7 +214,8 @@ export function Koy({ yanit, hata, yenile, degistir, planAc, kayitliGun, odak, b
   const { koy, sabitler } = yanit;
   const kayitli = kayitliGun === koy.gun;
   const y = yarin.y;
-  const ozel = (y?.sabah.biten ? bitenOzet(y.sabah.biten).yapilar : []);
+  const bosta = y ? Object.values(y.sabah.bosta).reduce((a, b) => a + b, 0) : 0;
+  const ozel =(y?.sabah.biten ? bitenOzet(y.sabah.biten).yapilar : []);
 
   return (
     <main>
@@ -228,6 +232,7 @@ export function Koy({ yanit, hata, yenile, degistir, planAc, kayitliGun, odak, b
             <section>
               <h2>{t("koy.planin_kayitli")}</h2>
               <p>{t("koy.bugunluk_tamam")}</p>
+              {yanit.deneme && <p>{t("baslangic.cumle_3")}</p>}
             </section>
           ) : koy.gun === 1 && (
             <section>
@@ -237,7 +242,7 @@ export function Koy({ yanit, hata, yenile, degistir, planAc, kayitliGun, odak, b
             </section>
           )}
           {yanit.ozet && <BuSabah ozet={yanit.ozet} />}
-          <Siradaki yanit={yanit} planAc={planAc} />
+          <Siradaki yanit={yanit} planAc={planAc} kayitli={kayitli} />
         </div>
         <div className="sag">
           <section>
@@ -272,7 +277,7 @@ export function Koy({ yanit, hata, yenile, degistir, planAc, kayitliGun, odak, b
                   aciklama={t("erisim.tablo_yarin")} solBaslik={t("genel.simdi")} sagBaslik={t("genel.yarin")}
                   satirlar={satirlar(koy, y.yarin, DEPO_RAF_NUFUS, sabitler.depoSiniri)}
                 />
-                {y.tarla > 0 && <p>{t("koy.kayitli_tarla", { kisi: y.tarla })}</p>}
+                {bosta > 0 && <p>{t("koy.kayitli_tarla", { kisi: bosta })}</p>}
                 {koy.gun === 1 && y.yarin.demirhaneHazir && <p>{t("koy.ilk_karar")}</p>}
               </>
             )}
@@ -289,7 +294,7 @@ export function Koy({ yanit, hata, yenile, degistir, planAc, kayitliGun, odak, b
       {panel && (
         <BirlikPaneli mod={panel} yanit={yanit} kapat={() => setPanel(null)} degistir={degistir} yenile={yenile} />
       )}
-      {yanit.deneme && <Deneme yanit={yanit} degistir={degistir} bastanKuruldu={bastanKuruldu} />}
+      {yanit.deneme && <Deneme yanit={yanit} degistir={degistir} bastanKuruldu={bastanKuruldu} basaDon={basaDon} />}
     </main>
   );
 }

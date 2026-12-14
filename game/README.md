@@ -11,7 +11,8 @@ Tek oyunculu, tarayıcıdan oynanan ilk prototip: Köy ve Plan ekranları, birli
 1. Kurulum: `npm --prefix game ci --ignore-scripts` (şirket klasöründen)
 2. Açma: `npm --prefix game run dev`, sonra tarayıcıda http://127.0.0.1:4310
 3. Kapatma: terminalde Ctrl+C
-4. Kapı değiştirmek için `PORT` ortam değişkenini ver (ör. `PORT=4400`).
+4. Kapı değiştirmek için `PORT` ortam değişkenini ver. PowerShell'de:
+   `$env:PORT=4400`, sonra aynı açma komutu (`npm --prefix game run dev`).
 
 ## Baştan başlama
 
@@ -26,7 +27,7 @@ Sayfanın en altındaki Deneme bölümünden "Köyü baştan kur" (onay ister). 
 
 ## Denenebilecek kısa yol
 
-1. gün planı, emek zinciri "önce tezgâh":
+İlk günün planı, emek zinciri "önce tezgâh":
 
 1. Planı aç. Yapı işi 4, Orman 2, Ocak 2, Ağıl 1 yap; tarlada 3 kişi kalır.
 2. Yapı listesine Demirhane'yi ekle ve kaydet.

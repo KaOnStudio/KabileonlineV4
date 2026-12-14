@@ -75,6 +75,7 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
   const baslik = useRef<HTMLHeadingElement>(null);
   const yarinBaslik = useRef<HTMLHeadingElement>(null);
   const cikisKutusu = useRef<HTMLDivElement>(null);
+  const hataKutusu = useRef<HTMLDivElement>(null);
   const sira = useRef(0);
   const kilit = useKilit();
   const [taslak, setTaslak] = useState<PlanT>(() => structuredClone(koy.plan));
@@ -93,6 +94,11 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
 
   useEffect(() => { baslik.current?.focus(); }, []);
   useEffect(() => { if (cikisSor) cikisKutusu.current?.focus(); }, [cikisSor]);
+  useEffect(() => {
+    if (!hata || eskiGunMu(hata)) return;
+    hataKutusu.current?.focus();
+    hataKutusu.current?.scrollIntoView?.({ block: "center" });
+  }, [hata]);
   useEffect(() => {
     if (!kirli) return;
     const dur = (e: BeforeUnloadEvent) => e.preventDefault();
@@ -123,7 +129,11 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [anahtar, koy.gun, tekrar]);
 
-  const guncel = yarin.y !== undefined && yarin.anahtar === anahtar && !yarin.hata ? yarin.y : null;
+  // gosterilen: son başarılı yanıt (yeni yanıt gelene dek soluk durur); guncel: yalnızca bu taslağın yanıtı.
+  const gosterilen = yarin.y !== undefined && !yarin.hata ? yarin.y : null;
+  const guncel = gosterilen !== null && yarin.anahtar === anahtar ? gosterilen : null;
+  const soluk = gosterilen !== null && (yarin.yukleniyor || guncel === null);
+  const solukSinif = soluk ? "soluk" : "";
 
   const sinirOf = (k: IsK): number | null => (k === "yapi" || k === "demirhane" || k === "sarachane" ? sabitler.isSiniri[k] : null);
   const degistir = (k: IsK, fark: number) => {
@@ -179,13 +189,13 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
   });
   const silici = (alan: ListeAlani) => (i: number) => listeDegis(alan, taslak[alan].filter((_, j) => j !== i));
 
-  const y = guncel?.yarin;
+  const y = gosterilen?.yarin;
   const sofraHata = yarin.hata && !yarin.hata.ag && yarin.hata.kod === "SOFRA" ? yarin.hata : null;
   const digerHata = yarin.hata && !sofraHata && !eskiGunMu(yarin.hata) ? yarin.hata : null;
   const ilkYapi = y?.plan.yapiListe[0];
-  const notlar = guncel ? uyarilar(guncel.sabah, taslak) : [];
-  const biten = guncel?.sabah.biten ?? [];
-  const birlikEksikMetni = guncel ? miktarlar(guncel.birlikEksik) : "";
+  const notlar = gosterilen ? uyarilar(gosterilen.sabah, taslak) : [];
+  const biten = gosterilen?.sabah.biten ?? [];
+  const birlikEksikMetni = gosterilen ? miktarlar(gosterilen.birlikEksik) : "";
 
   const seritMetni = y ? { odun: y.odun, demir: y.demir, deri: y.deri, yiyecek: y.yiyecek } : null;
 
@@ -208,9 +218,13 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
       )}
       <Duyuru>
         {gunDegisti && <p className="ret">{t("hatalar.gun_degisti")}</p>}
-        {hata && !eskiGunMu(hata) && <p className="ret">{hataMetni(hata, "hatalar.plan_kaydedilemedi")}</p>}
-        {hata?.ag && (
-          <button type="button" className="birincil" aria-disabled={kilit.mesgul} onClick={kaydetTikla}>{t("genel.yeniden_dene")}</button>
+        {hata && !eskiGunMu(hata) && (
+          <div className="hata-kutu" ref={hataKutusu} tabIndex={-1}>
+            <p className="ret">{hataMetni(hata, "hatalar.plan_kaydedilemedi")}</p>
+            {hata.ag && (
+              <button type="button" className="birincil" aria-disabled={kilit.mesgul} onClick={kaydetTikla}>{t("genel.yeniden_dene")}</button>
+            )}
+          </div>
         )}
       </Duyuru>
       <Duyuru gizli>
@@ -245,7 +259,7 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
               })}
             </ul>
             <Duyuru>
-              {guncel && <p className="tamam">{t("birlik.sofra_tamam")}</p>}
+              {gosterilen && <p className={`tamam ${solukSinif}`}>{t("birlik.sofra_tamam")}</p>}
               {sofraHata && <p className="ret">{hataMetni(sofraHata, "hatalar.plan_kaydedilemedi")}</p>}
             </Duyuru>
           </section>
@@ -274,13 +288,13 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
               <h2 ref={yarinBaslik} tabIndex={-1}>{t("plan.yarin_sabah")}</h2>
               <span className="ek">{t(kirli ? "plan.kayit_kaydedilmedi" : "plan.kayit_kaydedildi")}</span>
             </div>
-            {yarin.yukleniyor && <p>{t("genel.yukleniyor")}</p>}
+            <p className="yukleniyor-yer" aria-hidden={!yarin.yukleniyor}>{t("genel.yukleniyor")}</p>
             <Duyuru>{digerHata && <p className="ret">{hataMetni(digerHata, "hatalar.koy_ulasilamadi")}</p>}</Duyuru>
             {digerHata?.ag && (
               <button type="button" className="ikincil" onClick={() => setTekrar((n) => n + 1)}>{t("genel.yeniden_dene")}</button>
             )}
-            {guncel && y && (
-              <>
+            {gosterilen && y && (
+              <div className={solukSinif}>
                 <Karsilastirma
                   aciklama={t("erisim.tablo_yarin")} solBaslik={t("genel.simdi")} sagBaslik={t("genel.yarin")}
                   satirlar={satirlar(koy, y, DEPO_RAF_NUFUS, sabitler.depoSiniri)}
@@ -291,7 +305,7 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
                   )}
                   {biten.filter((b) => b === "ev" || b === "demirhane" || b === "sarachane")
                     .map((b) => <li key={b}>{t("plan.yarin_yapi_biter", { yapi: adi(b) })}</li>)}
-                  {guncel.sabah.gelenKisi > 0 && <li>{t("plan.yarin_kisi_gelecek", { sayi: guncel.sabah.gelenKisi })}</li>}
+                  {gosterilen.sabah.gelenKisi > 0 && <li>{t("plan.yarin_kisi_gelecek", { sayi: gosterilen.sabah.gelenKisi })}</li>}
                   <li>{birlikEksikMetni === "" ? t("birlik.yarin_kurulabilir") : t("birlik.yarin_eksik", { eksikler: birlikEksikMetni })}</li>
                 </ul>
                 {notlar.length > 0 && (
@@ -301,7 +315,7 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
                     <p className="ek">{t("uyarilar.engel_degil")}</p>
                   </div>
                 )}
-              </>
+              </div>
             )}
             <button type="button" className="birincil genis" aria-disabled={kilit.mesgul} onClick={kaydetTikla}>
               {kilit.mesgul ? t("genel.kaydediliyor") : t("plan.kaydet")}
@@ -312,10 +326,10 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
 
       <div className="serit">
         {seritMetni ? (
-          <button type="button" className="serit-metin" aria-label={t("erisim.serit", seritMetni)} onClick={tabloyaGit}>
+          <button type="button" className={`serit-metin ${solukSinif}`} aria-label={t("erisim.serit", seritMetni)} onClick={tabloyaGit}>
             {t("plan.serit", seritMetni)}
           </button>
-        ) : <span className="serit-metin">{yarin.yukleniyor ? t("genel.yukleniyor") : ""}</span>}
+        ) : sofraHata ? <span className="serit-metin">{t("plan.serit_sofra")}</span> : <span className="serit-metin">{yarin.yukleniyor ? t("genel.yukleniyor") : ""}</span>}
         <button type="button" className="birincil" aria-disabled={kilit.mesgul} onClick={kaydetTikla}>
           {kilit.mesgul ? t("genel.kaydediliyor") : t("plan.kaydet")}
         </button>

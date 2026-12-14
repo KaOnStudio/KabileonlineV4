@@ -79,6 +79,12 @@ button.serit-metin, .serit-metin { flex: 1; text-align: left; border: 0; backgro
   .serit { display: none; }
   .plan-sayfa { padding-bottom: 2rem; }
 }
+.soluk { opacity: .6; }
+.yukleniyor-yer { min-height: 1.5rem; margin: .25rem 0; }
+.yukleniyor-yer[aria-hidden="true"] { visibility: hidden; }
+.hata-kutu { scroll-margin: 1rem 0 5rem; }
+.hata-kutu:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
+.liste-satir { min-height: 2.75rem; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }

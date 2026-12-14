@@ -122,6 +122,7 @@
     "yarin_yapi_biter": "{yapi} yarın sabah bitmiş olacak.",
     "yarin_kisi_gelecek": "{sayi} kişi gelecek.",
     "serit": "Yarın: O {odun}, De {demir}, Dr {deri}, Y {yiyecek}",
+    "serit_sofra": "Sofra eksik: tarlaya kişi gerek",
     "kaydet": "Kaydet",
     "koye_don": "Köye dön",
     "cikis_soru": "Değişiklikler kaydedilmedi. Köye dönersen yazdıkların silinir; köy son kayıtlı planınla çalışır.",

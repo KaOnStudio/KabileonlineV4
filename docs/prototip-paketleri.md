@@ -2,33 +2,33 @@
 
 **Özet.** Beş çalışma, altı geliştirme paketi. Hepsi ücretsiz ve açık kaynak. Sunucu ve testler Node 24 ile derlenmeden çalışır; Vite yalnızca arayüzü derler. Yalnızca prototip için geçerlidir (KAON-0018).
 
-**Doğrulanmadı.** Sürümler web'e bakılmadan, bilgiyle yazıldı; güncel değildir, hiçbiri denenmedi. Kurulum ilk gerçek denetimdir: olmayan sürüm `ETARGET`, uyumsuz çift `ERESOLVE` hatası verir. O zaman `--force` ya da `--legacy-peer-deps` kullanılmaz, bu belge düzeltilir.
+**Denetim (2026-12-15, Asistan).** Geçici klasörde kuruldu, npm audit 0 açık verdi; Node 24.12 ile PGlite (PostgreSQL 17.5) açıldı, dosyaya yazıp yeniden okudu, aynı (köy, gün) çiftini reddetti; Fastify ve @fastify/static yanıt verdi; `vite --version` çalıştı. Denenmeyen: React ekranı ve TypeScript derlemesi. Kurulum hatasında `--force` ve `--legacy-peer-deps` kullanılmaz.
 
 ## Paketler
 
-| Paket | Sürüm | Lisans | Tür | Neden | Sürümden eminlik |
-| --- | --- | --- | --- | --- | --- |
-| `fastify` | 5.6.1 | MIT | çalışma | Sunucu; gelen isteği şemayla denetler | yüksek |
-| `@fastify/static` | 8.2.0 | MIT | çalışma | Derlenmiş arayüzü aynı sunucudan sunar; 8.x, Fastify 5 içindir | yüksek |
-| `@electric-sql/pglite` | 0.3.2 | Apache-2.0 | çalışma | Ayrı kurulum istemeyen, süreç içinde çalışan PostgreSQL | **orta**; yedeği 0.2.17 |
-| `react` | 19.1.0 | MIT | çalışma | Ekranlar | yüksek |
-| `react-dom` | 19.1.0 | MIT | çalışma | React'i tarayıcıya bağlar; `react` ile aynı sürüm olmalı | yüksek |
-| `vite` | 7.1.11 | MIT | geliştirme | Arayüzü derler; Node 24 ile çalışır | yüksek |
-| `@vitejs/plugin-react` | 4.7.0 | MIT | geliştirme | Vite'a JSX desteği; Vite 7'yi kabul eden ilk kararlı sürüm | yüksek |
-| `typescript` | 5.9.3 | Apache-2.0 | geliştirme | Tür denetimi; `erasableSyntaxOnly` için en az 5.8 gerekir | yüksek |
-| `@types/node` | 24.3.0 | MIT | geliştirme | Node 24 türleri | **orta**; yedeği 24.0.0 |
-| `@types/react` | 19.1.8 | MIT | geliştirme | React türleri | yüksek |
-| `@types/react-dom` | 19.1.6 | MIT | geliştirme | React DOM türleri; `@types/react` 19 ister | yüksek |
+| Paket | Sürüm | Lisans | Tür | Neden |
+| --- | --- | --- | --- | --- |
+| `fastify` | 5.12.9 | MIT | çalışma | Sunucu; gelen isteği şemayla denetler |
+| `@fastify/static` | 11.0.0 | MIT | çalışma | Derlenmiş arayüzü aynı sunucudan sunar; Fastify 5 ile denendi |
+| `@electric-sql/pglite` | 0.3.16 | Apache-2.0 | çalışma | Ayrı kurulum istemeyen, süreç içinde çalışan PostgreSQL |
+| `react` | 19.1.10 | MIT | çalışma | Ekranlar |
+| `react-dom` | 19.1.10 | MIT | çalışma | React'i tarayıcıya bağlar; `react` ile aynı sürüm olmalı |
+| `vite` | 7.3.8 | MIT | geliştirme | Arayüzü derler; Node 24 ile çalışır |
+| `@vitejs/plugin-react` | 4.7.0 | MIT | geliştirme | Vite'a JSX desteği; Vite 7'yi kabul eden ilk kararlı sürüm |
+| `typescript` | 5.9.3 | Apache-2.0 | geliştirme | Tür denetimi; `erasableSyntaxOnly` için en az 5.8 gerekir |
+| `@types/node` | 24.3.0 | MIT | geliştirme | Node 24 türleri |
+| `@types/react` | 19.1.8 | MIT | geliştirme | React türleri |
+| `@types/react-dom` | 19.1.6 | MIT | geliştirme | React DOM türleri; `@types/react` 19 ister |
 
-Kurulum güvenlik uyarısı gösterebilir: bu Fastify sürümünden sonra kapatılmış açıklar olduğunu biliyorum. Yalnızca 127.0.0.1'de çalışan prototip için engel değildir; `npm audit fix` çalıştırılmaz. İnternete açılacak sürümde liste yenilenir.
+`npm audit fix` çalıştırılmaz; yeni açık çıkarsa CEO'ya bildirilir.
 
 ## Kurulum
 
 Önce `game/package.json` yazılır (`"private": true`, `"type": "module"`, `"engines": { "node": ">=24" }` ve aşağıdaki betikler). Sonra şirket klasöründen:
 
 ```
-npm --prefix game install --ignore-scripts --save-exact fastify@5.6.1 @fastify/static@8.2.0 @electric-sql/pglite@0.3.2 react@19.1.0 react-dom@19.1.0
-npm --prefix game install --ignore-scripts --save-exact --save-dev vite@7.1.11 @vitejs/plugin-react@4.7.0 typescript@5.9.3 @types/node@24.3.0 @types/react@19.1.8 @types/react-dom@19.1.6
+npm --prefix game install --ignore-scripts --save-exact fastify@5.12.9 @fastify/static@11.0.0 @electric-sql/pglite@0.3.16 react@19.1.10 react-dom@19.1.10
+npm --prefix game install --ignore-scripts --save-exact --save-dev vite@7.3.8 @vitejs/plugin-react@4.7.0 typescript@5.9.3 @types/node@24.3.0 @types/react@19.1.8 @types/react-dom@19.1.6
 ```
 
 `--ignore-scripts` sorun çıkarmaz: esbuild ve rollup'ın Windows dosyaları kurulum betiğiyle değil, isteğe bağlı bağımlılık olarak iner; yine de "eksik platform paketi" hatası çıkarsa `--omit=optional` kullanılmadığına bakılır, `game/node_modules` ve `game/package-lock.json` silinip iki komut yinelenir. Kilit dosyası oluştuktan sonra temiz kurulum: `npm --prefix game ci --ignore-scripts`.

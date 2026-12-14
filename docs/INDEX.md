@@ -24,6 +24,7 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 | [teknoloji-karari.md](teknoloji-karari.md) | Öneri: üç teknoloji seçeneği, tavsiye, canlı oyunu emek yitirmeden değiştirme; Patron'un kararını bekliyor | KAON-0016 |
 | [gelistirme-plani.md](gelistirme-plani.md) | Öneri: işletme ekibi sınırı, kod öncesi kararlar, prototipin kalemleri, sahipleri ve maliyeti | KAON-0016 |
 | [prototip-paketleri.md](prototip-paketleri.md) | Prototipin npm paketleri, sürümleri, kurulum komutları, betikleri ve tsconfig ayarları | KAON-0018 |
+| [prototip-kurallari.md](prototip-kurallari.md) | Emek zincirinin kodlama eki: ret kodları, gün dönümü adımları, test için liste içerikleri ve sınır örnekleri | KAON-0018 |
 | [yasayan-anadolu.md](yasayan-anadolu.md) | Göçen ve yerleşen kavram önerisinin dizini; onaylanmadı, reddedilmedi, üç yönden biri | KAON-0015 |
 | [yasayan-anadolu-dunya-ve-halklar.md](yasayan-anadolu-dunya-ve-halklar.md) | Özet, dünya, iki halk önerisi (Denkliler, Saçaklılar), oyuncunun farklı düşünmesi | KAON-0015 |
 | [yasayan-anadolu-gelisen-kabile.md](yasayan-anadolu-gelisen-kabile.md) | Bilim, sanat ve kültürün gelişmesi, bir köyün üç günü, küçük ayrıntılar | KAON-0010 |

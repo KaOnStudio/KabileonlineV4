@@ -81,12 +81,14 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
   const [taslak, setTaslak] = useState<PlanT>(() => structuredClone(koy.plan));
   const [hata, setHata] = useState<Hata | null>(null);
   const [gunDegisti, setGunDegisti] = useState(false);
+  const [gunUyarisi, setGunUyarisi] = useState(0); // her ESKI_GUN'de artar: uyarı yeniden odaklanır ve görünür alana gelir
   const [cikisSor, setCikisSor] = useState(false);
   const [degisim, setDegisim] = useState("");
   const [guncelleme, setGuncelleme] = useState(0);
   const [tekrar, setTekrar] = useState(0);
   const [yarin, setYarin] = useState<YarinDurumu>({ yukleniyor: true });
 
+  const gunUyar = () => { setGunDegisti(true); setGunUyarisi((n) => n + 1); };
   const anahtar = JSON.stringify(taslak);
   const kirli = anahtar !== JSON.stringify(koy.plan);
   const toplamIs = taslak.yapi + taslak.demirhane + taslak.sarachane + taslak.orman + taslak.ocak + taslak.agil;
@@ -99,6 +101,11 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
     hataKutusu.current?.focus();
     hataKutusu.current?.scrollIntoView?.({ block: "center" });
   }, [hata]);
+  useEffect(() => {
+    if (gunUyarisi === 0) return;
+    hataKutusu.current?.focus();
+    hataKutusu.current?.scrollIntoView?.({ block: "center" });
+  }, [gunUyarisi]);
   useEffect(() => {
     if (!kirli) return;
     const dur = (e: BeforeUnloadEvent) => e.preventDefault();
@@ -121,7 +128,7 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
           if (s !== sira.current) return;
           const h = hataCoz(e);
           setYarin({ hata: h, yukleniyor: false }); // eski yarın sayıları kalmaz
-          if (eskiGunMu(h)) { setGunDegisti(true); void yenile(); }
+          if (eskiGunMu(h)) { gunUyar(); void yenile(); }
         },
       );
     }, GECIKME_MS);
@@ -152,7 +159,11 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
       try { return await planKaydet(koy.gun, taslak); } catch (e) {
         const h = hataCoz(e);
         setHata(h);
-        if (eskiGunMu(h)) { setGunDegisti(true); await yenile(); }
+        if (eskiGunMu(h)) {
+          gunUyar();
+          await yenile();
+          gunUyar(); // köy değişti, yarın yeniden isteniyor: uyarı yine görünür alanda kalsın
+        }
         return undefined;
       }
     });
@@ -217,12 +228,12 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
         </div>
       )}
       <Duyuru>
-        {gunDegisti && <p className="ret">{t("hatalar.gun_degisti")}</p>}
-        {hata && !eskiGunMu(hata) && (
+        {(gunDegisti || (hata && !eskiGunMu(hata))) && (
           <div className="hata-kutu" ref={hataKutusu} tabIndex={-1}>
-            <p className="ret">{hataMetni(hata, "hatalar.plan_kaydedilemedi")}</p>
-            {hata.ag && (
-              <button type="button" className="birincil" aria-disabled={kilit.mesgul} onClick={kaydetTikla}>{t("genel.yeniden_dene")}</button>
+            {gunDegisti && <p className="ret">{t("hatalar.gun_degisti")}</p>}
+            {hata && !eskiGunMu(hata) && <p className="ret">{hataMetni(hata, "hatalar.plan_kaydedilemedi")}</p>}
+            {hata?.ag && (
+              <button type="button" className="birincil" aria-disabled={kilit.mesgul} onClick={kaydetTikla}>{t("plan.kaydet_yeniden")}</button>
             )}
           </div>
         )}
@@ -291,7 +302,7 @@ export function Plan({ yanit, kayitSonrasi, geri, yenile }: Props) {
             <p className="yukleniyor-yer" aria-hidden={!yarin.yukleniyor}>{t("genel.yukleniyor")}</p>
             <Duyuru>{digerHata && <p className="ret">{hataMetni(digerHata, "hatalar.koy_ulasilamadi")}</p>}</Duyuru>
             {digerHata?.ag && (
-              <button type="button" className="ikincil" onClick={() => setTekrar((n) => n + 1)}>{t("genel.yeniden_dene")}</button>
+              <button type="button" className="ikincil" onClick={() => setTekrar((n) => n + 1)}>{t("plan.yarin_yeniden")}</button>
             )}
             {gosterilen && y && (
               <div className={solukSinif}>

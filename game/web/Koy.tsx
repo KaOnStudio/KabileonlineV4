@@ -76,14 +76,18 @@ function Siradaki({ yanit, planAc, kayitli }: { yanit: KoyYaniti; planAc: () => 
   const { plan } = yanit.koy;
   const bos = !plan.yapiListe.length && !plan.demirhaneListe.length && !plan.sarachaneListe.length;
   const ozet = yanit.ozet;
+  const yeniKisi = !!ozet && !kayitli && ozet.gelenKisi > 0;
+  const yapiciTarlada = !!ozet && !kayitli && plan.yapi > 0 && !plan.yapiListe.length && bitenOzet(ozet.biten).yapilar.length > 0;
   return (
     <section>
       <h2>{t("koy.siradaki")}</h2>
-      <ul className="duz">
-        {bos && <li>{t("koy.siradaki_listeler_bos")}</li>}
-        {ozet && !kayitli && ozet.gelenKisi > 0 && <li>{t("koy.siradaki_yeni_kisi", { sayi: ozet.gelenKisi })}</li>}
-        {ozet && !kayitli && plan.yapi > 0 && !plan.yapiListe.length && bitenOzet(ozet.biten).yapilar.length > 0 && <li>{t("koy.siradaki_yapici_tarlada")}</li>}
-      </ul>
+      {bos || yeniKisi || yapiciTarlada ? (
+        <ul className="duz">
+          {bos && <li>{t("koy.siradaki_listeler_bos")}</li>}
+          {yeniKisi && <li>{t("koy.siradaki_yeni_kisi", { sayi: ozet.gelenKisi })}</li>}
+          {yapiciTarlada && <li>{t("koy.siradaki_yapici_tarlada")}</li>}
+        </ul>
+      ) : <p>{t("koy.siradaki_bos")}</p>}
       <button type="button" className="birincil" onClick={planAc}>{t("koy.plani_ac")}</button>
     </section>
   );

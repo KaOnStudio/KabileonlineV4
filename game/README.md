@@ -40,3 +40,13 @@ kayıtlı planla geçirir; dönüş özeti ikisini birlikte gösterir.
 
 Savaş yok, hesap ve giriş yok, gerçek zaman yok (gün yalnızca düğmeyle döner), resim yok.
 Bütün sayılar deneme sayılarıdır.
+
+Denenmeyenler:
+
+- Terminalde Ctrl+C ile kapatma.
+- Ekran okuyucu.
+- Renk karşıtlığı ölçümü.
+- 320 pikselde "Hesabın tamamı" açıkken görünüm.
+- "Köyü baştan kur" düğmesinin tarayıcıda denenmesi (sunucu ucu testlidir).
+
+Teknoloji yalnızca bu prototip için seçildi; kalıcı karar verilmedi.

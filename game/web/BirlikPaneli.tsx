@@ -27,6 +27,7 @@ export function BirlikPaneli({ mod, yanit, kapat, degistir, yenile }: Props) {
   const [hata, setHata] = useState<Hata | null>(null);
   const [yeniden, setYeniden] = useState(0);
   const sira = useRef(0);
+  const hataKutusu = useRef<HTMLDivElement>(null);
   const toplam = ISLER.reduce((n, k) => n + secim[k], 0);
   const kur = mod === "kur";
 
@@ -83,6 +84,15 @@ export function BirlikPaneli({ mod, yanit, kapat, degistir, yenile }: Props) {
   const deneHata = dene.durum === "hata" ? dene.h : null;
   const gorunenHata = hata ?? deneHata;
 
+  // Panel kaydırılabilir: hata (ESKI_GUN dahil) görünür alana gelir. Odak yalnızca eylem hatasında
+  // ve gün değişiminde taşınır; seçim sırasındaki başka hata, + / − düğmesinden odağı almaz.
+  useEffect(() => {
+    if (!gorunenHata) return;
+    const k = hataKutusu.current;
+    if (hata || eskiGunMu(gorunenHata)) k?.focus();
+    k?.scrollIntoView?.({ block: "nearest" });
+  }, [gorunenHata, hata]);
+
   return (
     <dialog ref={ref} onClose={kapat} aria-labelledby="birlik-baslik" className="panel">
       <div className="ust">
@@ -131,7 +141,9 @@ export function BirlikPaneli({ mod, yanit, kapat, degistir, yenile }: Props) {
 
       <Duyuru>
         {gorunenHata && (
-          <p className="ret">{hataMetni(gorunenHata, "hatalar.koy_ulasilamadi", true)}</p>
+          <div className="hata-kutu" ref={hataKutusu} tabIndex={-1}>
+            <p className="ret">{hataMetni(gorunenHata, "hatalar.koy_ulasilamadi", true)}</p>
+          </div>
         )}
       </Duyuru>
       {gorunenHata?.ag && (

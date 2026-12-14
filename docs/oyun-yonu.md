@@ -1,0 +1,65 @@
+# Oyunun yönü: Patron'un bağlayıcı kararları
+
+## Özet
+
+Patron'un oyunu bağlayan ilke ve kararları, geliş sırasıyla. Sonraki karar öncekiyle çelişirse sonraki geçerlidir. Oyunla ilgili her iş önce bu belgeyi okur; Patron'un tam metni [patrona-sorular.md](patrona-sorular.md) dosyasındadır.
+
+- KAON-0001: gülümsetmek, kısa oturum, birden çok strateji, üç fraksiyon.
+- KAON-0003: sonsuz dünya, çok zor şehir kaybı, değerli asker.
+- KAON-0005: "biz zaten kabileyiz", kral yarışı, gerçek gece, tebessüm.
+- KAON-0006: Anadolu, iki halk, yaşayan kültür, gece kuralı, kadimler.
+- Sonda: sınırlar ve eski sürümden kalan dersler.
+
+## İlkeler (KAON-0001)
+
+Patron'un belirlediği ve her tasarım kararını bağlayan ilkeler:
+
+- Amaç para kazanmak değil, oyuncuyu gülümsetmektir.
+- Günde yarım saat ile bir saat ayıran oyuncu oynayabilir. Parayla ya da üçüncü parti araçla öne geçilemez; emek karşılığını bulur.
+- Birden çok strateji geçerlidir. Savaş asker sayısı karşılaştırması değildir: yükselti, hava, konum, teçhizat ve birliğin duruşu (saldırı, savunma) sonucu etkiler.
+- Üç fraksiyon vardır. İkisi ithaftır; kime olduğu hiçbir belgede yazılmaz. Üçüncüsünü yapay zekâ yönetir (havası KAON-0005'te düzeltildi, aşağıda): asla mantıksız davranmaz, gelişim hızı en iyi oyuncuya göre ayarlanır.
+- Yöresel motifler kullanılabilir: Türkiye, Kayseri, Karadeniz, Ege. Kurgu, hikâye ve tasarım KAON ekibinindir.
+
+## Sonraki kararlar (KAON-0003)
+
+- Dünya sonsuzdur, sezon yoktur.
+- Şehir yıkılabilir ve ele geçirilebilir, başkent dahil; hepsi çok zordur ve kuşatma ister. Son şehri düşen oyuncu başlangıç kaynağıyla yeniden başlar, isterse ırk değiştirir.
+- Asker değerlidir: teçhizatı ve yiyeceği hazırlanmadan, nüfus verilmeden birlik oluşmaz. Savaş olabildiğince gerçeğe yakındır; lojistik, geri çekilme ve iyileştirme vardır.
+- Üçüncü güç yalnızca yapay zekânındır ve saf kötülük değildir; bazen ödüllendirir. Baskısı güçlü oyuncuya daha çoktur.
+- Üç ırkın arasındaki ilişkinin durumu, ırktaki bütün oyuncuları etkiler.
+
+## Kavram yönlendirmesi (KAON-0005)
+
+- "Biz zaten kabileyiz": savaş az, insan değerlidir. Çatışma yine olabilir; yeri daha çok ortak kaynak alanları ve zindan benzeri yapılardır. Ticaret öne çıkar; bütün ırklara açık bir gece pazarı olabilir.
+- Irkın içinde kral yarışı vardır. "Tek oyuncu hiçbir şekilde güç değildir": aday gücünü yanındakilerden, ittifaklardan, ticaretten ve oyun içi paradan alır.
+- Üçüncü güç safi karanlık değildir: orada olduğu bilinir, dost sayılmaz. Kendi ülkesi vardır, kadim kuralları denetler. Irk düzeyindeki ilişkinin yanında oyuncuyla bir yere kadar kişisel ilişkisi de olur.
+- Gece gerçek gecedir (gün batımından doğumuna) ve aileye ayrılır. Gece saldırı olmamalıdır; yapanın bedeli çok ağırdır ve onu üçüncü güç uygular. "Geceleri haritalar tekin olmamalı."
+- En önemlisi oyunun tebessüm ettirmesidir: küçük ayrıntılar, ara senaryolar, hikâyeye yedirilmiş etkinlikler. "Sadece vurdu, gitti, geldi değil." Şaka, oyuncunun kaybıyla alay etmez.
+- Dönmeyen oyuncunun köyü yozlaşır, yıkılır ve haritada harabe olarak kalır. Tatil ve hastalık koruması açık sorudur.
+- Özel güç fikri vardır ("jitsu"); esin alınan eserlerden ad, terim ya da öğe alınmaz.
+
+## Yeni yön (KAON-0006)
+
+Öncekilerle çelişirse bu bölüm geçerlidir:
+
+- "Daha Anadolu vari": yörükler ile şehirliler gibi iki halk, farklı özelliklerle. KAON-0005'in iki taslağı olduğu gibi seçilmedi.
+- Sanat, kültür ve bilim oyunun başından itibaren doğar, sınırsız dünyada sürekli gelişir ve gelişmesi izlenir. Oyun biraz şaşırtmalı, ayrıntısıyla gülümsetmeli; savaş mekaniği ve kültürüyle yaşamalıdır.
+- Kralı şimdilik halkın desteği belirler ("bunu değiştirebiliriz"); güçlü bir ittifaka da ihtiyacı vardır. Süre sınırı yoktur, muhalefetten yeni kral doğabilir.
+- Gece, Türkiye'nin gecesidir ve saldırıya izin yoktur; küçük hırsızlık ve kundaklama olabilir, sonucu korumaya ve nöbetçiye bağlıdır. Saldırının ulaştığı an sayılır, önceden haber süresi yoktur.
+- Gece saldıranın bedeli yolda kayıp, yaralı savaş, dönüşte gece ya da lanettir; kadimlerle ilişkisi kalıcı olarak değişir. Taht ya da bütün ordu yitirilmez.
+- Gece tüccarlar şehirlere sığınır ve pazar kurar; kadimlerin ve öteki ırkın malı yalnızca orada alınır. Etkisi küçüktür, isteğe bağlıdır. Teklifi bırakıp sabah öğrenme reddedildi.
+- Üçüncü gücün adı "kadimler"dir.
+
+Güncel kavram önerisi [yasayan-anadolu.md](yasayan-anadolu.md), gece kuralı önerisi [gece-kurali.md](gece-kurali.md) dosyasındadır; Patron ikisini de henüz onaylamadı.
+
+## Sınırlar
+
+Hobi projesidir, en fazla orta halli bir VPS üzerinde çalışır; mimarisi olur ama abartılmaz. Ürün depoları `KaOnStudio` organizasyonunda ve herkese açıktır; hiçbir anahtar ya da gerçek kişi adı geçmez, yalnızca "KAON" ve "KaonStudio" geçer. İş takibi GitHub Projects üzerindedir.
+
+## Eski sürümden kalan
+
+Referans kaynak `kabileonline-v2`: PHP ve MySQL ile yazılmış, Travian ailesinden bir oyun. Tarla yükseltilir, bina kurulur, silah üretilir, o silahla asker eğitilir, komşuya saldırılır ya da göçmenle şehir alınır. Ayrıntısı [eski-surum-inceleme.md](eski-surum-inceleme.md), yeniden verilecek kararlar [fark-analizi.md](fark-analizi.md) dosyasındadır.
+
+- Korunmaya değer: teçhizat zinciri (asker önceden üretilen silah, zırh ve atla eğitilir), birliklerin üç gelişim dalı, vergi ve moral ikilemi, savaş simülatörü, seviyelenen general.
+- Taşınmayacak: savaşın tek toplama inmesi (yükselti, hava ve konum yok, saldıranın düzeni etkisiz, surlar ters çalışıyor), galibiyetsiz fetih, çoklu hesaba açık bedelsiz gönderi.
+- Depoda olmayan: veritabanı şeması ve denge sayıları, v2.0'ın pazar, mesaj, rapor ve giriş sayfaları, v3'ün tanıtım sayfası dışındaki her şeyi.

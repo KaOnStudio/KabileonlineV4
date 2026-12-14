@@ -1,8 +1,8 @@
 # Halk kültürü araştırması (KAON-0006)
 
-Dar kapsamlı doğrulama. Bütün sayfalara erişim tarihi: 2026-12-13. Web bütçesi iki turda (16 ve 14 çağrı) doldu; tablo eksiktir.
-
 ## Özet
+
+Dar kapsamlı doğrulama. Bütün sayfalara erişim tarihi: 2026-12-13. Web bütçesi iki turda (16 ve 14 çağrı) doldu; tablo eksiktir.
 
 - **Doğrulanan beş madde:** "Yörük" bugün de kullanılan bir topluluk adıdır (D8). Yazın yayla, kışın ılık kıyı düzeni Toroslar için sağlamdır (D1). Göçerlerin deveyle, ücret karşılığı yük taşıması Osmanlı dönemi için sağlamdır (D2). İmece genel tanımıyla (D16), misafir ağırlanan köy odası Gümüşhane'den tek bir köyle (D17) doğrulandı.
 - **Kısmen doğrulanan bir madde:** Kayseri'de yazın bağ evine taşınma (D6). "Topluca" sözünün kaynağı yok.

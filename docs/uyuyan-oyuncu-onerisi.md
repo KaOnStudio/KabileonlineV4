@@ -1,5 +1,15 @@
 # Uyuyan oyuncu nasıl korunsun?
 
+## Özet
+
+- Soru 6 (uyuyan oyuncu nasıl korunsun) için KAON-0003 önerisidir. Tavsiye B: oyuncunun seçtiği kişisel gece sükûneti; sükûnetteki oyuncu saldırı başlatamaz.
+- Durum: yerini [gece-kurali.md](gece-kurali.md) aldı (KAON-0005). Patron gerçek geceyi seçti; B bu hâliyle kabul edilmedi. Belge kayıt için duruyor.
+- Kalıcı katkısı: sükûnetin kuşatmayı kaldırmayıp yalnızca geri dönüşsüz anı ertelemesi; kayıp sınırının artık şehri kuşatmanın uzunluğu ve yaralıların kurtarılması korumak üzere ayrılması.
+- Açık kalan: tatil ve hastalık gibi uzun aralar ([S6](gerilimler-sonuc.md#patrona-sorular)) ve sunağın 19. soruya bağlılığı.
+- Tahmin (belgenin kendi notu): "jitsu" tarzı gücün savaşta seyrek kullanılan özel bir yetenek olduğu.
+
+## Giriş
+
 Direktif: KAON-0003. [Soru 6](patrona-sorular.md) için ekibin önerisi; karar Patron'undur.
 
 > **Yerini [gece-kurali.md](gece-kurali.md) aldı (KAON-0005).** Patron gerçek geceyi seçti; B, kişisel gece sükûneti, bu hâliyle kabul edilmedi. Bu belge kayıt için duruyor.
@@ -38,7 +48,7 @@ Böylece kimse bir gecede şehir kaybetmez, ama uyuyarak kuşatmadan da kurtulam
 - **Kaldı:** oyuncunun seçtiği saat ve iki yönlü kural.
 - **Eklendi:** kuşatma kuralı. T6 tek gecelik saldırıya göre yazılmıştı.
 - **Ayrıldı:** kayıp sınırı. Şehri artık kuşatmanın uzunluğu, askeri yaralıların kurtarılması korur. Yağma sınırı 4. adımda ele alınır.
-- **Açık kaldı:** tatil ve hastalık gibi günler süren aralar; sana [S6](gerilimler.md#patrona-sorular) olarak soruyoruz.
+- **Açık kaldı:** tatil ve hastalık gibi günler süren aralar; sana [S6](gerilimler-sonuc.md#patrona-sorular) olarak soruyoruz.
 
 ## 19. soruyla ilişkisi
 

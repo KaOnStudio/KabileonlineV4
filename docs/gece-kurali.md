@@ -1,5 +1,15 @@
 # Gece kuralı
 
+## Özet
+
+- Gece saldırıya kapalıdır; sayılan an ordunun vardığı andır. Gece yolda kalan ordu kayıp verir, gece varan kadim cezası da alır. Bu iskelet Patron'un kararıdır (KAON-0006).
+- Gece şehir düşmez. Hırsızlık ve kundaklama olabilir, sonucu nöbete ve korumaya bağlıdır. Gece tüccar şehre sığınır ve pazar kurar; girmeyen geri kalmaz.
+- "Okumamız" satırları, kayıp sınırları, delinme yolları ve sınamalar ekibin önerisidir.
+- Oyuncunun gününde sınamada gece hiç girmeyen geçer; vardiyalı ve yurt dışındaki kalır, bu belgede açıkça yazılı.
+- CLAUDE.md'ye göre gece kuralı önerisi Patron tarafından henüz onaylanmadı. Patron'a açık sorular 42, 43, 45.
+
+## Giriş
+
 Direktif: KAON-0006. KAON-0005'teki gece önerisinin yerini alır.
 
 **Kısaca:** Gece saldırıya izin yoktur; ordunun vardığı an sayılır. Yine de vuran yolda erir, yaralı savaşır, dönüşte de öder, kadimlerle arasını bozar. Gece şehir düşmez; gidecek mal da düşecek asker de sınırlıdır. Tüccarlar şehre sığınır, pazar kurulur; girmeyen geri kalmaz.
@@ -76,7 +86,7 @@ Direktif: KAON-0006. KAON-0005'teki gece önerisinin yerini alır.
 - **Kalıcı emirler:** Malı sakla; "beklenenden güçlüyse çek, değilse diren"; söz veren müttefiki çağır. Saldırı varınca kendiliğinden işler. Beklenen gücü oyuncu seçer; seçmezse ölçü, şehrin kendi savunmasıdır. Saldıran bu ölçüyü görmez.
 - **Çekilen ordu** şehirde sığınağa girer, savaşmaz, kayıp vermez; gece de yola çıkmaz. Kuşatma hücumunda çekilmek yoktur, ordu direnir.
 - **Çağrılan müttefik,** kendi sahibi ayrıca izin vermediyse gün doğunca çıkar; geç kalabilir. Önceden bıraktığı asker hemen savunur.
-- **Göç yolunda:** [G8](gerilimler.md#önü-kesilen-oba-ve-yoldaki-emirler).
+- **Göç yolunda:** [G8](gerilimler-iki-halk.md#önü-kesilen-oba-ve-yoldaki-emirler).
 - **Yağma:** Şehri düşürmez; art arda yağmalanan, her seferinde daha az verir.
 - **Hafta sonu giren:** Emir sırası da kuşatmanın en kısa süresi de, hangi saatte girerse girsin, bir hafta sonundan ötekine yeter.
 - **Korunamayan:** Gündüz uyuyan vardiyalı ve saati farklı ülkedeki oyuncu. Gündüz saldırısı uykusuna gelebilir. Bunu kayıtta açıkça söyleriz.

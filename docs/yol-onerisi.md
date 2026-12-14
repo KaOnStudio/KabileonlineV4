@@ -1,5 +1,13 @@
 # İlk kilometre taşına yol önerisi
 
+## Özet
+
+- İlk kilometre taşı (yalnızca belge) yedi adımdır; her adım öncekinin kararına dayanır. 1. adım bitti, 2. adım Patron'un onayında.
+- Patron'a iki durak gösterilir: 2. adımdan (ilkeler) ve 4. adımdan (oyun kuralları) sonra.
+- En riskli üç konu: üçüncü gücün büyümesi, savaşta çok etken, kapsam.
+
+## Adımlar
+
 Direktif: KAON-0001, KAON-0003 ile güncellendi. Öneridir; tarih verilmedi, sıra verildi. Her adım bir öncekinin kararına dayanır.
 
 | Sıra | Belge | Sahibi | Dayandığı | Bitti sayılması için |

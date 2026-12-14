@@ -1,5 +1,12 @@
 # Kavram taslakları: üç dünya, üç soru
 
+## Özet
+
+- Üç dünya taslağı: Kapı ile Anahtar, Uzun Defter, Kuytu. Her biri ilkelerle sınandı, sonda ekibin tavsiyesi var.
+- **Geçerli değil, kayıt için duruyor.** Patron hiçbirini seçmedi; yerini önce [kavram-revizyonu.md](kavram-revizyonu.md), sonra [yasayan-anadolu.md](yasayan-anadolu.md) aldı.
+
+## Giriş
+
 Direktif: KAON-0004, 2. ve 3. kalem.
 
 > **Yerini [kavram-revizyonu.md](kavram-revizyonu.md) aldı (KAON-0005); güncel kavram [yasayan-anadolu.md](yasayan-anadolu.md) (KAON-0006).** Patron hiçbirini seçmedi, revizyon istedi. Kuytu ile Uzun Defter karışımı oradaki Taslak A'ya dönüştü; tavsiye de orada yenilendi. Kapı ile Anahtar sürdürülmedi. Bu belge kayıt için duruyor; gece, üçüncü güç ve soru göndermeleri (28 dahil) eski durumu anlatır.
@@ -20,7 +27,7 @@ Direktif: KAON-0004, 2. ve 3. kalem.
 
 - Bütün adlar çalışma adıdır. Yöreler adıyla geçmez; iş, yemek ve sözle anılır.
 - **[öneri: ...]** işareti, o yerin Patron kararına değil, henüz onaylanmamış bir ekip önerisine dayandığını gösterir. T kodları [fark-analizi](fark-analizi.md), G ve S kodları [gerilimler](gerilimler.md), B [uyuyan oyuncu önerisi](uyuyan-oyuncu-onerisi.md) içindedir.
-- Araştırmanın [baş riski](piyasa-arastirmasi.md#iki-dakikalık-özet) savaşın hiç başlamaması. Taslaklar saldırmak için bir **neden** verir. Nedenin yanında bir **kazanç** da gerekir; onu kurallar 4. adımda belirler.
+- Araştırmanın [baş riski](piyasa-bulgulari.md#iki-dakikalık-özet) savaşın hiç başlamaması. Taslaklar saldırmak için bir **neden** verir. Nedenin yanında bir **kazanç** da gerekir; onu kurallar 4. adımda belirler.
 - Dünya sonsuzdur: hiçbir taslakta üçüncü güç yenilip bitmez.
 - Üçüncü güç hep yapay zekânındır ve iki halkla da ilişkisi vardır. Bu ilişkiyi tek kişi değil, halkın toplam davranışı belirler; en güçlüye baskı da ırkına taşmaz [öneri: G4].
 - Yeni oyuncuya iyilik (azık, hediye, koyun) Patron'un kararına dayanır, kuralı 4. adımda yazılır. "Düzenli" ve "iyi" oynayana ödül ise [24 ve 25. soruları](patrona-sorular.md#yanıtlarından-doğan-sorular) bekler; taslaklarda bu yüzden yoktur.

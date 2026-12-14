@@ -1,9 +1,5 @@
 # Fark analizi: eski sürümden bugünkü hedefe
 
-Direktif: KAON-0001. Dayanak: [eski-surum-inceleme.md](eski-surum-inceleme.md) ve `ledger/KAON-0001.md` içindeki Patron anlatımı.
-
-> **KAON-0003 notu (2026-12-13):** Patron'un yanıtları bazı önerileri değiştirdi; aşağıdaki metin o günkü hâliyle duruyor. **Geçersiz:** sezon (T11, T15'teki "sezon boyunca" ölçüsü) ve "başkent alınamaz" (T8). **Değişti:** T6, yerine [uyuyan-oyuncu-onerisi.md](uyuyan-oyuncu-onerisi.md) (Patron'un onayını bekliyor); T8'de fetih artık çok günlük kuşatma, lojistik ve şehir yıkımıyla birlikte düşünülür; T15'te üçüncü güç ödül de verir. **Doğrulandı:** üçüncü gücü yalnızca yapay zekâ yönetir, baskısı güçlüye daha çoktur (T15). Ayrıntı: [gerilimler.md](gerilimler.md).
-
 ## Özet
 
 - **Omurga taşınabilir:** şehir, beş kaynak, teçhizat zinciri, gelişim dalları, ittifak, pazar.
@@ -11,6 +7,12 @@ Direktif: KAON-0001. Dayanak: [eski-surum-inceleme.md](eski-surum-inceleme.md) v
 - Bu belge karar vermez. Her konu için seçenek, öneri ve gerekçe verir.
 - 18 tasarım kararı çıktı. Bunların 6'sı Patron'un açık sorularına bağlı. Henüz listede olmayan 4 yeni soru en altta.
 - Sayı geçen her yerde değer **başlangıç varsayımıdır**.
+
+## Giriş
+
+Direktif: KAON-0001. Dayanak: [eski-surum-inceleme.md](eski-surum-inceleme.md) ve `ledger/KAON-0001.md` içindeki Patron anlatımı.
+
+> **KAON-0003 notu (2026-12-13):** Patron'un yanıtları bazı önerileri değiştirdi; aşağıdaki metin o günkü hâliyle duruyor. **Geçersiz:** sezon (T11, T15'teki "sezon boyunca" ölçüsü) ve "başkent alınamaz" (T8). **Değişti:** T6, yerine [uyuyan-oyuncu-onerisi.md](uyuyan-oyuncu-onerisi.md) (Patron'un onayını bekliyor); T8'de fetih artık çok günlük kuşatma, lojistik ve şehir yıkımıyla birlikte düşünülür; T15'te üçüncü güç ödül de verir. **Doğrulandı:** üçüncü gücü yalnızca yapay zekâ yönetir, baskısı güçlüye daha çoktur (T15). Ayrıntı: [gerilimler.md](gerilimler.md).
 
 ## 1. Hedef ile eski sürüm yan yana
 

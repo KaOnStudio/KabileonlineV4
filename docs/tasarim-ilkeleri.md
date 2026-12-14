@@ -1,5 +1,15 @@
 # Tasarım ilkeleri
 
+## Özet
+
+- Belge, her yeni mekanik, anlatı ve akış kararını sınayan on ilkeyi tutar. Her ilkenin bir sınama sorusu vardır: "evet" geçti, "hayır" kaldı.
+- İlkelerin dayanağı Patron'un KAON-0001 kararları ve numaralı yanıtlarıdır. Dayanağı Patron'dan gelmeyen tek kural, ilkeler çekişince gelen sıradır.
+- Çekişme sırası ("önce 1-3, sonra 4-6, en sonda 7-10") ekibin önerisidir; Patron onaylamadı.
+- Beş çekişme (uyku ile şehir düşmesi, emek ile sıfırdan başlama, emek ile ırk ilişkisi, kısa süre ile düzenli ödül, güçlüye baskı ile iyi oyuncuya ödül) Patron'un yanıtını bekler; bunlara bağlı mekanik "bilgi yetmiyor" der.
+- Savaşa, geç katılana ve ırk ilişkisine uygulanışı [gerilimler.md](gerilimler.md) dizininde.
+
+## Giriş
+
 Patron'u en çok gülümseten üç şey, kendi sözleriyle:
 
 1. Slogan: "El emeği göz nuru online strateji oyunu".

@@ -1,0 +1,58 @@
+# Belge dizini
+
+## Özet
+
+Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belgeyi yazan ya da bölen satırını günceller. Önce buraya, sonra belgenin özetine bakılır. Bölünmüş belgede asıl ad dizin olarak kalır.
+
+## Karar ve ilke
+
+| Belge | Ne içeriyor | Son direktif |
+| --- | --- | --- |
+| [oyun-yonu.md](oyun-yonu.md) | Patron'un bağlayıcı kararları, sınırlar; oyunla ilgili her iş önce bunu okur | KAON-0010 |
+| [patrona-sorular.md](patrona-sorular.md) | Açık sorular, önerilerimiz ve Patron'un verdiği yanıtlar | KAON-0010 |
+| [tasarim-ilkeleri.md](tasarim-ilkeleri.md) | On ilke, sınama soruları, çekişince öncelik sırası | KAON-0010 |
+| [yol-onerisi.md](yol-onerisi.md) | İlk kilometre taşının yedi adımı, duraklar, riskler | KAON-0010 |
+| [ihtiyac-ve-uzmanlik.md](ihtiyac-ve-uzmanlik.md) | İlk günün uzmanlık ihtiyaçları ve ertelenenler | KAON-0010 |
+
+## Güncel tasarım önerileri
+
+| Belge | Ne içeriyor | Son direktif |
+| --- | --- | --- |
+| [yasayan-anadolu.md](yasayan-anadolu.md) | Güncel kavram önerisinin dizini; Patron'un onayını bekliyor | KAON-0010 |
+| [yasayan-anadolu-dunya-ve-halklar.md](yasayan-anadolu-dunya-ve-halklar.md) | Özet, dünya, iki halk (Denkliler, Saçaklılar), oyuncunun farklı düşünmesi | KAON-0010 |
+| [yasayan-anadolu-gelisen-kabile.md](yasayan-anadolu-gelisen-kabile.md) | Bilim, sanat ve kültürün gelişmesi, bir köyün üç günü, küçük ayrıntılar | KAON-0010 |
+| [yasayan-anadolu-kadimler-ve-karar.md](yasayan-anadolu-kadimler-ve-karar.md) | Ad meselesi, kadimler, kral yarışı, sınama, karar listesi | KAON-0010 |
+| [gece-kurali.md](gece-kurali.md) | Varış kuralı, gece saldırısının bedeli, hırsızlık, gece pazarı; onay bekliyor | KAON-0010 |
+| [gerilimler.md](gerilimler.md) | Dokuz gerilimin dizini | KAON-0010 |
+| [gerilimler-savas-ve-kayip.md](gerilimler-savas-ve-kayip.md) | N1-N6, G1 geç katılan, G2 savaş ve kısa oturum, G3 son şehir ve harabe | KAON-0010 |
+| [gerilimler-irk-ve-kral.md](gerilimler-irk-ve-kral.md) | G4 ırk cezası, G5 kral yarışı, G6 kral ve üçüncü güç, G7 az savaş | KAON-0010 |
+| [gerilimler-iki-halk.md](gerilimler-iki-halk.md) | G8 göçen ile yerleşenin dengesi, göç, mevsim, kuşatma | KAON-0010 |
+| [gerilimler-gelisen-kabile.md](gerilimler-gelisen-kabile.md) | G9 gelişen kabilede geç katılan | KAON-0010 |
+| [gerilimler-sonuc.md](gerilimler-sonuc.md) | Yanıtların tutarlılığı, Patron'a S1-S12, ilkelere öneriler | KAON-0010 |
+
+## Araştırma ve inceleme
+
+| Belge | Ne içeriyor | Son direktif |
+| --- | --- | --- |
+| [piyasa-arastirmasi.md](piyasa-arastirmasi.md) | Piyasa raporunun dizini ve ana sonucu | KAON-0010 |
+| [piyasa-bulgulari.md](piyasa-bulgulari.md) | On oyunun karşılaştırması, altı konu, 2010'dan bugüne | KAON-0010 |
+| [piyasa-konumumuz.md](piyasa-konumumuz.md) | Fikrimizin yeri, öneriler, ilkelere etkisi (E kodları), bilinmeyenler | KAON-0010 |
+| [piyasa-kaynaklari.md](piyasa-kaynaklari.md) | Kaynak kodları, türleri, tarihleri, adresleri | KAON-0010 |
+| [arastirmanin-etkisi.md](arastirmanin-etkisi.md) | Piyasa bulgularından doğan üç öneri (E1-E3) | KAON-0010 |
+| [halk-kulturu-arastirmasi.md](halk-kulturu-arastirmasi.md) | Doğrulanan ve kaynağı bulunamayan âdetler, "Yörük" adı | KAON-0010 |
+| [eski-surum-inceleme.md](eski-surum-inceleme.md) | Eski oyunun kural raporunun dizini | KAON-0010 |
+| [eski-surum-dongu-ve-ekonomi.md](eski-surum-dongu-ve-ekonomi.md) | Sürümler, döngü, ekonomi, binalar, birlikler, harita | KAON-0010 |
+| [eski-surum-savas-ve-etkilesim.md](eski-surum-savas-ve-etkilesim.md) | Savaş çözümü, etkileşim, korunacaklar ve eskiyenler | KAON-0010 |
+| [fark-analizi.md](fark-analizi.md) | Eski sürüm ile hedef arasındaki farklar, T1-T18 kararları | KAON-0010 |
+
+## Yerini yenisi alanlar (kayıt için)
+
+| Belge | Ne içeriyor | Son direktif |
+| --- | --- | --- |
+| [kavram-revizyonu.md](kavram-revizyonu.md) | İki taslağın dizini; yerini yaşayan Anadolu aldı | KAON-0010 |
+| [kavram-revizyonu-ortak-zemin.md](kavram-revizyonu-ortak-zemin.md) | Özet, iki taslak yan yana, ortak zemin | KAON-0010 |
+| [kavram-revizyonu-taslak-a.md](kavram-revizyonu-taslak-a.md) | Taslak A: Kuytu | KAON-0010 |
+| [kavram-revizyonu-taslak-b.md](kavram-revizyonu-taslak-b.md) | Taslak B: Yarım Kalan İşler | KAON-0010 |
+| [kavram-revizyonu-sinama-ve-karar.md](kavram-revizyonu-sinama-ve-karar.md) | İki taslağın sınaması, tavsiye, yazılmamış kurallar, karar listesi | KAON-0010 |
+| [kavram-taslaklari.md](kavram-taslaklari.md) | İlk üç taslak; hiçbiri seçilmedi | KAON-0010 |
+| [uyuyan-oyuncu-onerisi.md](uyuyan-oyuncu-onerisi.md) | Kişisel gece sükûneti önerisi; yerini gece kuralı aldı | KAON-0010 |

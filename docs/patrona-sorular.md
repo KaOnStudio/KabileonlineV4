@@ -1,5 +1,14 @@
 # Patron'a sorular
 
+## Özet
+
+- Patron'un yanıtını bekleyen soruların ve verdiği yanıtların tek listesidir. Yanıtların kısa hâli [oyun-yonu.md](oyun-yonu.md) dosyasındadır.
+- Önce yanıtlanması istenenler: Yaşayan Anadolu kavramının kabulü ve 11, 40-45. sorular.
+- Onay bekleyen iki öneri: ilkelerin son yönlendirmeye uyarlanması ve olağan günün yarım saatlik kısa hâli.
+- Patron'un yanıtları "Yanıtlananlar" bölümünde, soru numarasıyla durur.
+
+## Nasıl okunur?
+
 Direktif: KAON-0001; KAON-0003, KAON-0004, KAON-0005 ve KAON-0006 ile güncellendi.
 
 Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" sütunu yalnızca öneridir; sen yanıtlayana kadar soru açık kalır, öneri karar sayılmaz. Soru numaraları değişmez. Parantezdeki T kodları [fark-analizi.md](fark-analizi.md) içindeki kararlardır.
@@ -8,12 +17,12 @@ Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" s�
 
 ### Önce bunlar
 
-Yeni yönünden doğanlar (KAON-0006). Hepsi bir arada, özetiyle: [yasayan-anadolu.md](yasayan-anadolu.md#karar-listesi). Parantezdeki S kodu [gerilimler.md](gerilimler.md#patrona-sorular) satırıdır.
+Yeni yönünden doğanlar (KAON-0006). Hepsi bir arada, özetiyle: [yasayan-anadolu-kadimler-ve-karar.md](yasayan-anadolu-kadimler-ve-karar.md#karar-listesi). Parantezdeki S kodu [gerilimler-sonuc.md](gerilimler-sonuc.md#patrona-sorular) satırıdır.
 
 | # | Soru | Önerim |
 | --- | --- | --- |
 | Kavram | Yaşayan Anadolu'nun göçenleri ile yerleşenleri üstüne kuralım mı? | Evet |
-| 11 | Oyunda gerçek bir topluluk ya da yöre adı geçsin mi, yoksa dünya hayalî mi olsun? | Hayalî adlar; esin, tanıtımda açıkça söylensin ([ad meselesi](yasayan-anadolu.md#ad-meselesi)) |
+| 11 | Oyunda gerçek bir topluluk ya da yöre adı geçsin mi, yoksa dünya hayalî mi olsun? | Hayalî adlar; esin, tanıtımda açıkça söylensin ([ad meselesi](yasayan-anadolu-kadimler-ve-karar.md#ad-meselesi)) |
 | 40 | Göç, en küçük hâliyle ilk sürümde olsun mu? | Evet; göçsüz iki halkın farkı görünüşte kalır. Kâğıt üstündeki deneme tutmazsa ilk sürüm tek halkla açılır |
 | 41 | Mevsimler, gerçek takvimi değil, oyunun kendi takvimini mi izlesin? | Evet; gerçek takvimde yılda yalnızca iki göç olur. Bedeli: temmuzda kar yağabilir |
 | 42 | Gece yürüyüp sabah varan ordu yalnızca kayıp mı versin, kadim ceza almasın mı? | Evet; ceza gece vurana kalsın ([gece kuralı](gece-kurali.md#varış-kuralı)) |
@@ -37,12 +46,12 @@ Yeni soru değil; "evet" ya da "hayır" yeter.
 
 | Öneri | Ayrıntısı |
 | --- | --- |
-| Tasarım ilkelerinin son yönlendirmene uyarlanması; savaşan oyuncuyu da gözeten 8. ilke bunun içinde | [gerilimler.md](gerilimler.md#ilkelere-öneriler) |
+| Tasarım ilkelerinin son yönlendirmene uyarlanması; savaşan oyuncuyu da gözeten 8. ilke bunun içinde | [gerilimler-sonuc.md](gerilimler-sonuc.md#ilkelere-öneriler) |
 | Olağan günün yarım saate sığan kısa bir hâli olsun | [arastirmanin-etkisi.md](arastirmanin-etkisi.md#üç-öneri), 2 |
 
 ### Yanıtlarından doğan sorular
 
-Gerekçeleri ve önerilerimiz [gerilimler.md](gerilimler.md) sonundaki tablodadır; parantezdeki S kodu oradaki satırdır.
+Gerekçeleri ve önerilerimiz [gerilimler-sonuc.md](gerilimler-sonuc.md#patrona-sorular) içindeki tablodadır; parantezdeki S kodu oradaki satırdır.
 
 | # | Soru |
 | --- | --- |

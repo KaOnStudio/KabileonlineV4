@@ -1,10 +1,17 @@
 # Araştırmanın ilkelere etkisi
 
-Direktif: KAON-0004, 4. kalem. E kodları [piyasa raporundadır](piyasa-arastirmasi.md#bulguların-ilke-ve-önerilerimize-etkisi); G, S ve T kodları kendi belgelerimize aittir.
+## Özet
 
-**Özet:** On ilke ve öncelik sırası yerinde kalıyor. On bir bulgudan üçü (E1, E2, E3) belgelerimizde birer boşluk gösteriyor; her biri için bir ekleme öneriyoruz. Yeni soru gerekmiyor. Sen onaylamadan hiçbir belge değişmez.
+On ilke ve öncelik sırası yerinde kalıyor. On bir bulgudan üçü (E1, E2, E3) belgelerimizde birer boşluk gösteriyor; her biri için bir ekleme öneriyoruz. Yeni soru gerekmiyor. Sen onaylamadan hiçbir belge değişmez.
 
-> **Güncelleme (KAON-0005):** 3. önerinin ıssızlaşma kısmını Patron onayladı: köy yozlaşır, yıkılır, harabe kalır. Kalanı hâlâ öneridir; 1. önerinin daraltılmış hâli de [gerilimler.md](gerilimler.md#ilkelere-öneriler) içindedir.
+- Baş risk: savaşın hiç başlamaması değil, seyrekleşmesi (tahmin). Caydırıcılar tek tek doğru; tehlike üst üste binmeleri.
+- 1. ve 2. öneri için evet ya da hayır yeter; 3. öneri (ıssızlaşma) soru 26'nın yanıtına bağlı.
+
+## Giriş
+
+Direktif: KAON-0004, 4. kalem. E kodları [piyasa raporundadır](piyasa-konumumuz.md#bulguların-ilke-ve-önerilerimize-etkisi); G, S ve T kodları kendi belgelerimize aittir.
+
+> **Güncelleme (KAON-0005):** 3. önerinin ıssızlaşma kısmını Patron onayladı: köy yozlaşır, yıkılır, harabe kalır. Kalanı hâlâ öneridir; 1. önerinin daraltılmış hâli de [gerilimler-sonuc.md](gerilimler-sonuc.md#ilkelere-öneriler) içindedir.
 
 ## Baş risk doğru mu: savaş hiç başlamaz mı?
 
@@ -18,7 +25,7 @@ Direktif: KAON-0004, 4. kalem. E kodları [piyasa raporundadır](piyasa-arastirm
 
 | | 1. Savaşan da kazanabilsin (E1) | 2. Yarım saat gerçekten yetsin (E2) | 3. Terk edilmiş şehrin sonu yazılsın (E3) |
 | --- | --- | --- | --- |
-| **Yeri** | [İlkeler](tasarim-ilkeleri.md), 8. ilkenin sorusu ve öncelik sırası | [Gerilimler](gerilimler.md) G2, "Olağan bir gün" | [Gerilimler](gerilimler.md) S6; [soru 26](patrona-sorular.md#yanıtlarından-doğan-sorular) |
+| **Yeri** | [İlkeler](tasarim-ilkeleri.md), 8. ilkenin sorusu ve öncelik sırası | [Gerilimler](gerilimler-savas-ve-kayip.md) G2, "Olağan bir gün" | [Gerilimler](gerilimler-sonuc.md#patrona-sorular) S6; [soru 26](patrona-sorular.md#yanıtlarından-doğan-sorular) |
 | **Bugün** | "Bunu seçmeyen oyuncunun da başarıya giden bir yolu kalıyor mu?" | Tahmin 35-55 dakika; kısa gün yok | Ara "süresi sınırlıdır"; süre dolunca ne olacağı yazmıyor |
 | **Önerilen** | "Bunu **seçen de seçmeyen de** başarıya gidebiliyor mu?" Sıraya ek: "Koruma kurallarımız birikip savaşan oyuncunun yolunu kapatıyorsa, 5. ve 6. ilke değil, o kurallar sadeleşir." | "Okumak, şehir ve süren işler yarım saate sığar; sefer hazırlığı ve ittifak her gün gerekmez. Arada çok kısa geçen gün ilerletmeyebilir, ama geriletmez." | "Süre dolunca koruma kalkar; şehir yine ancak kuşatmayla düşer. Çok uzun süre dönen de alan da olmazsa şehir ıssızlaşır. Oyuncu silinmez; dönünce son şehri düşen gibi yeniden başlar." |
 | **Gerekçe** | Bugünkü soru, saldırmayı tümüyle değersiz kılan bir kuralı bile geçiriyor | 2. ilke "yarım saat yeter" diyor; kendi tahminimizin en azı 35. Sorun üst sınırda değil, alt sınırda | Sonsuz dünyada ölü şehirler birikir (tahmin). Süresiz koruma haritayı kapatır |

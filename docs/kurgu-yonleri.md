@@ -2,15 +2,13 @@
 
 ## Özet
 
-İsteğin şuydu: "herkesin yapmadığı eğlenceli bir şey istiyorum." Aşağıda birbirinden farklı üç yön var. Hepsi öneridir; birini seçebilir, parçalarını birleştirebilir ya da hiçbirini beğenmeyebilirsin.
+**Karar (KAON-0017, 2026-12-15): "3+2 olsun."** Birleşik kurgu [kurgu.md](kurgu.md) dosyasındadır. Bu belge seçimin kaydıdır; metni seçimden önce, öneri olarak yazıldı.
 
-- **1. Dünür Kapısı:** Göçen köyünle yerleşik bir köy dünür olur; iki yaşayış aynı evde karışır.
-- **2. Keçi mi, Dev mi?:** Dünyayı söylentiden öğrenirsin; her haber köyden köye büyür.
-- **3. Tuhaf Tezgâh:** Kimi kiminle yan yana oturtacağını seçersin; ortaya kimsenin beklemediği şeyler çıkar.
+- **1. Dünür Kapısı** (seçilmedi): Göçen köyünle yerleşik bir köy dünür olur; iki yaşayış aynı evde karışır.
+- **2. Keçi mi, Dev mi?** (söylentileri seçildi): Dünyayı söylentiden öğrenirsin; her haber köyden köye büyür.
+- **3. Tuhaf Tezgâh** (seçildi): Kimi kiminle yan yana oturtacağını seçersin; ortaya kimsenin beklemediği şeyler çıkar.
 
-**Tavsiyemiz 3. yön;** 2. yönün söylentisi de üstüne yakışır. Nedeni [sonda](#tavsiyemiz).
-
-Direktif: KAON-0015.
+Direktif: KAON-0015; karar KAON-0017.
 
 ## Kadimler ile üçüncü güç aynı şey mi?
 
@@ -32,6 +30,8 @@ Direktif: KAON-0015.
 Aşağıdaki oyun davranışlarının **kuralı yok, hepsi varsayım.**
 
 ## 1. yön: Dünür Kapısı
+
+**Seçilmedi; kayıt için duruyor (KAON-0017).**
 
 **Tek cümlelik fikir:** Biri göçen, biri yerleşik iki köy evlilikle bağlanır; taşıyamadığını ona bırakırsın, yetişemediğin yere o gider.
 
@@ -72,6 +72,8 @@ Ertesi hafta dünür obasından haber geldi: "Göçmüşsünüz. Alışabildiniz
 Emek zinciri prototipi: **Sonra eklenir.** Günlük iş dağıtımı, sabah hesabı ve birlik kurma yerinde kalır; bugünkü zincirde bilerek bulunmayan mevsim, dünüre mal bırakma ve göçen köyün ev, tarla, tezgâh kuralı sonradan yazılır. Prototip ekibinin beklemesi gerekmez.
 
 ## 2. yön: Keçi mi, Dev mi?
+
+**Söylentileri seçildi; 3. yönün üstüne eklenir (KAON-0017).**
 
 **Tek cümlelik fikir:** Haritanın ötesini yalnızca söylentiden bilirsin; her söylentinin içinde bir doğru vardır, ama yolda büyümüştür.
 
@@ -116,6 +118,8 @@ Ertesi sabah üç köy sırta ot taşıdı. Keçi ömrünün en iyi kışını g
 Emek zinciri prototipi: **Değiştirmez.** Söylenti köyün dışını anlatır, zincir köyün içindeki işi; belirsizlik dışarıda kaldığı için "yarını önceden görürsün" kuralı da bozulmaz. Hazırlanan birliğe ileride bir görev çıkar: gidip bakmak. Prototip ekibinin beklemesi gerekmez.
 
 ## 3. yön: Tuhaf Tezgâh
+
+**Seçildi; ana yön budur (KAON-0017).**
 
 **Tek cümlelik fikir:** Köyünü bina yükselterek değil, insanlarını yan yana oturtarak geliştirirsin; aşçı ile demirci aynı tezgâhtan ne çıkarır, oturtmadan bilemezsin.
 
@@ -178,7 +182,7 @@ Birleşik hâli tek cümlede: **Kimi kiminle oturtacağını sen seçersin; çı
 
 ## Varsayımlar ve açık kalanlar
 
-- **Senden beklenen:** Bir yön numarası ya da "3, artı 2'nin söylentisi" gibi bir birleşim.
+- **Senden beklenen:** Yanıtlandı: "3+2 olsun."
 - "Kadimler vs 3. güç olmayacak mı?" sorunu hem "ikisi aynı mı?" hem "üçüncü güç oyundan çıktı mı?" diye okuduk ve ikisini de yanıtladık. Birbirine karşı iki ayrı güç istediysen söyle; bugünkü kararlarda öyle bir şey yok.
 - Halk ve karakter adları çalışma adıdır. Karakterler lakapla anılır, hiçbiri gerçek bir kişiye gönderme değildir.
 - Âdetler, bayramlar ve kadimlerin huyları **kurgudur**; gerçek halk âdeti diye sunulmaz.

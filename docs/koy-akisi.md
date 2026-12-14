@@ -1,6 +1,6 @@
 # Köyün akışı: ilk prototipin ekranları
 
-Direktif: KAON-0014. Durum: öneri. Dayandığı [emek zinciri](emek-zinciri.md) kuralı da öneridir; Patron'un onayladığı, küçük prototip yoludur (2026-12-15).
+Direktif: KAON-0014. Durum: öneri. Dayandığı [emek zinciri](emek-zinciri.md) kuralının beş maddesini Patron KAON-0017'de onayladı (2026-12-15); 8. bölümdeki ilk iki boşluk böylece kapandı.
 
 ## Özet
 

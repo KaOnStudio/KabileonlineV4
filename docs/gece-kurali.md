@@ -89,7 +89,7 @@ Direktif: KAON-0006. KAON-0005'teki gece önerisinin yerini alır.
 - **Göç yolunda:** [G8](gerilimler-iki-halk.md#önü-kesilen-oba-ve-yoldaki-emirler).
 - **Yağma:** Şehri düşürmez; art arda yağmalanan, her seferinde daha az verir.
 - **Hafta sonu giren:** Emir sırası da kuşatmanın en kısa süresi de, hangi saatte girerse girsin, bir hafta sonundan ötekine yeter.
-- **Korunamayan:** Gündüz uyuyan vardiyalı ve saati farklı ülkedeki oyuncu. Gündüz saldırısı uykusuna gelebilir. Bunu kayıtta açıkça söyleriz.
+- **Korunamayan:** Gündüz uyuyan vardiyalı ve saati farklı ülkedeki oyuncu. Gündüz saldırısı uykusuna gelebilir. **Güncelleme (KAON-0017):** Patron onların da korunmasına karar verdi; önerimiz [gece-korumasi.md](gece-korumasi.md) dosyasındadır, aşağıdaki sınama ondan öncedir.
 
 ## Kuşatmada gece
 

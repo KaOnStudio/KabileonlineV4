@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 696" width="480" height="696" role="img" aria-labelledby="pt pd">
+<!-- KAON, özgün çizim. Demirhane örnek paftası (KAON-0025). Parçalar bir kez symbol, binalar use ile. -->
+<title id="pt">Demirhane paftası: 3 seviye, 2 halk</title>
+<desc id="pd">Üstte iki satır tam boy, altta aynı altı bina 64 piksel boyda renkli ve gri tonda.</desc>
+<style>
+:root{--cizgi:#2a2118;--metal:#5b4b3a;--join:round}
+.halk-d{--ana:#2f5d62;--acik:#cfe3e0;--cati:#1d4347;--vurgu:#e3b341;--join:round}
+.halk-y{--ana:#8a3b12;--acik:#f1d3b0;--cati:#6b2a0c;--vurgu:#e8a04a;--join:miter}
+.gri{--ana:#505050;--acik:#dadada;--cati:#393939;--vurgu:#b0b0b0;--metal:#4e4e4e;--cizgi:#232323}
+.k{stroke:var(--cizgi);stroke-width:1.5;stroke-linejoin:var(--join);stroke-miterlimit:10}
+.ok{fill:none;stroke-width:3}
+.fa{fill:var(--ana)}.fc{fill:var(--acik)}.fr{fill:var(--cati)}.fv{fill:var(--vurgu)}.fm{fill:var(--metal)}
+.o1,.o2{fill:#2a2118;stroke:none}.o1{fill-opacity:.15}.o2{fill-opacity:.35}
+.g{fill:#2a2118;fill-opacity:.2;stroke:none}
+.sp{fill:var(--vurgu);stroke:none}
+.rb{fill:none;stroke:var(--cizgi);stroke-width:3.5}
+.rv{fill:none;stroke:var(--vurgu);stroke-width:1.5}
+.kd{fill:none;stroke-dasharray:2 2}
+text{font-family:system-ui,"Segoe UI",Arial,sans-serif;fill:#2a2118;text-anchor:middle}
+.th{font-size:14px;font-weight:bold}.tb{font-size:12px}.ts{font-size:10px}
+</style>
+<defs>
+<symbol id="p-golge" viewBox="0 0 128 160"><polygon class="g" points="64,128 96,112 112,128 80,144"/></symbol>
+<symbol id="p-govde" viewBox="0 0 128 160"><g class="k">
+<polygon class="fc" points="64,64 96,80 64,96 32,80"/>
+<polygon class="fc" points="32,80 64,96 64,128 32,112"/>
+<polygon class="o1" points="32,80 64,96 64,128 32,112"/>
+<polygon class="fc" points="64,96 96,80 96,112 64,128"/>
+<polygon class="o2" points="64,96 96,80 96,112 64,128"/>
+<polygon class="ok" points="64,64 96,80 96,112 64,128 32,112 32,80"/>
+</g></symbol>
+<symbol id="p-kapi" viewBox="0 0 128 160"><g class="k"><polygon class="fr" points="66,127 78,121 78,103 66,109"/></g></symbol>
+<symbol id="p-cati-d" viewBox="0 0 128 160"><g class="k">
+<path class="fr" d="M40 80A24 20 0 0 1 88 80A24 12 0 0 1 40 80Z"/>
+<path class="o1" d="M64 60A24 20 0 0 0 40 80A24 12 0 0 0 64 92Z"/>
+<path class="o2" d="M64 60A24 20 0 0 1 88 80A24 12 0 0 1 64 92Z"/>
+<path class="ok" d="M40 80A24 20 0 0 1 88 80A24 12 0 0 1 40 80Z"/>
+</g></symbol>
+<symbol id="p-cati-y" viewBox="0 0 128 160"><g class="k">
+<polygon class="fr" points="32,80 64,96 64,52"/>
+<polygon class="o1" points="32,80 64,96 64,52"/>
+<polygon class="fr" points="64,96 96,80 64,52"/>
+<polygon class="o2" points="64,96 96,80 64,52"/>
+<polygon class="ok" points="32,80 64,96 96,80 64,52"/>
+</g></symbol>
+<symbol id="p-motif-d" viewBox="0 0 128 160"><g transform="matrix(1 -.5 0 1 88 94)">
+<g class="rb"><circle cx="-2" cy="0" r="4"/><circle cx="2" cy="0" r="4"/></g>
+<g class="rv"><circle cx="-2" cy="0" r="4"/><circle cx="2" cy="0" r="4"/></g>
+</g></symbol>
+<symbol id="p-motif-y" viewBox="0 0 128 160"><g class="k" transform="matrix(1 -.5 0 1 88 94)">
+<rect class="fv" x="-6" y="-6" width="12" height="12"/>
+<rect class="kd" x="-3.5" y="-3.5" width="7" height="7"/>
+</g></symbol>
+<symbol id="p-baca-d1" viewBox="0 0 128 160"><g class="k">
+<path class="fa" d="M72 40V80A8 4 0 0 0 88 80V40Z"/>
+<path class="o1" d="M72 40V80A8 4 0 0 0 80 84V40Z"/>
+<path class="o2" d="M80 40V84A8 4 0 0 0 88 80V40Z"/>
+<path class="ok" d="M72 40V80A8 4 0 0 0 88 80V40"/>
+<ellipse class="fa" cx="80" cy="40" rx="8" ry="4"/>
+</g></symbol>
+<symbol id="p-baca-d3" viewBox="0 0 128 160"><g class="k">
+<path class="fa" d="M72 16V80A8 4 0 0 0 88 80V16Z"/>
+<path class="o1" d="M72 16V80A8 4 0 0 0 80 84V16Z"/>
+<path class="o2" d="M80 16V84A8 4 0 0 0 88 80V16Z"/>
+<path class="ok" d="M72 16V80A8 4 0 0 0 88 80V16"/>
+<ellipse class="fa" cx="80" cy="16" rx="8" ry="4"/>
+</g></symbol>
+<symbol id="p-baca-y1" viewBox="0 0 128 160"><g class="k">
+<polygon class="fa" points="72,40 80,44 80,84 72,80"/>
+<polygon class="o1" points="72,40 80,44 80,84 72,80"/>
+<polygon class="fa" points="80,44 88,40 88,80 80,84"/>
+<polygon class="o2" points="80,44 88,40 88,80 80,84"/>
+<polygon class="fa" points="80,36 88,40 80,44 72,40"/>
+<polygon class="ok" points="80,36 88,40 88,80 80,84 72,80 72,40"/>
+</g></symbol>
+<symbol id="p-baca-y3" viewBox="0 0 128 160"><g class="k">
+<polygon class="fa" points="72,16 80,20 80,84 72,80"/>
+<polygon class="o1" points="72,16 80,20 80,84 72,80"/>
+<polygon class="fa" points="80,20 88,16 88,80 80,84"/>
+<polygon class="o2" points="80,20 88,16 88,80 80,84"/>
+<polygon class="fa" points="80,12 88,16 80,20 72,16"/>
+<polygon class="ok" points="80,12 88,16 88,80 80,84 72,80 72,16"/>
+</g></symbol>
+<symbol id="p-yankutu" viewBox="0 0 128 160"><g class="k">
+<polygon class="fc" points="32,96 64,112 32,128 0,112"/>
+<polygon class="fc" points="0,112 32,128 32,144 0,128"/>
+<polygon class="o1" points="0,112 32,128 32,144 0,128"/>
+<polygon class="fc" points="32,128 64,112 64,128 32,144"/>
+<polygon class="o2" points="32,128 64,112 64,128 32,144"/>
+<polygon class="ok" points="32,96 64,112 64,128 32,144 0,128 0,112"/>
+</g></symbol>
+<symbol id="p-yancati-d" viewBox="0 0 128 160"><g class="k">
+<path class="fr" d="M12 112A20 12 0 0 1 52 112A20 10 0 0 1 12 112Z"/>
+<path class="o1" d="M32 100A20 12 0 0 0 12 112A20 10 0 0 0 32 122Z"/>
+<path class="o2" d="M32 100A20 12 0 0 1 52 112A20 10 0 0 1 32 122Z"/>
+<path class="ok" d="M12 112A20 12 0 0 1 52 112A20 10 0 0 1 12 112Z"/>
+</g></symbol>
+<symbol id="p-yancati-y" viewBox="0 0 128 160"><g class="k">
+<polygon class="fr" points="12,112 32,122 32,98"/>
+<polygon class="o1" points="12,112 32,122 32,98"/>
+<polygon class="fr" points="32,122 52,112 32,98"/>
+<polygon class="o2" points="32,122 52,112 32,98"/>
+<polygon class="ok" points="12,112 32,122 52,112 32,98"/>
+</g></symbol>
+<symbol id="p-ors" viewBox="0 0 128 160"><g class="k">
+<polygon class="fm" points="56,134 64,138 64,148 56,144"/>
+<polygon class="o1" points="56,134 64,138 64,148 56,144"/>
+<polygon class="fm" points="64,138 72,134 72,144 64,148"/>
+<polygon class="o2" points="64,138 72,134 72,144 64,148"/>
+<polygon class="fm" points="64,124 76,130 64,136 52,130"/>
+<polygon class="fm" points="52,130 64,136 64,140 52,134"/>
+<polygon class="o1" points="52,130 64,136 64,140 52,134"/>
+<polygon class="fm" points="64,136 76,130 76,134 64,140"/>
+<polygon class="o2" points="64,136 76,130 76,134 64,140"/>
+<polygon class="ok" points="64,124 76,130 76,134 64,140 52,134 52,130"/>
+</g></symbol>
+<symbol id="p-kivilcim" viewBox="0 0 128 160">
+<polygon class="sp" points="74,9 76,10 74,11 72,10"/>
+<polygon class="sp" points="82,5 84,6 82,7 80,6"/>
+<polygon class="sp" points="88,10 90,11 88,12 86,11"/>
+</symbol>
+<symbol id="c-d" viewBox="0 0 128 160">
+<use href="#p-golge" width="128" height="160"/>
+<use href="#p-govde" width="128" height="160"/>
+<use href="#p-cati-d" width="128" height="160"/>
+<use href="#p-kapi" width="128" height="160"/>
+<use href="#p-motif-d" width="128" height="160"/>
+</symbol>
+<symbol id="c-y" viewBox="0 0 128 160">
+<use href="#p-golge" width="128" height="160"/>
+<use href="#p-govde" width="128" height="160"/>
+<use href="#p-cati-y" width="128" height="160"/>
+<use href="#p-kapi" width="128" height="160"/>
+<use href="#p-motif-y" width="128" height="160"/>
+</symbol>
+<symbol id="b-d1" viewBox="0 0 128 160">
+<use href="#c-d" width="128" height="160"/>
+<use href="#p-baca-d1" width="128" height="160"/>
+<use href="#p-ors" width="128" height="160"/>
+</symbol>
+<symbol id="b-d2" viewBox="0 0 128 160">
+<use href="#c-d" width="128" height="160"/>
+<use href="#p-baca-d1" width="128" height="160"/>
+<use href="#p-yankutu" width="128" height="160"/>
+<use href="#p-yancati-d" width="128" height="160"/>
+<use href="#p-ors" width="128" height="160"/>
+</symbol>
+<symbol id="b-d3" viewBox="0 0 128 160">
+<use href="#c-d" width="128" height="160"/>
+<use href="#p-baca-d3" width="128" height="160"/>
+<use href="#p-yankutu" width="128" height="160"/>
+<use href="#p-yancati-d" width="128" height="160"/>
+<use href="#p-ors" width="128" height="160"/>
+<use href="#p-kivilcim" width="128" height="160"/>
+</symbol>
+<symbol id="b-y1" viewBox="0 0 128 160">
+<use href="#c-y" width="128" height="160"/>
+<use href="#p-baca-y1" width="128" height="160"/>
+<use href="#p-ors" width="128" height="160"/>
+</symbol>
+<symbol id="b-y2" viewBox="0 0 128 160">
+<use href="#c-y" width="128" height="160"/>
+<use href="#p-baca-y1" width="128" height="160"/>
+<use href="#p-yankutu" width="128" height="160"/>
+<use href="#p-yancati-y" width="128" height="160"/>
+<use href="#p-ors" width="128" height="160"/>
+</symbol>
+<symbol id="b-y3" viewBox="0 0 128 160">
+<use href="#c-y" width="128" height="160"/>
+<use href="#p-baca-y3" width="128" height="160"/>
+<use href="#p-yankutu" width="128" height="160"/>
+<use href="#p-yancati-y" width="128" height="160"/>
+<use href="#p-ors" width="128" height="160"/>
+<use href="#p-kivilcim" width="128" height="160"/>
+</symbol>
+</defs>
+<rect width="480" height="696" fill="#fffdf8"/>
+<text class="th" x="240" y="24">Demirhane: 3 seviye, 2 halk</text>
+
+<g class="halk-d">
+<g><title>Demirhane, Düğümlüler, seviye 1</title><use href="#b-d1" x="24" y="36" width="128" height="160"/></g>
+<g><title>Demirhane, Düğümlüler, seviye 2</title><use href="#b-d2" x="176" y="36" width="128" height="160"/></g>
+<g><title>Demirhane, Düğümlüler, seviye 3</title><use href="#b-d3" x="328" y="36" width="128" height="160"/></g>
+</g>
+<text class="tb" x="88" y="214">Düğümlüler · Seviye 1</text>
+<text class="tb" x="240" y="214">Düğümlüler · Seviye 2</text>
+<text class="tb" x="392" y="214">Düğümlüler · Seviye 3</text>
+
+<g class="halk-y">
+<g><title>Demirhane, Yamalılar, seviye 1</title><use href="#b-y1" x="24" y="232" width="128" height="160"/></g>
+<g><title>Demirhane, Yamalılar, seviye 2</title><use href="#b-y2" x="176" y="232" width="128" height="160"/></g>
+<g><title>Demirhane, Yamalılar, seviye 3</title><use href="#b-y3" x="328" y="232" width="128" height="160"/></g>
+</g>
+<text class="tb" x="88" y="410">Yamalılar · Seviye 1</text>
+<text class="tb" x="240" y="410">Yamalılar · Seviye 2</text>
+<text class="tb" x="392" y="410">Yamalılar · Seviye 3</text>
+
+<text class="tb" x="240" y="440">64 px, renkli</text>
+<g aria-hidden="true">
+<g class="halk-d">
+<use href="#b-d1" x="24" y="452" width="64" height="80"/>
+<use href="#b-d2" x="96" y="452" width="64" height="80"/>
+<use href="#b-d3" x="168" y="452" width="64" height="80"/>
+</g>
+<g class="halk-y">
+<use href="#b-y1" x="240" y="452" width="64" height="80"/>
+<use href="#b-y2" x="312" y="452" width="64" height="80"/>
+<use href="#b-y3" x="384" y="452" width="64" height="80"/>
+</g>
+</g>
+<text class="ts" x="56" y="548">Düğümlü 1</text>
+<text class="ts" x="128" y="548">Düğümlü 2</text>
+<text class="ts" x="200" y="548">Düğümlü 3</text>
+<text class="ts" x="272" y="548">Yamalı 1</text>
+<text class="ts" x="344" y="548">Yamalı 2</text>
+<text class="ts" x="416" y="548">Yamalı 3</text>
+
+<text class="tb" x="240" y="578">64 px, gri ton</text>
+<g aria-hidden="true">
+<g class="halk-d gri">
+<use href="#b-d1" x="24" y="590" width="64" height="80"/>
+<use href="#b-d2" x="96" y="590" width="64" height="80"/>
+<use href="#b-d3" x="168" y="590" width="64" height="80"/>
+</g>
+<g class="halk-y gri">
+<use href="#b-y1" x="240" y="590" width="64" height="80"/>
+<use href="#b-y2" x="312" y="590" width="64" height="80"/>
+<use href="#b-y3" x="384" y="590" width="64" height="80"/>
+</g>
+</g>
+<text class="ts" x="56" y="686">Düğümlü 1</text>
+<text class="ts" x="128" y="686">Düğümlü 2</text>
+<text class="ts" x="200" y="686">Düğümlü 3</text>
+<text class="ts" x="272" y="686">Yamalı 1</text>
+<text class="ts" x="344" y="686">Yamalı 2</text>
+<text class="ts" x="416" y="686">Yamalı 3</text>
+</svg>

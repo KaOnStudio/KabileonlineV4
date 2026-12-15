@@ -8,9 +8,9 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 
 | Belge | Ne içeriyor | Son direktif |
 | --- | --- | --- |
-| [oyun-yonu.md](oyun-yonu.md) | Patron'un bağlayıcı kararları, sınırlar; oyunla ilgili her iş önce bunu okur | KAON-0015 |
-| [patrona-sorular.md](patrona-sorular.md) | Açık sorular, önerilerimiz ve Patron'un verdiği yanıtlar | KAON-0015 |
-| [tasarim-ilkeleri.md](tasarim-ilkeleri.md) | On iki ilke, sınama soruları, çekişince öncelik sırası | KAON-0015 |
+| [oyun-yonu.md](oyun-yonu.md) | Patron'un bağlayıcı kararları, sınırlar; oyunla ilgili her iş önce bunu okur | KAON-0017 |
+| [patrona-sorular.md](patrona-sorular.md) | Açık sorular, önerilerimiz ve Patron'un verdiği yanıtlar | KAON-0017 |
+| [tasarim-ilkeleri.md](tasarim-ilkeleri.md) | On iki ilke, sınama soruları, çekişince öncelik sırası | KAON-0017 |
 | [yol-onerisi.md](yol-onerisi.md) | İlk kilometre taşının yedi adımı, duraklar, riskler, sonrası (geliştirme, müzik) | KAON-0016 |
 | [ihtiyac-ve-uzmanlik.md](ihtiyac-ve-uzmanlik.md) | İlk günün uzmanlık ihtiyaçları ve ertelenenler | KAON-0010 |
 
@@ -18,18 +18,21 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 
 | Belge | Ne içeriyor | Son direktif |
 | --- | --- | --- |
-| [kurgu-yonleri.md](kurgu-yonleri.md) | Üç kurgu yönü, kısa sahneler, karakterler, tavsiye; kadimler ile üçüncü güç sorusunun yanıtı. Patron'un seçimini bekliyor | KAON-0015 |
-| [emek-zinciri.md](emek-zinciri.md) | İlk prototipin çekirdek kuralı: kaynaktan birliğe, elle izlenen yedi gün; öneri | KAON-0012 |
-| [koy-akisi.md](koy-akisi.md) | Öneri: prototipin iki ekranı, 1., 3. ve 7. günün akışı, bir gün girmeyenin dönüşü, taslaklar, hata durumları, kural boşlukları | KAON-0014 |
+| [kurgu.md](kurgu.md) | Birleşik kurgu (3+2): döngü, iki halk, kadimler, üç sahne, yüzüncü gün, prototipten sonraki değişiklikler; yön karar, ayrıntılar öneri | KAON-0017 |
+| [gece-korumasi.md](gece-korumasi.md) | Gündüz uyuyan ve yurt dışındaki oyuncu için uyku saati önerisi; onay bekliyor | KAON-0017 |
+| [kurgu-yonleri.md](kurgu-yonleri.md) | Seçimin kaydı: 3+2 seçildi, Dünür Kapısı seçilmedi | KAON-0017 |
+| [emek-zinciri.md](emek-zinciri.md) | İlk prototipin çekirdek kuralı; beş kural Patron'un kararı, sayılar deneme | KAON-0018 |
+| [koy-akisi.md](koy-akisi.md) | Öneri: prototipin iki ekranı, 1., 3. ve 7. günün akışı, bir gün girmeyenin dönüşü, taslaklar, hata durumları, kural boşlukları | KAON-0017 |
 | [teknoloji-karari.md](teknoloji-karari.md) | Öneri: üç teknoloji seçeneği, tavsiye, canlı oyunu emek yitirmeden değiştirme; Patron'un kararını bekliyor | KAON-0016 |
 | [gelistirme-plani.md](gelistirme-plani.md) | Öneri: işletme ekibi sınırı, kod öncesi kararlar, prototipin kalemleri, sahipleri ve maliyeti | KAON-0016 |
 | [prototip-paketleri.md](prototip-paketleri.md) | Prototipin npm paketleri, sürümleri, kurulum komutları, betikleri ve tsconfig ayarları | KAON-0018 |
 | [prototip-kurallari.md](prototip-kurallari.md) | Emek zincirinin kodlama eki: ret kodları, gün dönümü adımları, test için liste içerikleri ve sınır örnekleri | KAON-0018 |
+| [../game/README.md](../game/README.md) | Çalışan prototip: kurma, açma, kapatma, baştan başlama, bilinen eksikler | KAON-0018 |
 | [yasayan-anadolu.md](yasayan-anadolu.md) | Göçen ve yerleşen kavram önerisinin dizini; onaylanmadı, reddedilmedi, üç yönden biri | KAON-0015 |
 | [yasayan-anadolu-dunya-ve-halklar.md](yasayan-anadolu-dunya-ve-halklar.md) | Özet, dünya, iki halk önerisi (Denkliler, Saçaklılar), oyuncunun farklı düşünmesi | KAON-0015 |
 | [yasayan-anadolu-gelisen-kabile.md](yasayan-anadolu-gelisen-kabile.md) | Bilim, sanat ve kültürün gelişmesi, bir köyün üç günü, küçük ayrıntılar | KAON-0010 |
 | [yasayan-anadolu-kadimler-ve-karar.md](yasayan-anadolu-kadimler-ve-karar.md) | Ad meselesi, kadimler, kral yarışı, sınama, karar listesi | KAON-0015 |
-| [gece-kurali.md](gece-kurali.md) | Varış kuralı, gece saldırısının bedeli, hırsızlık, gece pazarı; onay bekliyor | KAON-0010 |
+| [gece-kurali.md](gece-kurali.md) | Varış kuralı, gece saldırısının bedeli, hırsızlık, gece pazarı; onay bekliyor | KAON-0017 |
 | [gerilimler.md](gerilimler.md) | Dokuz gerilimin dizini | KAON-0010 |
 | [gerilimler-savas-ve-kayip.md](gerilimler-savas-ve-kayip.md) | N1-N6, G1 geç katılan, G2 savaş ve kısa oturum, G3 son şehir ve harabe | KAON-0010 |
 | [gerilimler-irk-ve-kral.md](gerilimler-irk-ve-kral.md) | G4 ırk cezası, G5 kral yarışı, G6 kral ve üçüncü güç, G7 az savaş | KAON-0010 |

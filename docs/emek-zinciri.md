@@ -316,7 +316,8 @@ Uzun ara için kural **yazmadık**. Tatil ve hastalık [26. sorudur](patrona-sor
 | Teçhizatsız, azıksız ya da kişisiz birlik | Kurulmaz. 8 yiyecek, 2 çift ayakkabı ya da tarlayı aç bırakacak seçim yetmez |
 | Çok asker kurup köyü kilitlemek | Olabilir: 12 kişilik köyde 9 asker, 3 çiftçi kalır, kimse ev yapamaz. Çıkışı birliği dağıtmaktır; teçhizat geri gelir |
 | Birliği gündüz kurup dönümden önce dağıtmak | Kazanç yok; her kurma 9 yiyecek götürür, teçhizat dışında hiçbir şey dönmez |
-| Malzemesiz ustayı tarlada saydırmak | Sayılmaz, plan kaydedilmez. Hiç iş vermemek sayılır ve gerçekten tarlaya gider || Teçhizatı rafta tutup birliği hiç kurmamak | **Açık.** Üç kişi çalışmayı sürdürür. Savaş kuralı gelene kadar bu, köyü en hızlı büyüten yoldur |
+| Malzemesiz ustayı tarlada saydırmak | Sayılmaz, plan kaydedilmez. Hiç iş vermemek sayılır ve gerçekten tarlaya gider |
+| Teçhizatı rafta tutup birliği hiç kurmamak | **Açık.** Üç kişi çalışmayı sürdürür. Savaş kuralı gelene kadar bu, köyü en hızlı büyüten yoldur |
 | Listeye yazıp silerek malzeme saklamak | Kazanç yok; malzeme iş başlayınca düşer. Depo sınırını aşmanın tek yolu onu teçhizata çevirmektir, o da emek ister |
 | İkinci hesaptan beslemek | Bu sürümde köyler arasında hiçbir aktarım yok |
 

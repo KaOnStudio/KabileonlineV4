@@ -10,6 +10,7 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 | --- | --- | --- |
 | [oyun-yonu.md](oyun-yonu.md) | Patron'un bağlayıcı kararları, sınırlar; en yenisi KAON-0027'nin P1-P11 kararları (oyun günü, yağma, önceden emir, görsel yön, kadimler, bilim, ün, taht, dünya adı, 500 oyuncu); oyunla ilgili her iş önce bunu okur | KAON-0027 |
 | [patrona-sorular.md](patrona-sorular.md) | Açık sorular, önerilerimiz ve Patron'un verdiği yanıtlar; KAON-0022, 0023, 0025 karar listesi "yanıtlandı (KAON-0027)" | KAON-0027 |
+| [acik-sorular-0027.md](acik-sorular-0027.md) | Liste: Patron'a gidecek açık sorular; S1-S7 ve S-A..S-C birleşik, 9 soru (Q1-Q9), harf ya da evet/hayır ile yanıtlanır | KAON-0027 |
 | [tasarim-ilkeleri.md](tasarim-ilkeleri.md) | On iki ilke, sınama soruları, çekişince öncelik sırası | KAON-0017 |
 | [yol-onerisi.md](yol-onerisi.md) | İlk kilometre taşının yedi adımı, duraklar, riskler, sonrası (geliştirme, müzik) | KAON-0016 |
 | [ihtiyac-ve-uzmanlik.md](ihtiyac-ve-uzmanlik.md) | İlk günün uzmanlık ihtiyaçları ve ertelenenler | KAON-0010 |

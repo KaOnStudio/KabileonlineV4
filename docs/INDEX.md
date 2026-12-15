@@ -18,6 +18,8 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 
 | Belge | Ne içeriyor | Son direktif |
 | --- | --- | --- |
+| [oyun-anlayisi.md](oyun-anlayisi.md) | Öneri: Patron'un tarifine göre oyunu nasıl anladığımız; ilk 10 dakika, ilk hafta, bir ay; on dinamik; eski belgelerle 13 çelişki; eksik uzmanlıklar ve üç dalgalı kurma planı; 10 soru. Patron'un onayını bekliyor | KAON-0023 |
+| [oyun-anlayisi-teknik.md](oyun-anlayisi-teknik.md) | Öneri: tarifin teknik gereği (akan üretim, zamanlı olay sırası, 1000 oyuncu yükü, VPS), mevcut planla 11 çelişki, kadroyla eşleşmeyen iş alanları | KAON-0023 |
 | [kurgu.md](kurgu.md) | Birleşik kurgu (3+2): döngü, iki halk, kadimler, üç sahne, yüzüncü gün, prototipten sonraki değişiklikler; yön karar, ayrıntılar öneri | KAON-0017 |
 | [gece-korumasi.md](gece-korumasi.md) | Gündüz uyuyan ve yurt dışındaki oyuncu için uyku saati önerisi; onay bekliyor | KAON-0017 |
 | [kurgu-yonleri.md](kurgu-yonleri.md) | Seçimin kaydı: 3+2 seçildi, Dünür Kapısı seçilmedi | KAON-0017 |

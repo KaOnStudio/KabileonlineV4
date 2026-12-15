@@ -8,8 +8,8 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 
 | Belge | Ne içeriyor | Son direktif |
 | --- | --- | --- |
-| [oyun-yonu.md](oyun-yonu.md) | Patron'un bağlayıcı kararları, sınırlar; oyunla ilgili her iş önce bunu okur | KAON-0017 |
-| [patrona-sorular.md](patrona-sorular.md) | Açık sorular, önerilerimiz ve Patron'un verdiği yanıtlar | KAON-0017 |
+| [oyun-yonu.md](oyun-yonu.md) | Patron'un bağlayıcı kararları, sınırlar; en yenisi KAON-0027'nin P1-P11 kararları (oyun günü, yağma, önceden emir, görsel yön, kadimler, bilim, ün, taht, dünya adı, 500 oyuncu); oyunla ilgili her iş önce bunu okur | KAON-0027 |
+| [patrona-sorular.md](patrona-sorular.md) | Açık sorular, önerilerimiz ve Patron'un verdiği yanıtlar; KAON-0022, 0023, 0025 karar listesi "yanıtlandı (KAON-0027)" | KAON-0027 |
 | [tasarim-ilkeleri.md](tasarim-ilkeleri.md) | On iki ilke, sınama soruları, çekişince öncelik sırası | KAON-0017 |
 | [yol-onerisi.md](yol-onerisi.md) | İlk kilometre taşının yedi adımı, duraklar, riskler, sonrası (geliştirme, müzik) | KAON-0016 |
 | [ihtiyac-ve-uzmanlik.md](ihtiyac-ve-uzmanlik.md) | İlk günün uzmanlık ihtiyaçları ve ertelenenler | KAON-0010 |
@@ -18,7 +18,15 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 
 | Belge | Ne içeriyor | Son direktif |
 | --- | --- | --- |
-| [oyun-anlayisi.md](oyun-anlayisi.md) | Öneri: Patron'un tarifine göre oyunu nasıl anladığımız; ilk 10 dakika, ilk hafta, bir ay; on dinamik; eski belgelerle 13 çelişki; eksik uzmanlıklar ve üç dalgalı kurma planı; 10 soru. Patron'un onayını bekliyor | KAON-0023 |
+| [oyun-anlayisi.md](oyun-anlayisi.md) | Öneri: oyunu nasıl anladığımızın özeti ve yol haritası; Patron'un 10 yanıtı (P1-P11) ve önerimizden farkları; 3 yeni açık soru (S-A, S-B, S-C). Patron'un belgenin tamamına onayı yok (P10) | KAON-0027 |
+| [oyun-anlayisi-yolculuk.md](oyun-anlayisi-yolculuk.md) | Öneri: oyuncunun ilk 10 dakikası, ilk haftası, bir ayı; kural uzmanına notlar; kararlara göre düzeltildi | KAON-0027 |
+| [oyun-anlayisi-dinamikler.md](oyun-anlayisi-dinamikler.md) | Öneri: on dinamik (akan üretim, sıralar, savaş ve yağma, ticaret, ittifak, taht, kadimler), birbirini etkilemesi, en az giren oyuncunun haftası | KAON-0027 |
+| [oyun-anlayisi-celiskiler.md](oyun-anlayisi-celiskiler.md) | Liste: KAON-0027 kararlarıyla çelişen 18 eski karar ya da öneri (dosya, satır, yeni karar, yapılacak); KAON-0023'ün 13 çelişkisinin güncel durumu | KAON-0027 |
+| [oyun-anlayisi-kadro.md](oyun-anlayisi-kadro.md) | Plan: eksik uzmanlıklar, üç dalgalı kurma planı; onay bekliyor | KAON-0027 |
+| [oynanis-taslagi.md](oynanis-taslagi.md) | Öneri; Patron onayı bekliyor: P2, P3, P6, P7, P8 kararlarının oynanış taslağı ve birbirini etkilemesi (ayrı kalemde yazılıyor) | KAON-0027 |
+| [yagma-ve-onceden-emir.md](yagma-ve-onceden-emir.md) | Öneri; Patron onayı bekliyor: yağma ve önceden emir kuralları (ayrı kalemde yazılıyor) | KAON-0027 |
+| [bilim-ve-ekipman.md](bilim-ve-ekipman.md) | Öneri; Patron onayı bekliyor: bilim, alt kalemler, ekipman zinciri (yay örneği), seviye ve dağıtım (ayrı kalemde yazılıyor) | KAON-0027 |
+| [un-ve-cag.md](un-ve-cag.md) | Öneri; Patron onayı bekliyor: ün kaynakları, çağ ve sıralama, taht (ayrı kalemde yazılıyor) | KAON-0027 |
 | [oyun-anlayisi-teknik.md](oyun-anlayisi-teknik.md) | Öneri: tarifin teknik gereği (akan üretim, zamanlı olay sırası, 1000 oyuncu yükü, VPS), mevcut planla 11 çelişki, kadroyla eşleşmeyen iş alanları | KAON-0023 |
 | [kurgu.md](kurgu.md) | Birleşik kurgu (3+2): döngü, iki halk, kadimler, üç sahne, yüzüncü gün, prototipten sonraki değişiklikler; yön karar, ayrıntılar öneri | KAON-0017 |
 | [gece-korumasi.md](gece-korumasi.md) | Gündüz uyuyan ve yurt dışındaki oyuncu için uyku saati önerisi; onay bekliyor | KAON-0017 |

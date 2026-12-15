@@ -7,10 +7,11 @@
 - Kurgu yönü seçildi ("3+2 olsun."). 40, 41 ve 44. sorular bu seçimle düştü; 46. soru yanıtlandı.
 - Onay bekleyen tek öneri: olağan günün yarım saatlik kısa hâli.
 - Patron'un yanıtları "Yanıtlananlar" bölümünde, soru numarasıyla durur.
+- KAON-0027: KAON-0022, 0023 ve 0025'in on maddelik karar listesi yanıtlandı ([P1-P11](#yanıtlandı-kaon-0027-2026-12-16)). Önerimizden ayrılanlar: yağma (P2), önceden emir (P3), bilim alt kalemleri (P6), ün kaynağı (P7), çağ sıralaması (P8), yerel dil modeli (P5), anlık 500 oyuncu (P11). Üç yeni soru açıldı: oyun anlayışı S-A, S-B, S-C.
 
 ## Nasıl okunur?
 
-Direktif: KAON-0001; KAON-0003, KAON-0004, KAON-0005, KAON-0006, KAON-0015 ve KAON-0017 ile güncellendi.
+Direktif: KAON-0001; KAON-0003, KAON-0004, KAON-0005, KAON-0006, KAON-0015, KAON-0017 ve KAON-0027 ile güncellendi.
 
 Belge iki bölümdür: **karar bekleyenler** ve **yanıtlananlar**. "Önerim" sütunu yalnızca öneridir; sen yanıtlayana kadar soru açık kalır, öneri karar sayılmaz. Soru numaraları değişmez. Parantezdeki T kodları [fark-analizi.md](fark-analizi.md) içindeki kararlardır.
 
@@ -85,13 +86,33 @@ Tasarım ilkelerini yanıtlarınla sınarken bir soru daha çıktı:
 | --- | --- | --- |
 | 10 | İthaf edilen iki fraksiyon için aklında simge, yöre ya da huy var mı? Gerçek ad istemiyoruz; açık depoda da görünmeyecek. (T14) Rıza kısmını yanıtladın: taslaklar tamamlanınca arkadaşına sen ileteceksin. O zamana kadar rıza alınmış saymıyoruz. | Yöre seçimi bize kalır; ithafın kime olduğu belgelerde yazılmaz |
 | 12 | v3 tanıtım sayfasındaki ana fikir: beklenmedik karanlık bir güç, düşen kutsal kale, dağılan krallıklar. Güç kısmını düzelttin: "safi karanlık" değil (yanıt 8). Kalan: düşen kale ve dağılan krallıklar sürsün mü? | Sürmesin; yeni kavramda da yok. Sürsün dersen kavram yeniden ele alınır |
-| 13 | İlk sürümde kaç kişi oynayacak: onlarca, yüzlerce, binlerce? Harita ve sunucu buna göre biçimlenir. (T13) | Yüzlerce |
+| 13 | İlk sürümde kaç kişi oynayacak: onlarca, yüzlerce, binlerce? Harita ve sunucu buna göre biçimlenir. (T13) | Yüzlerce. **KAON-0027:** P11 anlık 500 aktif oyuncu hedefini verdi; bu soru kapanmış sayılır, itiraz edersen açılır |
 | 14 | Yalnızca tarayıcı mı? Telefonda tarayıcıdan oynanabilmesi şart mı? | Tarayıcı; telefonda da tam oynanabilir |
 | 15 | Yalnızca Türkçe mi? | İlk sürüm Türkçe |
 
 ## Yanıtlananlar
 
 Bunlar Patron'un kararıdır; başlığında başka direktif yazmayanlar 2026-12-13 tarihlidir. Tırnak içindekiler kendi sözleridir.
+
+### Yanıtlandı (KAON-0027, 2026-12-16)
+
+KAON-0022, KAON-0023 ve KAON-0025'in on maddelik karar listesi. Tam sözler [oyun-yonu.md](oyun-yonu.md#yeni-kararlar-kaon-0027-2026-12-16) dosyasındadır; burada her sorunun durumu ve yanıtı tek cümledir. **Önerimizden ayrılan yerler kalın yazıldı.** Soru numaraları: AZ1, AZ2, AZ3 [akan-zaman.md](akan-zaman.md#11-patrona-yeni-sorular) içinde; 1-10 [oyun-anlayisi.md](oyun-anlayisi.md#patronun-yanıtları-kaon-0027) içindedir.
+
+| Karar | Soru | Durum | Yanıt (tek cümle) | Önerimizle |
+| --- | --- | --- | --- | --- |
+| P1 | AZ1 (gün 24 saat), AZ2 (gece üretim), oyun anlayışı 1 ve 2 (06.00, kaç giriş) | yanıtlandı (KAON-0027) | Oyun günü 24 saattir, gece de üretim akar; iki kısa giriş yapan sürekli girenin ilerlemesinin en az %85'ine ulaşır. | Aynı |
+| P2 | Oyun anlayışı 8 (yağma) | yanıtlandı (KAON-0027) | Yağma gündüz evet, gece hayır; köyün savunması olmalı; kolay olmamalı, savaşçı eşyaları pahalı; ölen askerin eşyası karşı tarafa ganimet kalır; onursuz hamle olduğu için saldıranın morali, deneyimi ve onuru düşer; gündüz yağma kadimleri etkilemez. | **Farklı:** gece hayır (biz bedelle mümkün bırakmıştık); kadim ilgisi yok (biz "sık yağmalayan gözüne girer" demiştik); moral ve onur kaybı yeni |
+| P3 | AZ3 (önceden emir) | yanıtlandı (KAON-0027) | Önceden emir evet; amaç strateji kurdurmak, düz kuyruk ve sürekli emir monotonluğundan kaçınılır, oyun 3-5 hamle sonrasının planlanmasını destekler; tasarımın merkezindedir. | **Farklı:** biz "evet ama prototipten sonra" demiştik; Patron prototipten sonraya bırakılmamasını istedi |
+| P4 | Görsel yön tavsiyesi ([gorsel-yon.md](gorsel-yon.md)) | yanıtlandı (KAON-0027) | İzometrik 2.5B onaylandı; mevcut örnekler çok zayıf; sanat ekibi oyuna özgü kaliteli görsel üretecek, çıta Travian ve Forge of Empires. | **Kısmen farklı:** yön kabul; "araçsız vektör SVG hattı" çıtaya göre yeniden değerlendirilecek, Blender gerekirse gerekçeyle sorulacak |
+| P5 | Oyun anlayışı 4 (izleyen YZ) ve 10 (dil modeli) | yanıtlandı (KAON-0027) | Kadimler; ilk sürüm kural tabanlı, oyun oturunca yerel dil modeline evrilir, mimari buna kapı bırakır. | 4: aynı. **10: farklı:** biz dış hizmet ve aylık tavan demiştik, Patron yerel model dedi |
+| P6 | Oyun anlayışı 5 (bilim) | yanıtlandı (KAON-0027) | Ana dal ve köye özgü kıvılcımlar onaylı, ama detaylı: yay ipi, ok başı ve gövde gibi alt kalemler ayrı bulunur, araştırılır, üretilir; ekipmanın üretim seviyesi ve dağıtımı aynı sayıdaki ordunun sonucunu değiştirir. | **Genişledi:** alt kalem, seviye ve dağıtım bizde yoktu |
+| P7 | Oyun anlayışı 6 (çok köy ve ün) | yanıtlandı (KAON-0027) | Çok köy evet; ün daha çok ticaretten ve küresel olaylardan gelir; savunma ön planda, köye saldırı zor, ama oyun oyuncuyu köy dışına çeken hedefler sunar. | **Farklı:** biz ünü kültürden (şenlik) getirmiştik |
+| P8 | Oyun anlayışı 3 (kral sıralaması) | yanıtlandı (KAON-0027), kısmen | Taht yavaş yavaş gelir; kabileler büyür, krallıklar doğar; her çağın en iyileri sıralanır, ölçüt çağa göre değişir (önce güç, sonra bilim, kültür). | **Farklı:** biz destek sıralaması demiştik; Patron çağ sıralaması dedi. Destek ile ilişkisi yeni sorulara bağlandı: oyun anlayışı S-A ve S-B |
+| P9 | Oyun anlayışı 7 (tek dünya) | yanıtlandı (KAON-0027) | Tek dünya, adı "Dünya"; Patron'un notu: "zamanımızı isim seçmeye değil, oyun geliştirmeye harcadık". | Aynı (yaşıtlarının bölgesine yerleşme kısmı yanıtlanmadı, öneri kaldı) |
+| P10 | Oyun anlayışı belgesinin onayı | yanıtlandı (KAON-0027), onay yok | Patron belgeyi henüz okumadı; güncellenen belge için onay ayrıca istenecek. | — |
+| P11 | Oyun anlayışı 9 (1000 günlük mü, aynı anda mı); 13 | yanıtlandı (KAON-0027) | Eşzamanlı hedef anlık 500 aktif oyuncudur. | **Farklı:** biz 1000 günlük, akşam 300 eşzamanlı demiştik. 13. soru (ilk sürümde kaç kişi) bu hedefle kapanmış sayıldı (Tahmin: sorduğu ölçek aynı) |
+
+Yeni açık sorular (S-A, S-B, S-C): [oyun-anlayisi.md](oyun-anlayisi.md#patrona-açık-sorular). Çelişen eski kararlar: [oyun-anlayisi-celiskiler.md](oyun-anlayisi-celiskiler.md).
 
 ### Son kararların (KAON-0017, 2026-12-15)
 

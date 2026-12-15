@@ -1,6 +1,6 @@
 # Görsel yön ve üretim hattı (KAON-0025)
 
-**Durum: öneri.** Patron onayına kadar karar değildir. Teknik bedel [gorsel-yon-teknik.md](gorsel-yon-teknik.md) belgesinden alındı, burada yeniden hesaplanmadı. Süre ve boyut sayıları tahmindir.
+**Durum: yön onaylandı (KAON-0027), hat yerini `docs/uretim-plani.md` aldı.** Aşağıdaki B bölümü (SVG hattı) tarihsel kayıttır. Teknik bedel [gorsel-yon-teknik.md](gorsel-yon-teknik.md) belgesinden alındı, burada yeniden hesaplanmadı. Süre ve boyut sayıları tahmindir.
 
 ## Özet
 

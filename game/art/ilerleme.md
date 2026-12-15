@@ -1,10 +1,12 @@
+Bash Git Bash'tir: komutta ve yolda yalnız düz bölü (KAON-0027). İlk komut: <blender> --background --factory-startup --python-exit-code 1 --python <kaon>/game/art/blender/probe.py
+
 # Render ilerlemesi (KAON-0027, kalem 8)
 
 Bağlam özetlenirse buradan devam edilir. Betik: `game/art/blender/kaon_render.py` (tek dosya: şablon, malzeme ve parça kütüphanesi, Demirhane, işçi, ortam, dışa aktarım, kontrol levhası).
 
 ## Durum: ENGELLİ (Blender çalıştırma izni yok)
 
-- Betik yazıldı, hiç çalıştırılmadı. İlk komut, tam izinli biçimde (`<blender> --background --factory-startup --python-exit-code 1 --python <betik> -- ...`) verildi ve Bash izni reddedildi (iki deneme, ikisi de reddedildi). İzin atlatılmadı.
+- Betik yazıldı, hiç çalıştırılmadı. İlk komut, tam izinli biçimde (`<blender> --background --factory-startup --python-exit-code 1 --python <kaon>/game/art/blender/kaon_render.py -- ...`) verildi ve Bash izni reddedildi (iki deneme, ikisi de reddedildi). İzin atlatılmadı.
 - Sonuç: hiç render alınmadı, `game/web/gorsel/render/` boş, karşılaştırma sayfası yazılmadı (içeriği render dosyalarına bağlı).
 - `.gitignore`: `game/.gitignore` içine `art/tmp/` satırı eklendi.
 

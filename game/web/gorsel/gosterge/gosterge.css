@@ -1,0 +1,15 @@
+/* Kaynak simgesi ve depo doluluk göstergesi. Bilgi renge bağlı değil: çubuk uzunluğu + 25/50/75 çentik + dolu iken çizgili desen ve kalın kenar. */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.kaynak-simge { width: 1.25em; height: 1.25em; vertical-align: -.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* <div class="doluluk" style="--oran:.6" data-dolu="false" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="...">; sayıyı ("18/30") ve "dolu" yazısını web yazar. */
+.doluluk {
+  --oran: 0; --tik: linear-gradient(90deg, #2a2118 0 1px, #fffdf8 1px 2px, #2a2118 2px 3px);
+  position: relative; height: .9rem; min-width: 5rem; border: 2px solid var(--gor-soluk); border-radius: .3rem; background: var(--gor-iz); overflow: hidden;
+}
+.doluluk::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--oran) * 100%); background: var(--gor-soluk); }
+.doluluk::after { content: ""; position: absolute; inset: 0;
+  background: var(--tik) 25% 0 / 3px 100% no-repeat, var(--tik) 50% 0 / 3px 100% no-repeat, var(--tik) 75% 0 / 3px 100% no-repeat; }
+.doluluk[data-dolu="true"] { border-width: 3px; border-color: var(--gor-cizgi); }
+.doluluk[data-dolu="true"]::before { width: 100%; background: repeating-linear-gradient(45deg, var(--gor-uyari) 0 6px, var(--gor-iz) 6px 10px); }
+@media (forced-colors: active) { .doluluk { border-color: CanvasText; } .doluluk::before { background: CanvasText; } }

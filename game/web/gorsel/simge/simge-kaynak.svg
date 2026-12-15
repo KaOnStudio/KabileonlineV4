@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="sprite" aria-hidden="true">
+<!-- Sayfaya bir kez gömülür; kullanım: <svg class="kaynak-simge" viewBox="0 0 24 24"><use href="#k-odun"/></svg>. Ad etiketini web metni verir. -->
+<symbol id="k-odun" viewBox="0 0 24 24"><rect x="2" y="8" width="15" height="8" rx="1"/><ellipse cx="17" cy="12" rx="3.5" ry="4"/><path d="M17 12h.01"/></symbol>
+<symbol id="k-demir" viewBox="0 0 24 24"><path d="M2 18L6 8H19L22 18Z"/><path d="M9 13H17"/></symbol>
+<symbol id="k-deri" viewBox="0 0 24 24"><path d="M5 4L9 6H15L19 4L22 10L18 12V20H6V12L2 10Z"/></symbol>
+<symbol id="k-yiyecek" viewBox="0 0 24 24"><path d="M12 22V8"/><path d="M12 8L9 5M12 8L15 5M12 13L8 10M12 13L16 10M12 18L8 15M12 18L16 15"/><path d="M12 4V2"/></symbol>
+</svg>

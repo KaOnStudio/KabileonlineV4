@@ -1,6 +1,7 @@
 // Sunucu arayüzü: tek fetch yeri, hata sınıfları ve çift gönderimi önleyen kilit.
 import { useCallback, useRef, useState } from "react";
-import type { DeneYaniti, KoyYaniti, RetYaniti, YarinYaniti } from "../server/api.ts";
+import type { AkisPlan, AkisYapi, Irk } from "../server/akis/akis.ts";
+import type { AkisYaniti, DeneYaniti, KoyYaniti, RetYaniti, YarinYaniti } from "../server/api.ts";
 import type { Plan, Secim } from "../server/kural/kural.ts";
 import { t, type Anahtar } from "./metin.ts";
 import { retMetni } from "./saf.ts";
@@ -44,6 +45,15 @@ export const birlikKur = (gun: number, secim: Secim) => istek<KoyYaniti>("/api/b
 export const birlikDagit = (gun: number) => istek<KoyYaniti>("/api/birlik/dagit", { gun });
 export const gunuCevir = (gun: number) => istek<KoyYaniti>("/api/deneme/gunu-cevir", { gun });
 export const bastanKur = () => istek<KoyYaniti>("/api/deneme/bastan-kur", { onay: true });
+
+// Akan zaman uçları. `kimlik` aynı hamlenin yeniden denemesinde aynı kalır; sunucu ikinci kez uygulamaz.
+export const akisGetir = () => istek<AkisYaniti>("/api/akis");
+export const akisIrkSec = (irk: Irk) => istek<AkisYaniti>("/api/akis/irk", { irk });
+export const akisHizYaz = (hiz: number) => istek<AkisYaniti>("/api/deneme/hiz", { hiz });
+export const akisYapiEkle = (yapi: AkisYapi, kimlik: string) => istek<AkisYaniti>("/api/akis/yapi", { yapi, istek: kimlik });
+export const akisBirlikKur = (secim: Record<string, number>, kimlik: string) =>
+  istek<AkisYaniti>("/api/akis/birlik/kur", { secim, istek: kimlik });
+export const akisPlanKaydet =(plan: AkisPlan, kimlik: string) => istek<AkisYaniti>("/api/akis/plan", { plan, istek: kimlik });
 
 export type Hata = { ag: true } | { ag: false; kod: string; sayilar: Record<string, number> };
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 32" class="gor isci" aria-hidden="true">
+<!-- data-durum="is" (alet havada, koyu gövde) | "bos" (kollar aşağıda, açık gövde, yan çizgi) -->
+<style>.gor.isci[data-durum="bos"] .is,.gor.isci:not([data-durum="bos"]) .bos{display:none}</style>
+<rect class="k" x="8" y="26" width="3" height="5"/><rect class="k" x="13" y="26" width="3" height="5"/>
+<g class="is"><path class="n" d="M17 19L21 8"/><path class="n" d="M18 8H24"/><path class="a" d="M7 27V19Q12 15 17 19V27Z"/></g>
+<g class="bos"><path class="n" d="M7 19V26M17 19V26"/><path class="b" d="M7 27V19Q12 15 17 19V27Z"/><path class="n" d="M2 14V30"/></g>
+<circle class="b" cx="12" cy="11" r="4"/>
+<path class="c hd" d="M7 10A5 5 0 0 1 17 10Z"/><path class="c hy" d="M7 10L12 1L17 10Z"/>
+</svg>

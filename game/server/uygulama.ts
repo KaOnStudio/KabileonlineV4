@@ -8,8 +8,11 @@ import { bastanKur, degistir, oku } from "./kayit/kayit.ts";
 import { birlikDagit, birlikEksik, birlikKur, gunDonumu, koyTarlasi, planDenetle, planKaydet, yariniGor } from "./kural/kural.ts";
 import type { Depo, Koy, Ret, Sabah, Sonuc } from "./kural/kural.ts";
 import { OYUNCU_KIMLIGI } from "./oyuncu.ts";
+import { AKIS_KURALI } from "./akis/sayilar.ts";
+import { akisUclari } from "./akis/uclar.ts";
 
-export type Secenekler = { db: PGlite; deneme: boolean; oyuncu?: string; logger?: boolean };
+// simdi: gerçek an (ms); testler saati dışarıdan verir.
+export type Secenekler = { db: PGlite; deneme: boolean; oyuncu?: string; logger?: boolean; simdi?: () => number };
 
 const ADRES = "127.0.0.1";
 const IZINLI_HOST = new Set([ADRES, "localhost"]);
@@ -40,7 +43,7 @@ const govde = (req: FastifyRequest): Record<string, unknown> =>
 const reddet = (reply: FastifyReply, r: Ret) =>
   reply.code(r.kod === "ESKI_GUN" ? 409 : 422).send({ kod: r.kod, sayilar: r.sayilar });
 
-export async function sunucuKur({ db, deneme, oyuncu = OYUNCU_KIMLIGI, logger = false }: Secenekler): Promise<FastifyInstance> {
+export async function sunucuKur({ db, deneme, oyuncu = OYUNCU_KIMLIGI, logger = false, simdi = Date.now }: Secenekler): Promise<FastifyInstance> {
   const app = Fastify({ logger, bodyLimit: GOVDE_SINIRI });
   app.removeContentTypeParser("text/plain"); // yalnızca application/json gövdesi kabul edilir
 
@@ -92,6 +95,8 @@ export async function sunucuKur({ db, deneme, oyuncu = OYUNCU_KIMLIGI, logger = 
     if (!r.tamam) return reddet(reply, r);
     return { koy: r.koy, tarla: koyTarlasi(r.koy), birlikEksik: birlikEksik(r.koy) };
   });
+
+  akisUclari(app, { db, simdi, kural: AKIS_KURALI, deneme }, oyuncu);
 
   if (deneme) {
     degistirUcu("/api/deneme/gunu-cevir", false, (k, b) => gunDonumu(k, b.gun));

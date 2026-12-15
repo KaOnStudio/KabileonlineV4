@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="gor bina bina-ev" aria-hidden="true">
+<g class="g">
+<g class="d3"><path class="n" d="M50 40V8"/><path class="v" d="M50 8H64V16H50Z"/><path class="n" d="M2 95H98M8 88V95M92 88V95"/></g>
+<g class="d2"><rect class="a" x="78" y="64" width="16" height="28"/><path class="c hd" d="M76 66Q86 52 96 66Z"/><path class="c hy" d="M76 66L86 54L96 66Z"/></g>
+<rect class="b" x="62" y="24" width="8" height="24"/>
+<rect class="a" x="22" y="50" width="56" height="42"/>
+<rect class="b" x="44" y="66" width="12" height="26"/>
+<rect class="b" x="28" y="58" width="10" height="10"/><path class="n" d="M33 58V68M28 63H38"/>
+<path class="c hd" d="M16 52Q50 14 84 52Z"/><path class="c hy" d="M14 52L50 20L86 52Z"/>
+<g class="hd"><circle class="r" cx="62" cy="76" r="4"/><circle class="r" cx="69" cy="76" r="4"/></g>
+<g class="hy"><rect class="v" x="60" y="68" width="12" height="12"/><path class="st" d="M62 72H70M62 76H70"/></g>
+</g>
+<g class="yapim"><path class="n" d="M14 92V40M86 92V40M14 58H86M14 76H86M14 58L86 76M86 58L14 76M8 40H92"/></g>
+</svg>

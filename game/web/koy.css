@@ -1,0 +1,59 @@
+/* Köy ekranı: kaynak şeridi, sahne, bina paneli, halk kartları. Renk ve şekil gorsel/ altındaki değişkenlerden gelir. */
+.koy { padding-bottom: 1rem; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.serit-govde { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+.serit-satir { display: grid; gap: .1rem .4rem; grid-template-columns: 1fr auto; padding: .35rem .5rem; border: 2px solid var(--gor-soluk, #5b4b3a); border-radius: .4rem; background: var(--gor-iz, #efe4d0); }
+.serit-ad { font-weight: 700; }
+.serit-hiz { grid-column: 1 / -1; font-size: .9rem; }
+.serit-satir .doluluk { grid-column: 1 / -1; }
+.hiz-satir { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.hedef-kutu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: .5rem 0; padding: .4rem .6rem; border: 2px solid var(--vurgu); border-radius: .4rem; background: var(--kagit); }
+
+.bildirim { position: sticky; top: 0; z-index: 8; min-height: 3rem; background: var(--kagit); }
+.bildirim .duyuru:empty { display: block; min-height: 3rem; }
+.isci-yer { min-width: 0; flex: 0 1 14px; }
+.sahne-yer { display: grid; gap: .75rem; margin-top: .5rem; }
+.sahne { position: relative; width: 100%; }
+.sahne-zemin, .sahne-zemin svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.yuva-dugme {
+  position: absolute; padding: 0; min-width: 44px; min-height: 44px; border: 0; background: transparent; border-radius: .4rem; cursor: pointer;
+}
+.yuva-dugme:focus-visible { outline: 3px solid var(--gor-cizgi, #2a2118); outline-offset: 2px; box-shadow: 0 0 0 6px #fff; }
+.yuva-dugme[aria-expanded="true"] { background: rgba(255, 255, 255, .35); }
+.bina-yer, .bina-yer svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.yuva-yazi { position: absolute; left: 0; right: 0; top: 100%; font-size: .72rem; font-weight: 700; line-height: 1.1; color: var(--gor-cizgi, #2a2118); text-align: center; }
+.rozet { position: absolute; left: 50%; top: -2px; transform: translateX(-50%); max-width: 120%; padding: 0 .3rem; font-size: .7rem; font-weight: 700; white-space: nowrap; border: 1.5px solid var(--gor-cizgi, #2a2118); border-radius: .6rem; background: #fffdf8; color: var(--gor-cizgi, #2a2118); }
+.rozet.dolu { top: auto; bottom: 14px; border-style: dashed; }
+.isciler { position: absolute; left: 2px; bottom: 2px; right: 2px; display: flex; align-items: flex-end; gap: 1px; pointer-events: none; }
+.isci-yer svg { width: 14px; height: auto; }
+.isci-sayi { font-size: .7rem; font-weight: 700; background: #fffdf8; border-radius: .3rem; padding: 0 .2rem; }
+
+.panel { border: 2px solid var(--vurgu); border-radius: .5rem; background: var(--kagit); padding: .6rem .8rem; }
+.panel h2 { margin: 0; font-size: 1.1rem; }
+.panel h2:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
+.neden { color: var(--yazi); font-size: .9rem; min-height: 1.2rem; margin: .25rem 0; }
+.yapici-bolum { border-top: 1px solid #d9ccb5; margin-top: .5rem; padding-top: .25rem; }
+.panel ol { padding-left: 1.2rem; margin: .25rem 0; }
+
+.halk-kartlar { display: grid; gap: .75rem; grid-template-columns: 1fr; }
+.halk-kart { border: 2px solid var(--halk-ana); border-radius: .5rem; padding: .6rem .8rem; background: var(--halk-zemin); }
+.halk-kart h3 { margin: .25rem 0; }
+.halk-onizleme { display: flex; align-items: flex-end; gap: .5rem; height: 6rem; }
+.halk-onizleme > span { display: block; }
+.halk-onizleme .ev { width: 5.5rem; }
+.halk-onizleme .kisiler { display: flex; gap: .25rem; width: 3rem; }
+
+/* Dar ekran: panel alttan, ekranın en çok yüzde 60'ı. Geniş ekran: panel sağda. */
+@media (max-width: 55.99rem) {
+  .sahne-yer.panel-acik { padding-bottom: 60vh; }
+  .panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; max-height: 60vh; overflow: auto; border-radius: .5rem .5rem 0 0; }
+}
+@media (min-width: 56rem) {
+  .serit-govde { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sahne-yer { grid-template-columns: minmax(0, 1fr); }
+  .sahne-yer.panel-acik { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
+  .panel { position: sticky; top: .5rem; }
+  .halk-kartlar { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .koy * { animation: none !important; transition: none !important; } }

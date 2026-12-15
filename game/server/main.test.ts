@@ -37,16 +37,22 @@ async function bekle<T>(is: Promise<T>, ms: number, ne: string): Promise<T> {
   }
 }
 
-async function adresBekle(c: Cocuk): Promise<string> {
-  const bul = async (): Promise<string> => {
+// Çıktıda desen görünene kadar bekler; satırlar ayrı yazımlarla geldiği için tek bir satırın görünmesi ötekini garanti etmez.
+async function ciktiBekle(c: Cocuk, desen: RegExp, ne: string): Promise<RegExpExecArray> {
+  const bul = async (): Promise<RegExpExecArray> => {
     for (;;) {
-      const m = /Kabile Online: (http:\/\/127\.0\.0\.1:\d+)/.exec(c.cikti());
-      if (m?.[1]) return m[1];
+      const m = desen.exec(c.cikti());
+      if (m) return m;
       if (c.p.exitCode !== null) throw new Error(`süreç erken bitti: ${c.cikti()}`);
       await new Promise((r) => setTimeout(r, 50));
     }
   };
-  return bekle(bul(), 30_000, "adres satırı");
+  return bekle(bul(), 30_000, ne);
+}
+
+async function adresBekle(c: Cocuk): Promise<string> {
+  const m = await ciktiBekle(c, /Kabile Online: (http:\/\/127\.0\.0\.1:\d+)/, "adres satırı");
+  return m[1]!;
 }
 
 async function oldur(c: Cocuk | undefined) {
@@ -65,7 +71,7 @@ test("main.ts: adres satırı, /api/koy, statik kök ve dolu kapı", { timeout: 
   try {
     a = baslat(join(klasor, "a"), "0");
     const adres = await adresBekle(a);
-    assert.match(a.cikti(), /Ctrl\+C/);
+    await ciktiBekle(a, /Ctrl\+C/, "Ctrl+C satırı");
 
     const koy = await fetch(`${adres}/api/koy`);
     assert.equal(koy.status, 200);

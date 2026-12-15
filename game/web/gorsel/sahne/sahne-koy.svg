@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350" class="gor sahne" aria-hidden="true">
+<defs>
+<pattern id="sahne-halka" width="20" height="10" patternUnits="userSpaceOnUse"><circle class="rc" cx="10" cy="5" r="3.5"/></pattern>
+<pattern id="sahne-zigzag" width="20" height="10" patternUnits="userSpaceOnUse"><path class="rc" d="M0 9L5 1L10 9L15 1L20 9"/></pattern>
+</defs>
+<rect class="zm" width="420" height="350"/>
+<rect class="yol" x="0" y="100" width="420" height="30"/>
+<rect class="yol" x="0" y="220" width="420" height="30"/>
+<g class="hd"><rect fill="url(#sahne-halka)" width="420" height="10"/><rect fill="url(#sahne-halka)" y="340" width="420" height="10"/></g>
+<g class="hy"><rect fill="url(#sahne-zigzag)" width="420" height="10"/><rect fill="url(#sahne-zigzag)" y="340" width="420" height="10"/></g>
+<!-- Yuvalar 90x90: iç içe <svg x y width="90" height="90"> ile bina konur. -->
+<g id="yuva-ev" transform="translate(20 10)"><rect class="yuva" width="90" height="90"/></g>
+<g id="yuva-depo" transform="translate(165 10)"><rect class="yuva" width="90" height="90"/></g>
+<g id="yuva-ambar" transform="translate(310 10)"><rect class="yuva" width="90" height="90"/></g>
+<g id="yuva-demirhane" transform="translate(20 130)"><rect class="yuva" width="90" height="90"/></g>
+<g id="yuva-sarachane" transform="translate(165 130)"><rect class="yuva" width="90" height="90"/></g>
+<g id="yuva-ocak" transform="translate(310 130)"><rect class="yuva" width="90" height="90"/></g>
+<g id="yuva-tarla" transform="translate(20 250)"><rect class="yuva" width="90" height="90"/></g>
+<g id="yuva-orman" transform="translate(165 250)"><rect class="yuva" width="90" height="90"/></g>
+<g id="yuva-agil" transform="translate(310 250)"><rect class="yuva" width="90" height="90"/></g>
+</svg>

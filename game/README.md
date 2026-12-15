@@ -36,6 +36,12 @@ Sayfanın en altındaki Deneme bölümünden "Köyü baştan kur" (onay ister). 
 Bir gün girmemeyi denemek: Deneme bölümünde "Günü çevir"e iki kez bas. Köy iki sabahı da
 kayıtlı planla geçirir; dönüş özeti ikisini birlikte gösterir.
 
+## Akan zaman (KAON-0022)
+
+Üretim sürekli akar (kural `game/server/akis/`, belge `docs/akan-zaman.md`). Hız yalnızca `--deneme` ile açılan sunucuda
+değişir (`npm --prefix game run dev` bunu verir): `POST /api/deneme/hiz {"hiz": 0|1|2|3|5}`. Bayraksız açılışta hız her zaman 1'dir.
+Oyun saati kayıtlıdır: sunucu kapalıyken de akar. Baştan başlamak için `POST /api/deneme/akis-bastan-kur {"onay": true}`; köy yokken önce `POST /api/akis/irk`.
+
 ## Bilinen eksikler
 
 Savaş yok, hesap ve giriş yok, gerçek zaman yok (gün yalnızca düğmeyle döner), resim yok.

@@ -24,8 +24,12 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 | [emek-zinciri.md](emek-zinciri.md) | İlk prototipin çekirdek kuralı; beş kural Patron'un kararı, sayılar deneme | KAON-0018 |
 | [koy-akisi.md](koy-akisi.md) | Öneri: prototipin iki ekranı, 1., 3. ve 7. günün akışı, bir gün girmeyenin dönüşü, taslaklar, hata durumları, kural boşlukları | KAON-0017 |
 | [teknoloji-karari.md](teknoloji-karari.md) | Öneri: üç teknoloji seçeneği, tavsiye, canlı oyunu emek yitirmeden değiştirme; Patron'un kararını bekliyor | KAON-0016 |
+| [gorsel-dil.md](gorsel-dil.md) | Görsel dil: iki halkın biçim ve motif farkı, palet, kontrast tablosu, seviye kuralı, bilinen sınırlar; dosyalar `game/web/gorsel/` | KAON-0022 |
+| [akan-zaman-mimari.md](akan-zaman-mimari.md) | Öneri: köy ekranı için SVG/CSS ya da çizim kütüphanesi, sunucuda tembel hesap ve olay kuyruğu, hız çarpanı, istemci tahmini | KAON-0022 |
 | [gelistirme-plani.md](gelistirme-plani.md) | Öneri: işletme ekibi sınırı, kod öncesi kararlar, prototipin kalemleri, sahipleri ve maliyeti | KAON-0016 |
 | [prototip-paketleri.md](prototip-paketleri.md) | Prototipin npm paketleri, sürümleri, kurulum komutları, betikleri ve tsconfig ayarları | KAON-0018 |
+| [koy-ekrani.md](koy-ekrani.md) | Öneri: halk seçimi ve görünür köy ekranının metinle taslağı; kaynak şeridi, SVG sahne, bina paneli, sonraki hedef, iki bildirim anı, erişilebilirlik | KAON-0022 |
+| [akan-zaman.md](akan-zaman.md) | Sürekli üretim: adım ve pay, hız çarpanı, Depo ve Ambar, iki halkın farkı, test örnekleri, çelişen eski kararlar ve AZ1-AZ3 soruları; sayılar deneme | KAON-0022 |
 | [prototip-kurallari.md](prototip-kurallari.md) | Emek zincirinin kodlama eki: ret kodları, gün dönümü adımları, test için liste içerikleri ve sınır örnekleri | KAON-0018 |
 | [../game/README.md](../game/README.md) | Çalışan prototip: kurma, açma, kapatma, baştan başlama, bilinen eksikler | KAON-0018 |
 | [yasayan-anadolu.md](yasayan-anadolu.md) | Göçen ve yerleşen kavram önerisinin dizini; onaylanmadı, reddedilmedi, üç yönden biri | KAON-0015 |

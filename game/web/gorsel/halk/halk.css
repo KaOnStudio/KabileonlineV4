@@ -1,0 +1,38 @@
+/* KAON görsel dil: halk temaları, seviye ve yapım kuralları. Tek yerden tema: kabuğa data-halk="dugumlu" | "yamali" konur.
+   Görseller satır içi (inline) kullanılır; renkler bu dosyadaki değişkenlerden gelir. Değişken adları stil.css ile çakışmasın diye --halk-* ve --gor-*. */
+:root { --gor-cizgi: #2a2118; --gor-soluk: #5b4b3a; --gor-iz: #efe4d0; --gor-uyari: #8a1c1c; }
+
+[data-halk="dugumlu"] { --halk-ana: #2f5d62; --halk-acik: #cfe3e0; --halk-cati: #1d4347; --halk-vurgu: #e3b341; --halk-zemin: #e4eedf; --halk-yol: #c9b890; }
+[data-halk="yamali"]  { --halk-ana: #8a3b12; --halk-acik: #f1d3b0; --halk-cati: #6b2a0c; --halk-vurgu: #e8a04a; --halk-zemin: #f3e5c8; --halk-yol: #d8c39a; }
+
+/* Irka özgü şekiller: .hd yalnız Düğümlü'de (yuvarlak, halka), .hy yalnız Yamalı'da (köşeli, yama). */
+[data-halk="dugumlu"] .hy, [data-halk="yamali"] .hd { display: none; }
+
+.gor { display: block; max-width: 100%; height: auto; }
+.bina { width: 100%; }
+.gor :is(.a, .b, .c, .v, .k, .n, .r, .st, .fr) { stroke: var(--gor-cizgi); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.gor .a { fill: var(--halk-ana); }
+.gor .b { fill: var(--halk-acik); }
+.gor .c { fill: var(--halk-cati); }
+.gor .v { fill: var(--halk-vurgu); }
+.gor .k { fill: var(--gor-cizgi); }
+.gor .n { fill: none; stroke-width: 3; }
+.gor .r { fill: none; stroke: var(--halk-vurgu); stroke-width: 3; }
+.gor .fr { fill: none; stroke: var(--halk-acik); stroke-width: 4; }
+.gor .st { fill: none; stroke-width: 1.5; stroke-dasharray: 2 2; }
+.gor .dot { fill: none; stroke: var(--halk-ana); stroke-width: 8; stroke-linecap: round; }
+.gor .rc { fill: none; stroke: var(--halk-cati); stroke-width: 2; }
+.gor .zm { fill: var(--halk-zemin); stroke: none; }
+.gor .yol { fill: var(--halk-yol); stroke: none; }
+.gor .yuva { fill: none; stroke: var(--gor-soluk); stroke-width: 2; stroke-dasharray: 5 4; }
+[data-halk="dugumlu"] .yuva { rx: 14px; }
+
+/* Seviye: kök <svg data-seviye="1..5">. d2.. sınıfları o seviyeden itibaren görünür (cümle: seviye şekil ekler, renk değiştirmez).
+   data-seviye="0": yapı yok, yalnız iskele. data-yapim="1": iskele üstte görünür (yapılıyor ya da yükseltiliyor). */
+.gor .d2, .gor .d3, .gor .d4, .gor .d5, .gor .yapim { display: none; }
+.gor[data-seviye="2"] .d2,
+.gor[data-seviye="3"] :is(.d2, .d3),
+.gor[data-seviye="4"] :is(.d2, .d3, .d4),
+.gor[data-seviye="5"] :is(.d2, .d3, .d4, .d5),
+.gor[data-yapim="1"] .yapim { display: inline; }
+.gor[data-seviye="0"] .g { display: none; }

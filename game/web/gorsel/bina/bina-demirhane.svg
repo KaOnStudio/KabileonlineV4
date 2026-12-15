@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="gor bina bina-demirhane" aria-hidden="true">
+<g class="g">
+<g class="d3"><rect class="b" x="48" y="8" width="14" height="20"/><circle class="v" cx="72" cy="14" r="3"/><circle class="v" cx="78" cy="24" r="2.5"/><path class="n" d="M30 40V22"/><path class="v" d="M30 22H42V30H30Z"/></g>
+<g class="d2"><rect class="a" x="64" y="66" width="16" height="26"/><path class="c hd" d="M62 68Q72 54 82 68Z"/><path class="c hy" d="M62 68L72 56L82 68Z"/></g>
+<rect class="b" x="48" y="26" width="14" height="32"/>
+<rect class="a" x="14" y="54" width="50" height="38"/>
+<rect class="b" x="24" y="66" width="20" height="26"/><circle class="v" cx="34" cy="82" r="5"/>
+<path class="c hd" d="M10 56Q39 32 68 56Z"/><path class="c hy" d="M10 56L39 34L68 56Z"/>
+<g class="hd"><circle class="r" cx="52" cy="72" r="4"/><circle class="r" cx="58" cy="72" r="4"/></g>
+<g class="hy"><rect class="v" x="48" y="66" width="12" height="12"/><path class="st" d="M50 70H58M50 74H58"/></g>
+<path class="k" d="M2 80H24L20 86H6Z"/><rect class="k" x="9" y="86" width="8" height="6"/>
+</g>
+<g class="yapim"><path class="n" d="M14 92V40M86 92V40M14 58H86M14 76H86M14 58L86 76M86 58L14 76M8 40H92"/></g>
+</svg>

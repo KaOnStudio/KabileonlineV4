@@ -17,6 +17,7 @@ var ayarlar = Ayarlar.Oku(builder.Configuration);
 var servisler = builder.Services;
 servisler.AddSingleton(ayarlar);
 servisler.AddSingleton(TimeProvider.System);
+servisler.Configure<HostOptions>(o => o.ShutdownTimeout = TimeSpan.FromSeconds(ayarlar.KapanisSaniye));
 servisler.AddSingleton(_ => NpgsqlDataSource.Create(
     new NpgsqlConnectionStringBuilder(ayarlar.Baglanti) { MaxPoolSize = ayarlar.HavuzSiniri }));
 if (ayarlar.ApiAcik)

@@ -91,7 +91,7 @@ services:
       - "127.0.0.1:${KABILE_API_PORT:-18080}:8080"
 
   # İşçi kopya sayısı parametreyle artırılır: `docker compose -f server/docker-compose.yml up -d --scale isci=N`.
-  # Sabit ad ve ana makine portu yoktur; kopyalar bölümleri BolumSahipligi ile paylaşır (kota ceil(256/canlı), 5 sn'de dengelenir).
+  # Sabit ad ve ana makine portu yoktur; kopyalar bölümleri BolumSahipligi ile paylaşır (kota ceil(256/canlı), 1 sn'de dengelenir).
   isci:
     <<: *sunucu
     environment:

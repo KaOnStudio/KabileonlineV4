@@ -1,6 +1,7 @@
 # ADR-0006: Gelen kutusu, giden kutusu ve tekilleştirme
 
-- Durum: **öneri** (KAON-0024). Patron onaylayana kadar bağlayıcı değildir.
+- Durum: **değişti: [ADR-0012](ADR-0012-olceklenen-olay-isleme.md)** (KAON-0034, öneri; Patron onayı S1'de). Önceki durum: öneri (KAON-0024).
+- Not (KAON-0034): Tekillik, tek işlemde etki, giden kutusu ve geç olay kuralı aynen kalır. Değişen: sıra anahtarına `kok_sira_no` eklenir, yani `(an, kok_sira_no, sira_no)`; gelen kutusu ve olay satırları `bolum` taşır ve sıra bölüm içinde tamdır.
 - Ayrıntı: [sunucu-mimarisi-akislar.md](../sunucu-mimarisi-akislar.md), bölüm 4.1 ve 5.
 
 ## Bağlam

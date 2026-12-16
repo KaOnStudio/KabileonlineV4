@@ -2,8 +2,12 @@ using System.Collections.Immutable;
 
 namespace Kabile.Kural;
 
-/// <summary>Başlamış yapım. IstekKimligi başlatan komuttur (iptal ve iade için).</summary>
-public sealed record YapimKaydi(string Yapi, An BitisAni, Guid IstekKimligi = default);
+/// <summary>
+/// Başlamış yapım. IstekKimligi başlatan komuttur (iptal ve iade için). Odenen komut başlarken düşen gerçek bedeldir;
+/// iade içerikteki güncel bedelden değil bundan hesaplanır. Önceki kayıtlarda yoktur (null): okuyucu içerik bedelini kullanır.
+/// </summary>
+public sealed record YapimKaydi(
+    string Yapi, An BitisAni, Guid IstekKimligi = default, ImmutableSortedDictionary<string, long>? Odenen = null);
 
 /// <summary>
 /// Hak sırasında bekleyen komut (docs/bekleyen-komut.md). Kuyruk türü "yapim"; ihtiyaç içerikten Ad ile okunur.

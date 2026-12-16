@@ -111,6 +111,8 @@ Diyagramda üyesiz görünen `Kural`, `ZamanCizgisi`, `BildirimIletisi`, `KomutU
 
 ## 3. Tek yazıcı döngüsü (`ZamanliOlayDongusu`)
 
+> **Not (KAON-0034):** Bu bölüm ve bölüm 4, KAON-0031 iskeletinin **tek yazıcılı** halini anlatır (bu kalemde kod yeniden okunmadı; uygulama sürüyor). [ADR-0012](adr/ADR-0012-olceklenen-olay-isleme.md) (öneri) onaylanıp [tarif](olcekli-isleme-tarifi.md) uygulanınca değişenler: adım 2 `YaziciKilidi` yerine `BolumSahipligi` olur (bölüm başına danışma kilidi, işçi kotası, K4); döngü sahip olunan bölüm kümesiyle çalışır ve `sonAn` bölüm başına tutulur (K5); aktarıcı kilidi (`Aktarici`) tek etkin kopya olarak kalır (K6). Kapanışta işçi bölümlerini bırakır. Kod değiştikçe bu bölüm koddan yeniden yazılır (sahibi game-development-engine).
+
 Dış döngü `ExecuteAsync` (`ZamanliOlayDongusu.cs:23-51`), iç döngü `DonAsync` (`:53-72`):
 
 1. `Uyandirici.BaslatAsync` arka planda `LISTEN girdi` açar (`:25`, `Uyandirici.cs:14,22-35`).
@@ -124,6 +126,8 @@ Dış döngü `ExecuteAsync` (`ZamanliOlayDongusu.cs:23-51`), iç döngü `DonAs
 ## 4. Zamanlı olay işleyicisi (`BirAdimAsync`, `:75-118`)
 
 Bir adım bir veritabanı işlemidir; toplu işlem yok (işletme 8.2, adım 2 henüz uygulanmadı).
+
+> **Not (KAON-0034):** ADR-0012 ile "Seçim" satırı bölümle süzülür ve sıra `(an, kök sıra no, sıra no)` olur; olay anı dizini kullanacak biçimde doğrudan karşılaştırılır (tarif K2). `OrduVardi` yalnız savunanı yazar, dönüş `OrduDondu` ile saldıranın bölümüne gider (K3). Akış: [mimari-sequence.md](mimari-sequence.md) bölüm 6.
 
 | Adım | Ne olur | Kod |
 | --- | --- | --- |

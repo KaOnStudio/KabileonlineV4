@@ -34,7 +34,7 @@ public static class Yapim
         var bitis = baslangic.Ekle(tanim.SureMs);
 
         return (
-            koy with { Kaynaklar = kaynaklar, YapimKuyrugu = koy.YapimKuyrugu.Add(new YapimKaydi(yapi, bitis, istek)) },
+            koy with { Kaynaklar = kaynaklar, YapimKuyrugu = koy.YapimKuyrugu.Add(new YapimKaydi(yapi, bitis, istek, tanim.Bedel)) },
             new YapiBitti(bitis, 0, koy.Kimlik, yapi));
     }
 

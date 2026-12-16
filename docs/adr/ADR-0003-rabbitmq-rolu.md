@@ -1,6 +1,7 @@
 # ADR-0003: RabbitMQ yalnızca işlenmiş olayları dağıtır
 
-- Durum: **öneri** (KAON-0024). Patron onaylayana kadar bağlayıcı değildir.
+- Durum: **değişti: [ADR-0012](ADR-0012-olceklenen-olay-isleme.md)** (KAON-0034, öneri; Patron onayı S1'de). Önceki durum: öneri (KAON-0024); Patron dar rolü kabul etti.
+- Not (KAON-0034): Rol aynı kalır (yalnız işlenmiş olayların dağıtımı). Değişen: aktarıcı, birden çok işçi arasında kendi danışma kilidiyle **tek etkin kopya** olur. Komutların RabbitMQ'dan taşınması yalnız Patron ADR-0012'de A seçeneğini seçerse gelir (S1); tavsiye B'de komutlar PostgreSQL gelen kutusunda kalır.
 - Ayrıntı: [sunucu-mimarisi.md](../sunucu-mimarisi.md), bölüm 2.2.
 
 ## Bağlam

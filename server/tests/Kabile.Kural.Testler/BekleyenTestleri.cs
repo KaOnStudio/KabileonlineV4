@@ -29,6 +29,10 @@ public static class BekleyenKit
 
     public static readonly Icerik Ic = Icerik.JsondanOku(IcerikMetni);
 
+    /// <summary>Aynı içerik, yalnız ambarın bedeli sonradan 600 yerine 900 olmuş (denge verisi canlı değişir).</summary>
+    public static readonly Icerik DegismisIc = Icerik.JsondanOku(
+        IcerikMetni.Replace("\"bedel\": { \"odun\": 600 }", "\"bedel\": { \"odun\": 900 }"));
+
     public static readonly Guid K1 = Guid.Parse("00000000-0000-0000-0009-000000000001");
     public static readonly Guid K2 = Guid.Parse("00000000-0000-0000-0009-000000000002");
 
@@ -91,7 +95,9 @@ public class BekleyenKomutTestleri
         var vaktinde = Kural.Uygula(dunya2, kontrol, Ic);
         var baslayan = vaktinde.DegisenKoyler.Single();
         Assert.Empty(baslayan.Bekleyenler);
-        Assert.Equal(new YapimKaydi("ambar", Saat(15), BekleyenKit.K1), Assert.Single(baslayan.YapimKuyrugu));
+        var kayit = Assert.Single(baslayan.YapimKuyrugu);
+        Assert.Equal(("ambar", Saat(15), BekleyenKit.K1), (kayit.Yapi, kayit.BitisAni, kayit.IstekKimligi));
+        Assert.Equal(600_000, kayit.Odenen!["odun"]);   // ödenen bedel kayda yazılır (binde bir birim)
         Assert.Equal(0, AkanUretim.MiktarAnda(baslayan.Kaynaklar["odun"], Saat(13)));
         Assert.Equal(Saat(15), Assert.Single(vaktinde.YeniOlaylar.OfType<YapiBitti>()).An);
         Assert.Equal("bekleyen.basladi", Assert.Single(vaktinde.GidenOlaylar).Tur);
@@ -190,6 +196,23 @@ public class BekleyenKomutTestleri
         c.Ekle(new BekleyeniIptal(Saat(13), 9, TestKit.Oyuncu2, TestKit.KoyB, BekleyenKit.K1));
         c.HazirOlanlariIsle(Saat(13));
         Assert.Equal("yok", c.Sonuclar[^1].Gerekce);
+    }
+
+    [Fact]
+    public void T3_iade_odenen_bedelin_yarisidir_icerik_bedeli_sonradan_degisse_de()
+    {
+        var c = new Calistirici(Ic, BekleyenKit.Dunyasi(1000, Saat(10)));
+        c.Ekle(BekleyenKit.Ekle(Saat(10), 1, BekleyenKit.K1, "ambar"));   // 10.00'da 600 ödenerek başlar: 1000 → 400
+        c.HazirOlanlariIsle(Saat(10));
+        Assert.Equal("basladi", c.Sonuclar[0].Durum);
+
+        // Bedel 900 olmuş içerikle iptal: iade ödenen 600'ün yarısı (300) olmalı, 900'ün yarısı (450) değil.
+        var c2 = new Calistirici(BekleyenKit.DegismisIc, c.Dunya);
+        c2.Ekle(new BekleyeniIptal(Saat(11), 2, TestKit.Oyuncu2, TestKit.KoyB, BekleyenKit.K1));
+        c2.HazirOlanlariIsle(Saat(11));
+
+        Assert.Equal("iptal", c2.Sonuclar[0].Durum);
+        Assert.Equal(500 + 300, BekleyenKit.Odun(c2, Saat(11)));
     }
 
     [Fact]

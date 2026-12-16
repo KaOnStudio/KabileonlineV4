@@ -2,6 +2,14 @@
 
 **Durum: öneri.** Yeni stil kararı yok. Çizgi, kâğıt, soluk metin ve zemin renkleri [stil-rehberi.md](stil-rehberi.md) ve [gorsel-dil.md](gorsel-dil.md) dosyalarından aynen alındı. Bu belgeye "öneri" yazılan her şey teknik belgeye uyarlama için eklendi, Patron onayı bekler.
 
+## KAON-0034 güncellemesi (ADR-0012 öneri; komut yolu kararı S1 Patron'da)
+Yalnız değişenler; geri kalan KAON-0031 düzeni aynen durur.
+- Ana yoldaki dördüncü kutu **"N oyun işçisi"** oldu (aynı yer, aynı tür: işlem). Metni: dünya 256 bölüm, her bölümün tek yazıcısı, sahiplik PG danışma kilidiyle. "Tek yazıcı" yalnız bölüm başına anlamında geçer.
+- Yeni, kutusuz şerit (y 536-560): iki taraflı olay zinciri "gönder: saldıran bölüm → varış: hedef bölüm → dönüş: saldıran bölüm" (iki kesik, açık uçlu ok: olay, bekleme yok) ve "Bekleyen komut: bekliyor → başladı / iptal" notu. Bileşen eklenmedi; yalnız ADR-0012'deki akış.
+- Başlık satırları: sabit sayılar (hedef oyuncu, havuz tavanları, `max_connections`) kaldırıldı; ölçüm sayıları [server/yuk-sonuclari/2026-12-16-olcekli.md](../server/yuk-sonuclari/2026-12-16-olcekli.md) belgesine bağlandı. "ADR-0012 öneri; komut yolu kararı (S1) Patron'da" notu başlıkta. PostgreSQL kutusunda ölçülen darboğaz adıyla yazılı (WAL yazımı). Kapasite ya da süre sayısı çizilmedi.
+- Ana kararlar: 0005 "Üç rol, tek ikili" (yazıcı kısmı 0012'ye geçti), 0012 satırı eklendi (öneri).
+- Çizilmeyenler: işletme ekibi'nın 45 sn kapanış ve WebSocket 30 sn notları SVG'de yoktu, eklenmedi; belgelerde korunur.
+
 ## Özet
 - Tek sayfa SVG, düz renk, filtre ve gradyan yok, dış kaynak yok, sistem yazı tipi.
 - Okuma soldan sağa ve üstten alta; dönüş yolu alttan sağdan sola.
@@ -21,8 +29,9 @@
 | Satır | y, yükseklik | S1 | S2 | S3 | S4 | S5 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 96, 100 | | | Zamanlı olaylar | | |
-| 1 (ana yol) | 236, 120 | Oyuncu/istemci | API | Gelen kutusu | Tek yazıcı | PostgreSQL |
+| 1 (ana yol) | 236, 120 | Oyuncu/istemci | API | Gelen kutusu | N oyun işçisi | PostgreSQL |
 | 2 (dönüş) | 396, 120 | | WebSocket geçidi | boş (ok geçer) | RabbitMQ | Outbox |
+| Not şeridi | 530-565 | Olay zinciri (x 40-580) | | | Bekleyen komut notu (x 680) | |
 | Şerit | 580, 90 | işletme ekibi işletme katmanı: x 40 → 1200, tam genişlik | | | | |
 
 Başlık y 40 (28 kalın). Gösterge (renk ve ok anahtarı) y 690-750, sol hizalı. Sıra, okların kesişmemesi için seçildi; mimari belge farklı bir akış söylerse sıra o belgeye uyar, kural (soldan sağa, dönüş altta) kalır.
@@ -34,7 +43,7 @@ Başlık y 40 (28 kalın). Gösterge (renk ve ok anahtarı) y 690-750, sol hizal
 | --- | --- | --- | --- |
 | Kalıcı durum (PostgreSQL, outbox) | `#cfe3e0` | silindir (üstte elips) | "kalıcı durum" |
 | Mesajlaşma (RabbitMQ, gelen kutusu, WebSocket geçidi) | `#f1d3b0` | uçları tam yuvarlak kutu (`rx` yükseklik/2) | "mesajlaşma" |
-| İşlem (API, tek yazıcı, zamanlı olaylar, işletme ekibi işletme katmanı) | `#fffdf8` | köşeli dikdörtgen | "işlem" |
+| İşlem (API, N oyun işçisi, zamanlı olaylar, işletme ekibi işletme katmanı) | `#fffdf8` | köşeli dikdörtgen | "işlem" |
 | Dış sistem (oyuncu/istemci) | `#efe4d0` | köşeli, içte ikinci çerçeve 1,5 birim `#5b4b3a`, 6 birim içeride | "dış sistem" |
 | Açık soru (mimari belgede onaylanmamış her kutu) | `#fffdf8` | kesik çerçeve `stroke-dasharray` 4 4, renk `#8a1c1c` | "açık soru" ve `?` |
 
@@ -62,7 +71,7 @@ Başlık y 40 (28 kalın). Gösterge (renk ve ok anahtarı) y 690-750, sol hizal
 ## Simge kuralı
 - Kutu başına en çok bir simge, sol üstte, 24 × 24, çizgi 2 birim `#2a2118`, dolgusuz. Yalnızca daire, dikdörtgen, çizgi, üçgen, yay.
 - Telifli simge, simge kütüphanesi ve üçüncü taraf logo yok. Dış sistem logosu çizilmez, ad yazılır.
-- Öneri eşleştirme: istemci = ekran (dikdörtgen + alt çizgi); API = iki ters ok; gelen kutusu = tepsi (üç çizgi); tek yazıcı = tek dolu daire; PostgreSQL = silindir; zamanlı olaylar = daire içinde iki ibre; outbox = yukarı ok + tepsi; RabbitMQ = yatay iki çizgi arası üçgen; WebSocket geçidi = iki yay; işletme ekibi katmanı = üç yatay çizgi.
+- Öneri eşleştirme: istemci = ekran (dikdörtgen + alt çizgi); API = iki ters ok; gelen kutusu = tepsi (üç çizgi); oyun işçisi = tek dolu daire; PostgreSQL = silindir; zamanlı olaylar = daire içinde iki ibre; outbox = yukarı ok + tepsi; RabbitMQ = yatay iki çizgi arası üçgen; WebSocket geçidi = iki yay; işletme ekibi katmanı = üç yatay çizgi.
 
 ## Kontrast (WCAG AA)
 Tablo [gorsel-dil.md](gorsel-dil.md) satırları ve elle hesap (aynı yöntem, `#e4eedf` ile 13,2 doğrulandı). Ekranda yoklanmadı. Metin eşiği 4,5, çizgi ve çerçeve 3.
@@ -92,4 +101,5 @@ Dolgular zeminle düşük kontrastlıdır (açık tonlar); kutuyu seçilir kıla
 ## Açık noktalar
 1. Gelen kutusu, outbox ve işletme ekibi katmanının tür ataması mimari belgeye göre doğrulanmalı.
 2. Telefonda okunurluk (yatay kaydırma önerisi) ekranda yoklanmadı.
-3. Dolgu renkleri halk açık tonlarıyla aynı hex; halk anlamı taşımaz, ama Patron ayrı bir nötr palet isterse değişir.
+3. Not şeridi metni (14 birim, zemin üstünde `#2a2118`, kontrast 15,5) ekranda yoklanmadı; dar ekranda zincir satırı yatay kaydırma ister.
+4. Dolgu renkleri halk açık tonlarıyla aynı hex; halk anlamı taşımaz, ama Patron ayrı bir nötr palet isterse değişir.

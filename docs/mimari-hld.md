@@ -1,11 +1,11 @@
 # Üst seviye tasarım (HLD)
 
-Direktif: KAON-0031. **Durum: onaylı mimarinin belgeye dökümü; yeni karar yok.** Sayılar tahmindir. Giriş kapısı: [mimari.md](mimari.md).
+Direktif: KAON-0031. **Durum: onaylı mimarinin belgeye dökümü; yeni karar yok.** Sayılar tahmindir. KAON-0034'te ölçekleme bölümleri ADR-0012'ye (öneri, S1 Patron'da) göre işlendi; onaylanmazsa geri alınır. Giriş kapısı: [mimari.md](mimari.md).
 
 ## Özet
 
 - Sistem: tarayıcı istemcisi, tek .NET ikilisinin üç rolü (api, isci, gecit), PostgreSQL ve RabbitMQ. Tek VPS'te docker compose ile çalışır.
-- PostgreSQL gerçeğin tek kaynağıdır. Dünyanın durumunu tek yazıcı (isci) değiştirir.
+- PostgreSQL gerçeğin tek kaynağıdır. Dünyanın durumunu işçiler (isci) değiştirir: dünya 256 bölüme ayrılır, her bölümün her an tek yazıcısı vardır, işçiler bölümleri paylaşır ([ADR-0012](adr/ADR-0012-olceklenen-olay-isleme.md), öneri; S1 Patron'da).
 - RabbitMQ kritik yolda değildir; yalnız işlenmiş olayları yan tüketicilere dağıtır. Redis ilk sürümde yok.
 - Bu belge C4 diyagramlarının **kanonik güncel hâlidir** (dil .NET, ADR-0005'in bağlantı değişikliği işlenmiş). [sunucu-mimarisi.md](sunucu-mimarisi.md) bölüm 3'teki eski diyagramlar yinelenmedi; orada bayat ifadeler var (Çelişkiler).
 - Kararların gerekçesi [mimari-kararlar.md](mimari-kararlar.md), içeriden bakış [mimari-lld.md](mimari-lld.md) dosyasındadır.
@@ -33,7 +33,7 @@ flowchart TB
   vekil["Ters vekil<br/>TLS, WebSocket yükseltmesi, işletme ekibi"]
   subgraph vps["Tek VPS, docker compose"]
     api["API, rol: api<br/>komut kabul eder, durum okur"]
-    isci["Oyun işçisi, rol: isci<br/>tek yazıcı, zamanlayıcı, aktarıcı"]
+    isci["Oyun işçisi, rol: isci, N kopya<br/>bölüm başına tek yazıcı, zamanlayıcı, aktarıcı"]
     gecit["Bildirim geçidi, rol: gecit<br/>açık WebSocket bağlantıları"]
     gozcu["İzleyen YZ, rol: gozcu<br/>ilk sürümde yok"]
     pg[("PostgreSQL<br/>gerçeğin kaynağı")]
@@ -62,8 +62,8 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  subgraph isci["Oyun işçisi: tek yazıcı"]
-    kilit["Yazıcı kilidi<br/>danışma kilidi, ikinci kopya bekler"]
+  subgraph isci["Oyun işçisi: sahip olduğu bölümlerin yazıcısı"]
+    kilit["Bölüm sahipliği<br/>bölüm başına danışma kilidi, işçi kotası"]
     saat["Saat<br/>zamanı dışarıdan verir"]
     sira["Sıralayıcı<br/>komut ve vakti gelen olayı tek sırada birleştirir"]
     kural["Kural çekirdeği, saf<br/>durum, girdi, kural sürümü, an"]
@@ -118,7 +118,7 @@ Geçit durumsuzdur; kaçırılanı yeniden oynatmaz, istemci API'den okur.
 | --- | --- | --- |
 | İstemci | Planı gönderir, sunucunun verdiği sonucu ve akan sayıyı gösterir | Hiçbir sonucu belirlemez; kuralın ikinci kopyası olmaz |
 | api | Komutu kabul eder, tekilleştirir, durumu okur | Dünya durumunu yazmaz |
-| isci | Tek yazıcı; komut ve olayı `(an, sıra no)` sırasıyla işler; giden kutusunu yayımlar | Ağ bağlantısı tutmaz, dış hizmet çağırmaz |
+| isci | Sahip olduğu bölümlerin tek yazıcısı; komut ve olayı bölüm içinde `(an, kök sıra no, sıra no)` sırasıyla işler; yalnız kendi bölümüne yazar; giden kutusunu yayımlar (aktarıcı tek etkin kopya) | Ağ bağlantısı tutmaz, dış hizmet çağırmaz |
 | gecit | Açık bağlantılara bildirim iletir | Durum tutmaz, komut işlemez |
 | gozcu | RabbitMQ'dan okur, API'den oyuncu komutuyla yazar | Veritabanına yazmaz, işçinin içinde çalışmaz |
 | Kural çekirdeği | Saf fonksiyon: aynı durum ve girdi, aynı sonuç | Veritabanı, saat ve ağ içe aktaramaz (linter ile denetlenir) |
@@ -137,7 +137,7 @@ Geçit durumsuzdur; kaçırılanı yeniden oynatmaz, istemci API'den okur.
 | Dil modeli hizmeti | İzleyen YZ metni; isteğe bağlı | Oyun etkilenmez; hesap verisi dışarı gitmez |
 | NuGet paketleri | Npgsql, Dapper, RabbitMQ istemcisi; her paket [iskelet-tarifi.md](iskelet-tarifi.md)'nde gerekçeli | Sürüm ve lisans izlenir (ADR-0001) |
 
-Bağlantı bütçesi: havuz tavanları api 30, isci 15, gecit 5; PostgreSQL `max_connections = 100`. Yeni rol ya da kopya gelince bütçe yeniden hesaplanır (ADR-0005).
+Bağlantı bütçesi: havuz tavanları api 30, gecit 5; işçi başına havuz 5 (tarif K9); PostgreSQL `max_connections = 100`. İşçi sayısı değişince bütçe yeniden hesaplanır ([ADR-0012](adr/ADR-0012-olceklenen-olay-isleme.md), [tarif K9](olcekli-isleme-tarifi.md); eski tavan: ADR-0005). Çoklu işçi ve k8s işletme notları: [mimari-işletme ekibi.md](mimari-işletme ekibi.md) bölüm 6.
 
 ## 6. Yayın topolojisi
 
@@ -147,9 +147,9 @@ Ayrıntı: [sunucu-mimarisi-isletme.md](sunucu-mimarisi-isletme.md), 9.2. Evrele
 | --- | --- | --- |
 | A. Tek VPS | İlk sürüm | docker compose: vekil, api, isci, gecit, postgres, rabbitmq; ileride gozcu. Kalıcı birimler: PostgreSQL ve RabbitMQ verisi |
 | B. İki makine | PostgreSQL belleği ya da diski uygulamayla yarışınca | Biri yalnız PostgreSQL, öbürü kalan her şey |
-| C. Çok makine | 10000 yolunda, ölçüm gösterince (ADR-0010, ertelenmiş) | N uygulama makinesi, bölge yazıcıları, PostgreSQL birincil ve okuma kopyası |
+| C. Çok makine | İşçi sayısı tek makineye sığmayınca ya da k8s'e geçişte (ADR-0012; ADR-0010'un yerini aldı) | N uygulama makinesi ya da bir Deployment (durumsuz işçi), PostgreSQL birincil ve okuma kopyası. Ölçümde darboğaz işçi değil PostgreSQL yazma yolu çıktı ([sonuç](../server/yuk-sonuclari/2026-12-16-olcekli.md)); makine eklemeden önce o bakılır |
 
-- **Yayın sırası:** şema taşıması (üç adımlı), isci (eskisi kilidi bırakır, yenisi alır), sonra api ve gecit. Kural ve içerik sürümü kod yayınından ayrıdır; duyurulmuş anda başlar. Akşam tepesinde yayın yapılmaz.
+- **Yayın sırası:** şema taşıması (üç adımlı), isci (eski işçi bölümlerini bırakır, kalanlar ya da yenisi alır; kapanış payı 45 sn), sonra api ve gecit. Kural ve içerik sürümü kod yayınından ayrıdır; duyurulmuş anda başlar. Akşam tepesinde yayın yapılmaz.
 - **Kaba bellek bütçesi (4 çekirdek, 8 GB):** PostgreSQL 2-3 GB, RabbitMQ ~0,5 GB, .NET süreçleri yüz MB mertebesinde her biri, işletim ve ajanlar ~1 GB. Tahmin; yük denemesiyle kesinleşir.
 
 ## Çelişkiler ve açık sorular

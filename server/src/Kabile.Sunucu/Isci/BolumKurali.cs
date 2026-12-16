@@ -23,14 +23,14 @@ public static class BolumKurali
         okunan.Koyler.TryGetValue(YazilanKoy(olay), out var koy) ? Bolumler.Hesapla(koy.Sahip) : null;
 
     /// <summary>
-    /// Sonuç, işçinin sahip olduğu bölümlerin dışında bir köyü değiştiriyorsa o köyün kimliği; yoksa null.
-    /// <paramref name="sahip"/> sıralı olmalıdır.
+    /// Sonuç, girdinin kendi bölümünün dışında bir köyü değiştiriyorsa o köyün kimliği; yoksa null. Denetim girdinin
+    /// bölümüne göredir (işçinin bütün bölümlerine değil): tek işçi her bölümü tutsa da yanlış bölümlü girdi geçmez.
     /// </summary>
-    public static Guid? DisaYazilan(Sonuc sonuc, short[] sahip)
+    public static Guid? DisaYazilan(Sonuc sonuc, short girdiBolumu)
     {
         foreach (var koy in sonuc.DegisenKoyler)
         {
-            if (Array.BinarySearch(sahip, (short)Bolumler.Hesapla(koy.Sahip)) < 0) return koy.Kimlik;
+            if ((short)Bolumler.Hesapla(koy.Sahip) != girdiBolumu) return koy.Kimlik;
         }
 
         return null;

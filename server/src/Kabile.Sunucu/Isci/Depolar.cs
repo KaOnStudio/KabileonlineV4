@@ -111,6 +111,9 @@ public sealed class KoyDeposu
     }
 }
 
+/// <summary>Köy başka yazar tarafından değiştirilmiş (bölüm kilidi kaybı): bilerek düşürülür, girdi zehirli sayılmaz.</summary>
+public sealed class SurumCakismasiException(Guid koy) : InvalidOperationException($"Köy sürümü çakıştı: {koy}");
+
 /// <summary>
 /// Bir girdinin bütün etkisi tek işlemde yazılır: köyler (sürüm+1), yeni olaylar, raporlar, giden kutusu ve
 /// girdinin "işlendi" işareti. Yarısı yazılmış bir hamle olamaz; kayıt yarıda kalırsa hepsi geri alınır.
@@ -132,7 +135,7 @@ public sealed class SonucDeposu
                 new { Durum = KoyKodu.Yaz(yeni), Yeni = yeni.Surum, Id = koy.Kimlik, Eski = koy.Surum },
                 tx,
                 cancellationToken: dur));
-            if (etkilenen != 1) throw new InvalidOperationException($"Köy sürümü çakıştı: {koy.Kimlik}");
+            if (etkilenen != 1) throw new SurumCakismasiException(koy.Kimlik);
         }
 
         foreach (var olay in sonuc.YeniOlaylar)

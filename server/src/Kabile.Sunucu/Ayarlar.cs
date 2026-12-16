@@ -11,8 +11,15 @@ public sealed record Ayarlar(
     string Degisim,
     string IcerikDosya,
     long GecEsikMs,
-    int HavuzSiniri)
+    int HavuzSiniri,
+    int KapanisSaniye = Ayarlar.VarsayilanKapanisSaniye)
 {
+    /// <summary>
+    /// Süreç içi kapanış payı (HostOptions.ShutdownTimeout): kapsayıcı bekleme süresi (45 sn, docker-compose
+    /// stop_grace_period) altında kalır; işçinin 25 sn'lik bitirme payı bunun içindedir.
+    /// </summary>
+    public const int VarsayilanKapanisSaniye = 40;
+
     public bool ApiAcik => Rol is "api" or "hepsi";
 
     public bool IsciAcik => Rol is "isci" or "hepsi";
@@ -34,7 +41,8 @@ public sealed record Ayarlar(
             ayar["Rabbit:Degisim"] ?? "kabile.olaylar",
             ayar["Icerik:Dosya"] ?? "icerik/iskelet-yer-tutucu.json",
             long.TryParse(ayar["Gecit:GecEsikSaniye"], out var sn) ? sn * 1000 : 60_000,
-            int.TryParse(ayar["Vt:HavuzSiniri"], out var havuz) && havuz > 0 ? havuz : VarsayilanHavuz(rol));
+            int.TryParse(ayar["Vt:HavuzSiniri"], out var havuz) && havuz > 0 ? havuz : VarsayilanHavuz(rol),
+            int.TryParse(ayar["Host:KapanisSaniye"], out var kapanis) && kapanis > 0 ? kapanis : VarsayilanKapanisSaniye);
     }
 
     // Havuz sınırı ayırma değil tavandır; roller toplamı PostgreSQL max_connections (100) altında kalır (inceleme E1).

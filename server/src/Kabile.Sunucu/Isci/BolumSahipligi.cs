@@ -12,7 +12,7 @@ namespace Kabile.Sunucu.Isci;
 /// </summary>
 public sealed class BolumSahipligi : IAsyncDisposable
 {
-    public static readonly TimeSpan VarsayilanAralik = TimeSpan.FromSeconds(5);
+    public static readonly TimeSpan VarsayilanAralik = TimeSpan.FromSeconds(1);
 
     private readonly NpgsqlConnection _baglanti;
     private readonly TimeSpan _aralik;

@@ -145,6 +145,77 @@ public class DisBolumeYazmaTestleri(Ortam ortam) : IClassFixture<Ortam>
     }
 }
 
+/// <summary>K3 (inceleme 1): denetim girdinin bölümüne göre yapılır; tek işçi her bölümü tutsa da yanlış bölümlü girdi zehirlidir.</summary>
+[Trait("Tur", "Entegrasyon")]
+public class TekIsciDisBolumTestleri(Ortam ortam) : IClassFixture<Ortam>
+{
+    [Fact]
+    public async Task Tek_iscide_girdinin_bolumu_disindaki_koyu_yazan_sonuc_zehirli_sayilir()
+    {
+        await IkiIsci.KoylariKurAsync(ortam, savunanBirlik: 0);
+        await using var tek = IkiIsci.Isci(ortam);   // tek işçi iki bölümü de tutar (10 ve 200)
+
+        // Yanlış yerleşmiş varış: girdinin bölümü 10 (saldıranınki) ama kural bölüm 200'deki savunanı yazar.
+        var (tur, govde) = GirdiKodu.OlayiYaz(new OrduVardi(An.Kimden(DateTimeOffset.UtcNow.AddSeconds(-5)), 0, IkiIsci.SaldiranKoy, IkiIsci.SavunanKoy, "birlik-a", 50));
+        var olay = await ortam.Skaler<long>(
+            """
+            INSERT INTO olay (an, tur, govde, kural_surumu, neden_sira_no, bolum)
+            VALUES (now() - interval '5 seconds', @Tur, @Govde::jsonb, 'k', 0, 10) RETURNING sira_no
+            """,
+            new { Tur = tur, Govde = govde });
+
+        await Ortam.BekleAsync(
+            async () => await ortam.Skaler<bool>("SELECT islendi_ani IS NOT NULL FROM olay WHERE sira_no = @S", new { S = olay }),
+            TimeSpan.FromSeconds(30), "girdinin işlenmiş (zehirli) sayılması");
+
+        Assert.NotNull(await ortam.Skaler<string>("SELECT hata FROM olay WHERE sira_no = @S", new { S = olay }));
+        Assert.Equal(0L, await ortam.Skaler<long>("SELECT surum FROM koy WHERE id = @K", new { K = IkiIsci.SavunanKoy }));
+        Assert.Equal(0L, await ortam.Skaler<long>("SELECT count(*) FROM rapor WHERE saldiran_koy = @K", new { K = IkiIsci.SaldiranKoy }));
+    }
+}
+
+/// <summary>Inceleme 2: bir girdide kalıcı yazma hatası işçiyi (ve bölümlerini) durdurmaz; girdi zehirli olur, sıradaki işlenir.</summary>
+[Trait("Tur", "Entegrasyon")]
+public class KaliciYazmaHatasiTestleri(Ortam ortam) : IClassFixture<Ortam>
+{
+    [Fact]
+    public async Task Kalici_yazma_hatasi_veren_girdi_zehirli_olur_sonraki_girdi_islenir()
+    {
+        await IkiIsci.KoylariKurAsync(ortam, savunanBirlik: 0);
+        // Rapor yazımı kalıcı olarak hata veren bir veritabanı: yalnız rapor yazan girdi düşer.
+        await ortam.Calistir("CREATE FUNCTION test_rapor_hatasi() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'test: kalici yazma hatasi'; END $$");
+        await ortam.Calistir("CREATE TRIGGER test_rapor_hatasi BEFORE INSERT ON rapor FOR EACH ROW EXECUTE FUNCTION test_rapor_hatasi()");
+        await using var tek = IkiIsci.Isci(ortam);
+
+        var (tur, govde) = GirdiKodu.OlayiYaz(new OrduVardi(An.Kimden(DateTimeOffset.UtcNow.AddSeconds(-5)), 0, IkiIsci.SaldiranKoy, IkiIsci.SavunanKoy, "birlik-a", 50));
+        var olay = await ortam.Skaler<long>(
+            """
+            INSERT INTO olay (an, tur, govde, kural_surumu, neden_sira_no, bolum)
+            VALUES (now() - interval '5 seconds', @Tur, @Govde::jsonb, 'k', 0, 200) RETURNING sira_no
+            """,
+            new { Tur = tur, Govde = govde });
+
+        var istek = Guid.NewGuid();
+        var komut = await ortam.Skaler<long>(
+            """
+            INSERT INTO gelen_kutusu (oyuncu, istek_kimligi, tur, govde, govde_ozeti)
+            VALUES (@Oyuncu, @Istek, 'yapi-ekle', @Govde::jsonb, '\x00') RETURNING sira_no
+            """,
+            new { Oyuncu = Kimlikler.Oyuncu(1), Istek = istek, Govde = JsonSerializer.Serialize(new { koy = Kimlikler.Koy(1), yapi = "yapi-a" }) });
+
+        await Ortam.BekleAsync(
+            async () => await ortam.Skaler<bool>("SELECT islendi_ani IS NOT NULL FROM olay WHERE sira_no = @S", new { S = olay }),
+            TimeSpan.FromSeconds(40), "kalıcı hatalı girdinin zehirli sayılması");
+        await Ortam.BekleAsync(
+            async () => await ortam.Skaler<bool>("SELECT islendi_ani IS NOT NULL FROM gelen_kutusu WHERE sira_no = @S", new { S = komut }),
+            TimeSpan.FromSeconds(20), "sıradaki komutun işlenmesi");
+
+        Assert.NotNull(await ortam.Skaler<string>("SELECT hata FROM olay WHERE sira_no = @S", new { S = olay }));
+        Assert.Null(await ortam.Skaler<string?>("SELECT hata FROM gelen_kutusu WHERE sira_no = @S", new { S = komut }));
+        Assert.Equal(0L, await ortam.Skaler<long>("SELECT surum FROM koy WHERE id = @K", new { K = IkiIsci.SavunanKoy }));
+    }
+}
+
 /// <summary>K6: iki işçide giden kutusu tek kez ve sırayla yayımlanır.</summary>
 [Trait("Tur", "Entegrasyon")]
 public class AktariciTekKopyaTestleri(Ortam ortam) : IClassFixture<Ortam>

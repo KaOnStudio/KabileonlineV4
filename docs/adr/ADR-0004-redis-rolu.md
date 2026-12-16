@@ -1,6 +1,7 @@
 # ADR-0004: Redis ilk sürümde kullanılmaz
 
-- Durum: **öneri** (KAON-0024). Patron onaylayana kadar bağlayıcı değildir.
+- Durum: **değişti: [ADR-0012](ADR-0012-olceklenen-olay-isleme.md)** (KAON-0034, öneri; Patron onayı S1'de). Önceki durum: öneri (KAON-0024); Patron "ilk sürümde yok" dedi.
+- Not (KAON-0034): Sonuç aynı, Redis yine yok. Değişen gerekçedir: "yazıcı kilidi" rolü bölüm sahipliğiyle PostgreSQL danışma kilidinde çözülür (Redis kilidi PG işlemiyle birlikte düşmediği için çiti zayıflatır); "sıcak durum" rolü ikinci gerçek doğurur. Okuma gerçekten pahalı çıkarsa önce bölüm sahibinin süreç belleği denenir. Aşağıdaki giriş koşulları geçerliliğini korur.
 - Ayrıntı: [sunucu-mimarisi.md](../sunucu-mimarisi.md), bölüm 2.3.
 
 ## Bağlam

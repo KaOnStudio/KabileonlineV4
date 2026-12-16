@@ -26,7 +26,7 @@ Bu belge game-development-engine içindir. Kaynağı [ADR-0012](adr/ADR-0012-olc
    - `OrduGonder`, saldıranın savaş değerlerini olay gövdesine anlık görüntü olarak koyar; hedeften yalnız değişmeyen alanları okur.
    - İşçi, `Sonuc.DegisenKoyler` içinde kendi bölümlerinin dışında bir köy görürse girdiyi zehirli sayar.
    - **Kabul:** T6 ve T9 geçer.
-4. **K4, bölüm sahipliği (orta).** `YaziciKilidi` yerine `BolumSahipligi` gelir: kilit bağlantısında bir işçi kilidi tutulur, canlı işçi `pg_locks` ile sayılır, kota `ceil(256/canlı)` olur. 5 sn'de bir bakılır: eksik kotada `pg_try_advisory_lock(önek, bölüm)` ile alınır, fazla kotada iki girdi arasında bırakılır. **Kabul:** T7 geçer.
+4. **K4, bölüm sahipliği (orta).** `YaziciKilidi` yerine `BolumSahipligi` gelir: kilit bağlantısında bir işçi kilidi tutulur, canlı işçi `pg_locks` ile sayılır, kota `ceil(256/canlı)` olur. Ayarlanabilir aralıkla bakılır: eksik kotada `pg_try_advisory_lock(önek, bölüm)` ile alınır, fazla kotada iki girdi arasında bırakılır. **Kabul:** T7 geçer.
 5. **K5, döngü (küçük).** `ZamanliOlayDongusu` sahip olunan bölüm kümesiyle çalışır; `sonAn` bölüm başına tutulur ve bölüm alınınca veritabanından okunur. Uyandırma tek kanalda kalır, gereksiz uyanış zararsızdır. **Kabul:** Mevcut testler değişmeden geçer.
 6. **K6, aktarıcı (küçük).** Aktarıcı kendi danışma kilidiyle tek etkin kopya olur. **Kabul:** İki işçide giden kutusu tek kez ve sırayla yayımlanır.
 7. **K7, API (küçük).** Komut eklenirken `bolum` köyden okunur (`INSERT ... SELECT bolum FROM koy WHERE id=@koy AND sahip=@oyuncu`); `kok_sira_no` komutun kendi `sira_no` değeridir. **Kabul:** Başkasının köyüne komut bugünkü gibi reddedilir.
@@ -49,11 +49,11 @@ Bu belge game-development-engine içindir. Kaynağı [ADR-0012](adr/ADR-0012-olc
 
 - **T1:** Kaynak yetmeyen komut "bekliyor" döner, akan üretimle yeterlilik anında başlar. Zaman dışarıdan verilir.
 - **T2:** Kervan varışı, bekleyen komutu erken başlatır.
-- **T3:** İptal komutu bekleyeni listeden çıkarır ve politikaya göre iade eder. İkinci iptal etkisizdir; başlamış komutun iptali "yok" döner.
+- **T3:** İptal üç durumda sınanır ([bekleyen-komut.md](bekleyen-komut.md) §4, öneri). (a) Bekleyen komut listeden çıkar; kayıp yoktur, çünkü hiçbir şey düşülmemiştir; arkadaki bekleyenler hemen yeniden değerlendirilir. (b) Başlamış iş iptal edilebilir: harcanan malın %50'si, kullanılmamış teçhizat parçası ve nüfus tam depoya döner, sığmayan kısım kaybolur; iade yağmaya açıktır. İade oranı içerik verisidir, kodda sayı olmaz. (c) İkinci iptal ya da bitmiş işin iptali etkisizdir ve "yok" döner. Yola çıkmış saldırının iptali geri çağırmadır; sefer kuralına aittir (BK3) ve bu testin dışındadır.
 - **T4:** Yağma bekleyenin tahmini anını değiştirirse giden kutusunda `bekleyen.etkilendi` olur. Komut başlayınca `bekleyen.basladi` olur.
 - **T5:** Aynı milisaniyede aynı köye varan iki saldırıda küçük `kok_sira_no` önce çözülür. Tekrar oynatma aynı durumu verir.
 - **T6:** Saldıran ve savunan farklı bölümde, işçi sayısı 2. Varış yalnız savunanı, dönüş yalnız saldıranı yazar. Birlik korunur: giden = dönen + kayıp. Aynı ileti iki kez gelirse tek etki olur.
-- **T7:** İki işçi aynı bölümü tutamaz. Düşen işçinin bölümleri ≤ 2 turda (10 sn) alınır; yarıda kalan işlem yazılmaz.
+- **T7:** İki işçi aynı bölümü tutamaz. Düşen işçinin bölümleri en çok iki dengeleme turunda alınır; yarıda kalan işlem yazılmaz.
 - **T8:** SQL ile C# bölüm değeri eşittir (K1).
 - **T9:** Başka bölüme yazmaya çalışan sonuç zehirli sayılır.
 

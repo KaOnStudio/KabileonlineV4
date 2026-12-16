@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Text.Json;
 using Kabile.Kural;
 
@@ -148,6 +149,7 @@ public static class KoyKodu
             YapiSeviyeleri = Sirali.Olustur(koy.YapiSeviyeleri),
             Birlikler = Sirali.Olustur(koy.Birlikler),
             Bekleyenler = koy.Bekleyenler ?? [],   // taşıma 0003 öncesi yazılmış durumlar bu alanı taşımaz
+            YapimKuyrugu = koy.YapimKuyrugu.Select(y => y.Odenen is null ? y : y with { Odenen = Sirali.Olustur(y.Odenen) }).ToImmutableList(),
         };
     }
 }

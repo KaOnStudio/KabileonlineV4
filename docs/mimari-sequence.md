@@ -4,9 +4,9 @@ Direktif: KAON-0031, kalem 2. Durum: **öneri**; onaylı karar yoktur, yeni kara
 
 ## Özet
 
-- Beş sequence: komut gönderme, aynı köye eşzamanlı iki saldırı, çift gelen komut, kapalıyken zamanı gelen olaylar, yeniden bağlanma.
-- Sıra kuralı tek cümledir: **önce an, sonra sıra no.** Komutun anı kabul anıdır, olayın anı kendi satırındadır.
-- Yazma yalnız işçide (tek yazıcı) olur. API ve geçit yazmaz, yalnız okur ve bildirir.
+- Altı sequence: komut gönderme, aynı köye eşzamanlı iki saldırı, çift gelen komut, kapalıyken zamanı gelen olaylar, yeniden bağlanma, saldırının iki bölümlü olay zinciri (ADR-0012).
+- Sıra kuralı tek cümledir: **önce an, sonra kök emir sıra no, sonra sıra no.** Komutun anı kabul anıdır, olayın anı kendi satırındadır; sıra bölüm içinde tamdır.
+- Yazma yalnız işçide olur ve her işlem tek bölüme yazar (bölüm başına tek yazıcı). API ve geçit yazmaz, yalnız okur ve bildirir.
 - Çelişkiler ve açık sorular dosya sonundadır. Kural boşlukları [mimari-akislar.md](mimari-akislar.md#çelişkiler-ve-açık-sorular) içindedir.
 
 ## 1. Komut gönderme
@@ -16,7 +16,7 @@ sequenceDiagram
   participant T as Tarayıcı
   participant API as Oyun API
   participant PG as PostgreSQL
-  participant W as İşçi tek yazıcı
+  participant W as İşçi, bölüm yazıcısı
   participant AK as Aktarıcı
   participant MQ as RabbitMQ
   participant GT as Geçit
@@ -50,14 +50,14 @@ sequenceDiagram
   participant A2 as Saldıran 2
   participant API as Oyun API
   participant PG as PostgreSQL
-  participant W as İşçi tek yazıcı
+  participant W as İşçi, bölüm yazıcısı
   A1->>API: ordu gönder
   API->>PG: gelen kutusu
   W->>PG: tek işlem: vardı olayı, an 14.20, sıra no 41
   A2->>API: ordu gönder
   API->>PG: gelen kutusu
   W->>PG: tek işlem: vardı olayı, an 14.20, sıra no 42
-  Note over W,PG: Sıra kuralı: önce varış anı, eşitse sıra no, yani gönderim sırası
+  Note over W,PG: Sıra kuralı: önce varış anı, eşitse kök emir sıra no, yani emrin veriliş sırası. İki varış aynı bölümde ise bu sıra tamdır
   W->>PG: an 14.20 sıra no 41 seç
   W->>PG: hedefi o ana getir, savaş 1 çöz, tek işlem: durum, rapor, giden kutusu
   W->>PG: an 14.20 sıra no 42 seç
@@ -74,7 +74,7 @@ sequenceDiagram
   participant T as Tarayıcı
   participant API as Oyun API
   participant PG as PostgreSQL
-  participant W as İşçi tek yazıcı
+  participant W as İşçi, bölüm yazıcısı
   T->>API: komut, istek kimliği K1
   API->>PG: INSERT, oyuncu ve K1 tekil
   W->>PG: işle, tek işlem, girdi işlendi ve sonucu
@@ -99,7 +99,7 @@ sequenceDiagram
   participant T as Tarayıcı
   participant API as Oyun API
   participant PG as PostgreSQL
-  participant W as İşçi tek yazıcı
+  participant W as İşçi, bölüm yazıcısı
   participant GT as Geçit
   Note over W: İşçi kapalı, olay tablosu PostgreSQL içinde durur
   T->>API: komut
@@ -111,7 +111,7 @@ sequenceDiagram
   end
   Note over T,API: AÇIK SORU Q3: işleniyor sonrası ret oyuncuya nasıl ulaşır
   Note over W: İşçi açılır
-  W->>PG: yazıcı kilidini al
+  W->>PG: kota kadar bölümün kilidini al
   W->>PG: vakti geçmiş olayları ve bekleyen komutları an ve sıra no ile oku
   loop her girdi için, kendi anıyla
     W->>W: etki anı, en çok kabul anı ve son işlenen an, olay yaratıldığı kural sürümüyle
@@ -148,11 +148,47 @@ sequenceDiagram
 
 Kalıcı kayıt (rapor, bildirim listesi) PostgreSQL'dedir; geçit durumsuzdur. Kaynak: [6.1](sunucu-mimarisi-akislar.md#61-bildirim-ekrana-nasıl-gider), [6.3](sunucu-mimarisi-akislar.md#63-sunucuyla-eşitleme).
 
+## 6. Saldırı: iki bölümlü olay zinciri
+
+Saldıran ve savunan farklı bölümlerde olsun. Üç adım, üç ayrı işlem, her biri tek bölüme yazar. Saga, telafi ve kilit sırası gerekmez, çünkü hiçbir adım geri alınmaz (ADR-0012, öneri).
+
+```mermaid
+sequenceDiagram
+  participant T as Saldıranın tarayıcısı
+  participant API as Oyun API
+  participant PG as PostgreSQL
+  participant WS as İşçi, saldıranın bölümü
+  participant WD as İşçi, savunanın bölümü
+  participant AK as Aktarıcı ve geçit
+  T->>API: ordu gönder, istek kimliği K
+  API->>PG: gelen kutusu, bolum saldıranın bölümü, kök sıra no komutun sıra no'su
+  API-->>WS: NOTIFY
+  Note over WS,PG: 1. adım, gönder, saldıranın bölümü
+  WS->>PG: tek işlem: birlikler köyden düşer, saldıranın savaş değerleri olay gövdesine anlık görüntü, OrduVardi olayı hedefin bölümüne yazılır, giden kutusu
+  AK-->>T: ordu yola çıktı
+  Note over WD,PG: Varış anı gelene dek olay hedefin bölümünde bekler, hiçbir kilit tutulmaz
+  Note over WD,PG: 2. adım, varış, savunanın bölümü
+  WD->>PG: bölümün sıradaki girdisi, sıra an, kök sıra no, sıra no
+  WD->>WD: kural çekirdeği, savunan köyü o ana getirir, savaşı çözer, saldıranın değerleri anlık görüntüden gelir
+  WD->>PG: tek işlem: yalnız savunan köy, savaş raporu, OrduDondu olayı saldıranın bölümüne yazılır, kalan birlik ve ganimet gövdede, giden kutusu
+  AK-->>T: savaş raporu
+  Note over WS,PG: Dönüş anı gelene dek olay saldıranın bölümünde bekler
+  Note over WS,PG: 3. adım, dönüş, saldıranın bölümü
+  WS->>PG: tek işlem: kalan birlik ve ganimet köye eklenir, giden kutusu
+  AK-->>T: ordu döndü
+  Note over WS,WD: İki bölüm aynı işçide de olabilir, zincir yine bölüm bölüm işler. Yazan işlemin kendi bölümünün dışında bir köy değiştirmesi zehirli girdi sayılır
+```
+
+- **Tekillik:** Yeni olay, nedeni olan girdiyle aynı işlemde yazılır. İşlem ya tam yazılır ya hiç; aynı girdi yeniden işlenirse etki bir kez kalır ([sequence 3](#3-iki-kez-gelen-komut)).
+- **Sıra:** İki olay aynı bölümde ve aynı anda ise kök emir sıra no'su belirler (sequence 2).
+- **Geç olay:** Yaratan bölüm seyahat süresinden fazla geride kalırsa hedefteki olay geç görünür ve ADR-0006'nın geç olay kuralıyla kendi anıyla işlenir. Sayaçla izlenir. Seyahat dakikalar sürdüğü için beklenmez ([ADR-0012, Bölümleme](adr/ADR-0012-olceklenen-olay-isleme.md#bölümleme-ve-sıra-garantisi)).
+- **Test:** [tarif T5, T6, T9](olcekli-isleme-tarifi.md).
+
 ## Çelişkiler ve açık sorular
 
 | # | Konu | Sahip |
 | --- | --- | --- |
-| K9 | Eşit anda sıra: mimari `(an, sıra no)` der, yağma belgesi önce türe göre sıralar. Diyagram 2 mimarinin kuralını çizer. Aynı türde eşitlik kuralı vardır (kuruluş sırası); sıralama anahtarı seçenekleri [mimari-akislar.md K9](mimari-akislar.md#çelişkiler-ve-açık-sorular) içindedir | game-design-systems ve mimar |
+| K9 | Eşit anda sıra: mimari `(an, kök sıra no, sıra no)` der (ADR-0012), yağma belgesi önce türe göre sıralar. Diyagram 2 mimarinin kuralını çizer. Aynı türde eşitlik kuralı vardır (kuruluş sırası); sıralama anahtarı seçenekleri [mimari-akislar.md K9](mimari-akislar.md#çelişkiler-ve-açık-sorular) içindedir | game-design-systems ve mimar |
 | Q1 | Sayılar "doğrulanacak": geç işareti eşiği (ör. 60 sn), kalp atışı (~30 sn), gelen kutusu saklama süresi (ör. 7 gün), API'nin sonuç bekleme süresi | mimar, ölçümle |
 | Q2 | Yeniden bağlanmada bekleyişin üst sınırı ve oturum süresi dolduysa akış belgede yok | mimar ve game-design-player-experience |
 | Q3 | **Engel (oyuncu denetimi, bulgu 1):** komut "işleniyor" dedikten sonra ret çıkarsa oyuncuya ulaşan adım çizili değil. Seçenekler: (a) ret de bildirim ve liste satırı olur; (b) istemci bekleyen komutu istek kimliğiyle sorgular; (c) ikisi. Bedel: (a) bildirim yükü, (b) sorgu uç noktası. Karar Patron'un | mimar ve game-design-player-experience |

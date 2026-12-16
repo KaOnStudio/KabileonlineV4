@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 780" width="100%" role="img" aria-labelledby="bsl aciklama" lang="tr">
   <title id="bsl">Kabile Online sunucu mimarisi: tek sayfa özet</title>
-  <desc id="aciklama">Oyuncunun tarayıcısı komutu API'ye gönderir (1). API komutu PostgreSQL gelen kutusuna yazar (2). Gelen kutusu, NOTIFY girdi ile tek yazıcıyı uyandırır (3). Tek yazıcı, zamanlı olay tablosundan vakti gelen olayı da alır (4), durumu ve olayı PostgreSQL'e yazar (5). Giden kutusu aynı işlemde dolar (6). Yayımlanan olaylar RabbitMQ'ya gider (7), WebSocket geçidine dağıtılır (8) ve oyuncuya ince bildirim olarak iletilir (9). Altta işletme ekibi işletme katmanı tam genişlikte durur. Eşzamanlı oklar düz çizgi, eşzamansız oklar kesik çizgidir. Hedef 500 eşzamanlı oyuncu, sayılar tahmindir.</desc>
+  <desc id="aciklama">Oyuncunun tarayıcısı komutu API'ye gönderir (1). API komutu PostgreSQL gelen kutusuna yazar (2). Gelen kutusu, NOTIFY girdi ile oyun işçilerini uyandırır (3). N oyun işçisi dünyayı 256 bölüme paylaşır; her bölümün tek yazıcısı vardır ve sahiplik PostgreSQL danışma kilidiyle belirlenir. İşçi, zamanlı olay tablosundan vakti gelen olayı da alır (4), durumu ve olayı PostgreSQL'e yazar (5). Giden kutusu aynı işlemde dolar (6). Yayımlanan olaylar RabbitMQ'ya gider (7), WebSocket geçidine dağıtılır (8) ve oyuncuya ince bildirim olarak iletilir (9). Altta işletme ekibi işletme katmanı tam genişlikte durur. İki taraflı olay (saldırı gibi) zincirdir: gönder (saldıran bölüm), varış (hedef bölüm), dönüş (saldıran bölüm). Bekleyen komut bekliyor durumundan başladı ya da iptal durumuna geçer. Eşzamanlı oklar düz çizgi, eşzamansız oklar kesik çizgidir. Bu çizim ADR-0012 önerisidir; komut yolu kararı (S1) Patron'dadır.</desc>
 
   <defs>
     <marker id="uc-dolu" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
@@ -28,8 +28,8 @@
     <!-- Başlık -->
     <text x="40" y="40" font-size="28" font-weight="bold">Kabile Online: sunucu mimarisi</text>
     <text x="1200" y="40" text-anchor="end">KAON · KAON-0031</text>
-    <text x="40" y="62">Tek VPS, docker compose. Hedef: 500 eşzamanlı oyuncu; yerel yük denemesi geçti, VPS'te yineleme bekliyor. Sayılar tahmindir.</text>
-    <text x="40" y="80">Bağlantı havuzu tavanı: api 30, isci 15, gecit 5; PostgreSQL max_connections 100.</text>
+    <text x="40" y="62">Tek VPS, docker compose; işçiler durumsuz, ileride k8s'e engel yok. Ölçüm sayıları: server/yuk-sonuclari/2026-12-16-olcekli.md.</text>
+    <text x="40" y="80">ADR-0012 öneri; komut yolu kararı (S1) Patron'da. Ölçülen darboğaz: PostgreSQL yazma yolu (WAL yazımı).</text>
 
     <!-- Üst sol: akış adımları -->
     <text x="40" y="108" font-size="18" font-weight="bold">Akış adımları</text>
@@ -49,7 +49,8 @@
     <text x="890" y="148">0002 PostgreSQL tek gerçek kaynak</text>
     <text x="890" y="166">0003 RabbitMQ yalnız dağıtır</text>
     <text x="890" y="184">0004 Redis ilk sürümde yok</text>
-    <text x="890" y="202">0005 Tek yazıcı, üç rol, tek ikili</text>
+    <text x="890" y="202">0005 Üç rol, tek ikili</text>
+    <text x="890" y="220">0012 Bölüm başına tek yazıcı (öneri)</text>
 
     <!-- Oklar (kutulardan önce, uçlar kenarda biter) -->
     <g fill="none" stroke="#2a2118" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -90,13 +91,14 @@
     <text x="620" y="324" text-anchor="middle">PostgreSQL tablosu</text>
     <text x="620" y="340" text-anchor="middle">istek kimliği tekil</text>
 
-    <!-- Tek yazıcı: işlem -->
+    <!-- Oyun işçileri: işlem -->
     <rect x="760" y="236" width="200" height="120" fill="#fffdf8" stroke="#2a2118" stroke-width="3"/>
     <use href="#ik-yazici" x="772" y="248" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
     <text x="804" y="266">işlem</text>
-    <text x="776" y="302" font-size="18" font-weight="bold">Tek yazıcı (isci)</text>
-    <text x="776" y="324">danışma kilidi tutar</text>
-    <text x="776" y="342">komut ve olayı işler</text>
+    <text x="776" y="292" font-size="18" font-weight="bold">N oyun işçisi</text>
+    <text x="776" y="312">dünya 256 bölüm</text>
+    <text x="776" y="330">her bölümün tek yazıcısı</text>
+    <text x="776" y="348">sahip: PG danışma kilidi</text>
 
     <!-- PostgreSQL: kalıcı durum -->
     <path d="M1000 250 a100 14 0 0 1 200 0 v92 a100 14 0 0 1 -200 0 z" fill="#cfe3e0" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/>
@@ -105,7 +107,7 @@
     <text x="1044" y="282">kalıcı durum</text>
     <text x="1016" y="306" font-size="18" font-weight="bold">PostgreSQL</text>
     <text x="1016" y="327">gerçeğin tek kaynağı</text>
-    <text x="1016" y="343">max_connections 100</text>
+    <text x="1016" y="343">darboğaz: WAL yazımı</text>
 
     <!-- Zamanlı olaylar: işlem -->
     <rect x="520" y="96" width="200" height="100" fill="#fffdf8" stroke="#2a2118" stroke-width="3"/>
@@ -139,6 +141,18 @@
     <text x="1016" y="466" font-size="18" font-weight="bold">Giden kutusu</text>
     <text x="1016" y="487">PostgreSQL tablosu</text>
     <text x="1016" y="503">yayıncı onayıyla gider</text>
+
+    <!-- Zincir ve bekleyen komut notu (ADR-0012) -->
+    <text x="40" y="536" font-weight="bold">İki taraflı olay (ör. saldırı): her adım tek bölümde</text>
+    <text x="40" y="560">gönder: saldıran bölüm</text>
+    <text x="250" y="560">varış: hedef bölüm</text>
+    <text x="440" y="560">dönüş: saldıran bölüm</text>
+    <g fill="none" stroke="#2a2118" stroke-width="3" stroke-linejoin="round">
+      <path d="M200 555 H238" stroke-dasharray="8 5" stroke-linecap="butt" marker-end="url(#uc-acik)"/>
+      <path d="M382 555 H428" stroke-dasharray="8 5" stroke-linecap="butt" marker-end="url(#uc-acik)"/>
+    </g>
+    <text x="680" y="536" font-weight="bold">Bekleyen komut</text>
+    <text x="680" y="560">bekliyor → başladı / iptal</text>
 
     <!-- işletme ekibi şeridi: işlem -->
     <rect x="40" y="580" width="1160" height="90" fill="#fffdf8" stroke="#2a2118" stroke-width="3"/>

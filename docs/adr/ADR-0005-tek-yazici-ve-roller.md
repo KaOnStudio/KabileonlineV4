@@ -1,6 +1,7 @@
 # ADR-0005: Tek yazıcı ve üç rollü tek ikili
 
-- Durum: **öneri** (KAON-0024). Patron onaylayana kadar bağlayıcı değildir.
+- Durum: **yerine geçildi: [ADR-0012](ADR-0012-olceklenen-olay-isleme.md)** (KAON-0034). ADR-0012 öneridir; Patron onaylayana kadar bağlayıcı değildir (S1). Önceki durum: öneri (KAON-0024).
+- Not (KAON-0034): "Tek yazıcı" yerine **bölüm başına tek yazıcı** gelir; işçiler bölümleri paylaşır. Rol ayrımı, API'nin bağlantı tutmadan bekleme yolu (`LISTEN sonuc`) ve bağlantı bütçesi kuralı kalır; bütçe işçi sayısıyla yeniden yapılır. Aşağıdaki metin tarihçedir, yeniden yazılmadı.
 - Ayrıntı: [sunucu-mimarisi.md](../sunucu-mimarisi.md), bölüm 2.0 ve 3; akışlar ve tutarlılık [sunucu-mimarisi-akislar.md](../sunucu-mimarisi-akislar.md), bölüm 4-5.
 
 ## Bağlam

@@ -1,6 +1,7 @@
 # ADR-0010: Büyümede bölge başına yazıcı
 
-- Durum: **öneri, ertelenmiş** (KAON-0024). Ölçüm gerektirmeden uygulanmaz.
+- Durum: **yerine geçildi: [ADR-0012](ADR-0012-olceklenen-olay-isleme.md)** (KAON-0034). ADR-0012 öneridir; Patron onaylayana kadar bağlayıcı değildir (S1). Önceki durum: öneri, ertelenmiş (KAON-0024); ölçüm gerektirmeden uygulanmaz.
+- Not (KAON-0034): Bölge yerine **oyuncu bazlı bölüm** gelir ve ölçüm beklenmez; çok işçili ölçüm sonucu [server/yuk-sonuclari/2026-12-16-olcekli.md](../../server/yuk-sonuclari/2026-12-16-olcekli.md) dosyasındadır. Bölgeler arası olayın aynı PostgreSQL işleminde hedef tabloya yazılması kalır. Aşağıdaki metin tarihçedir, yeniden yazılmadı.
 - Ayrıntı: [sunucu-mimarisi-isletme.md](../sunucu-mimarisi-isletme.md), bölüm 8.
 
 ## Bağlam

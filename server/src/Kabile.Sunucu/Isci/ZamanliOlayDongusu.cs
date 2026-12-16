@@ -137,10 +137,10 @@ public sealed class ZamanliOlayDongusu(
             dunya = await koyler.OkuAsync(tx, cozulen.IlgiliKoyler, dur);
             sonuc = Kabile.Kural.Kural.Uygula(dunya, cozulen, icerik);
 
-            // Tek bölüme yazma (K3): sahip olunmayan bölümdeki köyü yazan sonuç yazılmaz; başka işçinin köyüne dokunulmaz.
-            if (BolumKurali.DisaYazilan(sonuc, sahiplik.SahipDizisi) is { } disKoy)
+            // Tek bölüme yazma (K3): girdinin bölümü dışındaki köyü yazan sonuç yazılmaz; başka bölümün köyüne dokunulmaz.
+            if (BolumKurali.DisaYazilan(sonuc, girdi.Bolum) is { } disKoy)
             {
-                throw new InvalidOperationException($"Sonuç sahip olunan bölümlerin dışındaki köyü yazıyor: {disKoy}");
+                throw new InvalidOperationException($"Sonuç girdinin bölümü ({girdi.Bolum}) dışındaki köyü yazıyor: {disKoy}");
             }
         }
         catch (Exception e) when (e is not OperationCanceledException and not NpgsqlException)
@@ -151,9 +151,50 @@ public sealed class ZamanliOlayDongusu(
             return true;
         }
 
-        await depo.YazAsync(tx, girdi, an, dunya, sonuc, icerik.Surum, simdi, dur);   // köyler (sürüm+1), olaylar, raporlar, "işlendi", giden kutusu
-        await tx.CommitAsync(dur);                                                    // hepsi ya da hiçbiri
+        try
+        {
+            await depo.YazAsync(tx, girdi, an, dunya, sonuc, icerik.Surum, simdi, dur);   // köyler (sürüm+1), olaylar, raporlar, "işlendi", giden kutusu
+            await tx.CommitAsync(dur);                                                    // hepsi ya da hiçbiri
+        }
+        catch (Exception e) when (KaliciYazmaHatasiMi(e) && ArdisikDusmeSayisi(girdi) >= EnFazlaArdisikDusme)
+        {
+            // Aynı girdi üst üste düştü ve sunucu her seferinde hata yanıtı verdi: girdide kalıcı bir sorun var.
+            // Zehirli say ve döngüyü sürdür; yoksa işçinin bütün bölümleri bu tek girdide takılır ("dünya donmaz").
+            try { await tx.RollbackAsync(CancellationToken.None); }
+            catch (Exception) { /* işlem zaten sunucuda iptal edilmiş olabilir */ }
+            log.LogError(e, "Kalıcı yazma hatası, zehirli girdi atlandı: {Kaynak} {SiraNo} {Tur}", girdi.Kaynak, girdi.SiraNo, girdi.Tur);
+            await depo.ZehirliIsaretleAsync(sahiplik.Baglanti, girdi, e.Message, dur);
+            _dusenGirdi = null;
+            return true;
+        }
+
+        _dusenGirdi = null;
         sonAnlar[girdi.Bolum] = Math.Max(sonAn.Ms, an.Ms);                            // bölümün son işlenen anı geri gitmez
         return true;
+    }
+
+    /// <summary>Yazma sırasında bir girdi üst üste bu kadar düşerse (sunucu hata yanıtıyla) zehirli sayılır.</summary>
+    private const int EnFazlaArdisikDusme = 3;
+
+    private (string Kaynak, long SiraNo)? _dusenGirdi;
+    private int _dusmeSayisi;
+
+    /// <summary>Kalıcı sayılabilecek hata: veritabanı hata yanıtı verdi (geçici değil) ya da yazılacak veri üretilemedi.
+    /// Bağlantı kopması, iptal ve sürüm çakışması sayılmaz; bunlar yeniden denenir.</summary>
+    private static bool KaliciYazmaHatasiMi(Exception e) => e switch
+    {
+        OperationCanceledException or SurumCakismasiException => false,
+        PostgresException pg => !pg.IsTransient,
+        NpgsqlException => false,
+        _ => true,
+    };
+
+    /// <summary>Bu girdinin yazımda art arda düşme sayısını bir artırır ve döner (başka girdiye geçildiyse sıfırdan başlar).</summary>
+    private int ArdisikDusmeSayisi(SiradakiGirdi girdi)
+    {
+        var anahtar = (girdi.Kaynak, girdi.SiraNo);
+        _dusmeSayisi = _dusenGirdi == anahtar ? _dusmeSayisi + 1 : 1;
+        _dusenGirdi = anahtar;
+        return _dusmeSayisi;
     }
 }

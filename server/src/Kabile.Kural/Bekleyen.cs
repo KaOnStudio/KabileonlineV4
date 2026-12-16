@@ -236,11 +236,12 @@ public static class Bekleyen
         var yapim = koy.YapimKuyrugu.FindIndex(y => y.IstekKimligi == g.HedefIstek);
         if (yapim >= 0)
         {
-            // Başlamış iş: harcananın içerikteki yüzdesi depoya döner, sığmayan kısım kaybolur.
+            // Başlamış iş: ÖDENEN bedelin içerikteki yüzdesi depoya döner (içerik bedeli sonradan değişse de), sığmayan kısım
+            // kaybolur. Ödenen bedeli taşımayan eski kayıtta içerik bedeli kullanılır.
             var kayit = koy.YapimKuyrugu[yapim];
             var kaynaklar = koy.Kaynaklar;
             var iade = Sirali.Bos<long>();
-            foreach (var bedel in ic.Yapilar[kayit.Yapi].Bedel)
+            foreach (var bedel in kayit.Odenen ?? ic.Yapilar[kayit.Yapi].Bedel)
             {
                 if (!kaynaklar.TryGetValue(bedel.Key, out var ak)) continue;
                 var once = AkanUretim.MiktarAnda(ak, d.An);

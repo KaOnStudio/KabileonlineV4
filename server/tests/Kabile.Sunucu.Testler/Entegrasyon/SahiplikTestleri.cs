@@ -17,8 +17,8 @@ public class SahiplikTestleri(Ortam ortam) : IClassFixture<Ortam>
         Assert.Equal(beklenen, BolumSahipligi.Kota(canli));
 
     [Fact]
-    public void Dengeleme_araligi_bes_saniyedir() =>
-        Assert.Equal(TimeSpan.FromSeconds(5), BolumSahipligi.VarsayilanAralik);
+    public void Dengeleme_araligi_bir_saniyedir() =>
+        Assert.Equal(TimeSpan.FromSeconds(1),BolumSahipligi.VarsayilanAralik);
 
     [Fact]
     public async Task T7_iki_isci_ayni_bolumu_tutamaz_dengelenince_yariya_bolunur()

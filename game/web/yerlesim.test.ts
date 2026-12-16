@@ -1,12 +1,12 @@
-// Köy sahnesi yerleşimi (KAON-0036): çakışma yok, en küçük bina 64 px, görseller doğal genişliğin üstüne büyütülmez.
+// Köy sahnesi yerleşimi (KAON-0036): tam genişlik küme, 192/112 px bina, çakışma yok, görseller doğal genişliğin üstüne büyütülmez.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
-import { BINA_ENAZ, BINA_ENCOK, BOSLUK, KENAR, ETIKET_YUK, binaSiniri, kesisir, yerlesim } from "./yerlesim.ts";
+import { BINA_DAR, BINA_ENAZ, BINA_GENIS, BOSLUK, ETIKET_YUK, KENAR, kesisir, yerlesim } from "./yerlesim.ts";
 
-const render = (ad: string) => fileURLToPath(new URL(`./gorsel/render/${ad}`, import.meta.url));
+const render = (ad: string) => fileURLToPath(new URL(`./gorsel/render/bina/${ad}`, import.meta.url));
 
 // WebP başlığından piksel genişliği (VP8, VP8L, VP8X).
 function webpGenislik(dosya: string): number {
@@ -17,47 +17,62 @@ function webpGenislik(dosya: string): number {
   return b.readUInt16LE(26) & 0x3fff;
 }
 
-test("çakışma yok: 390 ve 1366 (ve 320, 600, 960) genişlikte gövde kutuları arası en az 4 px, etiket başka gövdeyle kesişmez", () => {
-  for (const gen of [320, 390, 600, 960, 1366]) {
-    const sahne = Math.min(gen - 2 * 16, 960); // sahne kutusu: yan boşluk 16, en çok 960
-    for (const dpr of [1, 2, 3]) {
-      const y = yerlesim(sahne, 9, binaSiniri(dpr));
-      assert.ok(BOSLUK >= 4);
-      for (let i = 0; i < 9; i++) {
-        const g = y.govde[i]!, e = y.etiket[i]!, kap = y.kap[i]!;
-        assert.ok(g.gen >= BINA_ENAZ && g.gen >= 64, `${gen}: bina ${g.gen} < 64`);
-        assert.ok(g.gen <= BINA_ENCOK);
-        assert.ok(kap.gen >= 44 && kap.yuk >= 44, "dokunma alanı");
-        assert.equal(e.yuk, ETIKET_YUK);
-        // sahne içinde, kenar payıyla
-        for (const k of [g, e, kap]) {
-          assert.ok(k.x >= 0 && k.x + k.gen <= y.gen, `${gen}: yatay taşma`);
-          assert.ok(k.y >= KENAR && k.y + k.yuk <= y.yuk - KENAR + 0, `${gen}: dikey taşma`);
-        }
-        for (let j = 0; j < 9; j++) {
-          if (i === j) continue;
-          assert.equal(kesisir(g, y.govde[j]!, 4), false, `${gen}/${dpr}: gövde ${i} ve ${j} kesişiyor ya da 4 px'ten yakın`);
-          assert.equal(kesisir(e, y.govde[j]!, 4), false, `${gen}/${dpr}: etiket ${i}, gövde ${j} ile kesişiyor`);
-          assert.equal(kesisir(e, y.etiket[j]!, 4), false, `${gen}/${dpr}: etiket ${i} ve ${j} kesişiyor`);
-        }
-        assert.equal(kesisir(g, e), false, "etiket kendi gövdesinin altında, üstüne binmez");
+test("çakışma yok: 320-1366 genişlikte gövde kutuları arası en az 4 px, etiket başka gövdeyle ve etiketle kesişmez, hepsi sahne içinde", () => {
+  for (const sahne of [320, 360, 390, 600, 900, 1002, 1366]) {
+    const y = yerlesim(sahne);
+    assert.ok(BOSLUK >= 4);
+    for (let i = 0; i < 9; i++) {
+      const g = y.govde[i]!, e = y.etiket[i]!, kap = y.kap[i]!;
+      assert.ok(g.gen >= BINA_ENAZ, `${sahne}: bina ${g.gen} < ${BINA_ENAZ}`);
+      assert.ok(kap.gen >= 44 && kap.yuk >= 44, "dokunma alanı");
+      assert.equal(e.yuk, ETIKET_YUK);
+      for (const k of [g, e, kap]) {
+        assert.ok(k.x >= 0 && k.x + k.gen <= y.gen, `${sahne}: yatay taşma`);
+        assert.ok(k.y >= KENAR && k.y + k.yuk <= y.yuk - KENAR, `${sahne}: dikey taşma`);
       }
+      for (let j = 0; j < 9; j++) {
+        if (i === j) continue;
+        assert.equal(kesisir(g, y.govde[j]!, 4), false, `${sahne}: gövde ${i} ve ${j} kesişiyor ya da 4 px'ten yakın`);
+        assert.equal(kesisir(e, y.govde[j]!, 4), false, `${sahne}: etiket ${i}, gövde ${j} ile kesişiyor`);
+        assert.equal(kesisir(e, y.etiket[j]!, 4), false, `${sahne}: etiket ${i} ve ${j} kesişiyor`);
+      }
+      assert.equal(kesisir(g, e), false, "etiket kendi gövdesinin altında, üstüne binmez");
     }
   }
 });
 
-test("bina genişliği: 320'de 64 px'ten küçük olmaz, ekran oranı 3'te 85 px'i aşmaz, 1366'da 112 px; dokuz bina 3x3", () => {
-  const dar = yerlesim(390 - 32, 9, binaSiniri(3));
-  const genis = yerlesim(960, 9, binaSiniri(1));
-  assert.ok(yerlesim(320 - 32, 9, binaSiniri(3)).bina >= 64);
-  assert.equal(dar.bina, 85); // 3 x 85 = 255 <= 256
-  assert.equal(genis.bina, 112);
-  assert.equal(new Set(dar.kap.map((k) => k.x)).size, 3);
-  assert.equal(new Set(dar.kap.map((k) => k.y)).size, 3);
-  assert.ok(genis.yuk <= 600, `geniş sahne yüksekliği ${genis.yuk}`);
+test("bina boyu: 1366'da 192, 390'da 112 px; panel açıkken (1002) hâlâ 192; sahne yüksekliği ölçüt içinde", () => {
+  const genis = yerlesim(1366), panelli = yerlesim(1002), dar = yerlesim(390);
+  assert.equal(genis.bina, BINA_GENIS);
+  assert.equal(panelli.bina, BINA_GENIS);
+  assert.equal(dar.bina, BINA_DAR);
+  assert.ok(genis.yuk >= 480 && genis.yuk <= 600, `geniş sahne ${genis.yuk}`); // 768'e üst bilgi (<=108) ile sığar
+  assert.ok(dar.yuk >= 420, `dar sahne ${dar.yuk}`);
+  assert.equal(new Set(genis.kap.map((k) => k.y)).size, 2, "geniş: iki sıra");
+  assert.equal(new Set(dar.kap.map((k) => k.y)).size, 3, "dar: üç sıra");
+  assert.ok(yerlesim(320).bina >= BINA_ENAZ);
 });
 
-test("keskinlik: srcset genişlikleri dosyaların gerçek genişliğidir; gösterim x ekran oranı en büyük dosyayı aşmaz", async () => {
+test("küme sahnenin ortasındadır; panel açık sahnede (daha dar) de ortalanır", () => {
+  for (const sahne of [390, 1002, 1366]) {
+    const y = yerlesim(sahne);
+    const sol = Math.min(...y.kap.map((k) => k.x)), sag = Math.max(...y.kap.map((k) => k.x + k.gen));
+    assert.ok(Math.abs(sol - (sahne - sag)) <= 2, `${sahne}: sol ${sol}, sağ boşluk ${sahne - sag}`);
+  }
+});
+
+test("yuva sırası: son iki konum (demirhane, saraçhane) kümenin dış kenarındaki arka köşelerdedir; ilk yedi ortada ve önde", () => {
+  for (const sahne of [390, 1366]) {
+    const y = yerlesim(sahne);
+    const ustSira = Math.min(...y.kap.map((k) => k.y));
+    const arka = y.kap.map((k, i) => (k.y === ustSira ? i : -1)).filter((i) => i >= 0);
+    assert.ok(arka.includes(7) && arka.includes(8), `${sahne}: 7. ve 8. yuva arka sırada değil`);
+    const arkaX = arka.map((i) => y.kap[i]!.x);
+    assert.ok([7, 8].every((i) => y.kap[i]!.x === Math.min(...arkaX) || y.kap[i]!.x === Math.max(...arkaX)), `${sahne}: 7. ve 8. yuva arka sıranın uçlarında değil`);
+  }
+});
+
+test("keskinlik: bina dosyaları tam 192 ve 384 px, manifest en=192; DPR 1-3'te doğal genişlik >= gösterim x DPR", async () => {
   const sunucu = await createServer({ root: fileURLToPath(new URL("..", import.meta.url)), configFile: false, appType: "custom", logLevel: "silent", server: { middlewareMode: true } });
   try {
     const r = (await sunucu.ssrLoadModule("/web/render.ts")) as typeof import("./render.ts");
@@ -67,32 +82,42 @@ test("keskinlik: srcset genişlikleri dosyaların gerçek genişliğidir; göste
         for (const s of [1, 2, 3]) {
           const b = r.binaRender(y, irk, s);
           assert.ok(b, `${y} ${irk} s${s} render yok`);
-          const kume = b.srcSetW.split(", ").map((p) => { const [u, w] = p.split(" ") as [string, string]; return { dosya: u.split("?")[0]!.split("/").pop()!, w: parseInt(w, 10) }; });
-          assert.equal(kume.length, 3, `${y}: -64, @1x, @2x üçü de olmalı`);
+          assert.equal(b.en, 192);
+          const kume = b.srcSet.split(", ").map((p) => { const [u, w] = p.split(" ") as [string, string]; return { dosya: u.split("?")[0]!.split("/").pop()!, w: parseInt(w, 10) }; });
+          assert.deepEqual(kume.map((k) => k.w), [192, 384]);
           for (const { dosya, w } of kume) assert.equal(webpGenislik(render(dosya)), w, `${dosya}: bildirilen ${w}w, gerçek ${webpGenislik(render(dosya))}`);
-          const enBuyuk = Math.max(...kume.map((k) => k.w));
-          assert.equal(enBuyuk, 256);
-          for (const dpr of [1, 1.5, 2, 3]) assert.ok(binaSiniri(dpr) * dpr <= enBuyuk || binaSiniri(dpr) === BINA_ENAZ, `dpr ${dpr}`);
+          // Tarayıcı sizes = gösterim px ve DPR'a göre en küçük yeterli dosyayı seçer; 384, 112x3 ve 192x2 için yeter, 192x3 için ölçüt dışıdır.
+          for (const [gosterim, dpr] of [[192, 1], [192, 2], [112, 1], [112, 2], [112, 3]] as const) {
+            const secilen = kume.find((k) => k.w >= gosterim * dpr);
+            assert.ok(secilen, `${y}: ${gosterim}px x DPR ${dpr} için yeterli dosya yok`);
+          }
           n++;
         }
       }
     }
     assert.equal(n, 54);
-    // İşçi figürü 18 px gösterilir; @1x doğal genişliği bunu karşılar.
     for (const irk of ["dugumlu", "yamali"] as const) {
       const i = r.isciRender(irk)!;
-      assert.ok(webpGenislik(render(i.src.split("?")[0]!.split("/").pop()!)) >= 18, "işçi @1x en az 18 px");
+      assert.ok(webpGenislik(fileURLToPath(new URL(`./gorsel/render/${i.src.split("?")[0]!.split("/").pop()!}`, import.meta.url))) >= 18, "işçi @1x en az 18 px");
     }
-    // Sahnede SVG yok: render'ı olmayan bina listesi boş olmalı (kural 7).
-    const eksik = ["depo", "ambar", "ev", "demirhane", "sarachane", "tarla", "orman", "ocak", "agil"].filter((y) => !r.binaRender(y, "yamali", 1) || !r.binaRender(y, "dugumlu", 1));
-    assert.deepEqual(eksik, []);
+    assert.equal(r.binaRender("yok", "yamali", 1), null);
   } finally { await sunucu.close(); }
 });
 
-test("KoySahne kaynağında kaldırılan öğeler yok (docs 4. bölüm)", () => {
+test("KoySahne kaynağında eski etiket ve rozet işaretlemesi yok; yerine BinaEtiketi ve seçim halkası kullanılır", () => {
   const kaynak = readFileSync(fileURLToPath(new URL("./KoySahne.tsx", import.meta.url)), "utf8");
-  for (const yasak of ["doluluk-rozet", "className=\"rozet", "className=\"karo", "sahne-zemin", "binaSvg", "isci-sayi", "yuva-yazi", "dangerouslySetInnerHTML", "?raw", "×{sayi"]) {
+  for (const yasak of ["doluluk-rozet", "className=\"rozet", "className=\"etiket\"", "etiket-ad", "etiket-durum", "yapim-cubuk", "className=\"karo", "sahne-zemin", "binaSvg", "isci-sayi", "yuva-yazi", "dangerouslySetInnerHTML", "?raw", "×{sayi", "binaSiniri"]) {
     assert.ok(!kaynak.includes(yasak), `KoySahne.tsx içinde ${yasak} kalmış`);
   }
+  assert.match(kaynak, /<BinaEtiketi /);
+  assert.match(kaynak, /secim-halkasi/);
   assert.match(kaynak, /ISCI_ENCOK = 3/);
+});
+
+test("Akis kaynağında geliştirici bağlantısı ve eski şerit yok; UstBilgi kullanılır", () => {
+  const kaynak = readFileSync(fileURLToPath(new URL("./Akis.tsx", import.meta.url)), "utf8");
+  for (const yasak of ["sanat-baglanti", "karsilastirma", "serit-tablo", "hedef-kutu", "hiz-satir", "className=\"zaman\""]) {
+    assert.ok(!kaynak.includes(yasak), `Akis.tsx içinde ${yasak} kalmış`);
+  }
+  assert.match(kaynak, /<UstBilgi/);
 });

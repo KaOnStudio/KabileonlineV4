@@ -5,6 +5,9 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
+  max-width: none; /* global main kuralını (72rem, kenar boşluğu) bu ekranda ezer: görsel tam genişlik */
+  margin: 0;
+  padding: 0;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -131,6 +134,13 @@
   margin: 0;
   accent-color: var(--ui-eylem);
 }
+/* Satırın tamamı tıklanır (>=44 px); küçük kutu yalnız görünüş. */
+.giris__goster span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
 
 /* ---- Düğmeler ---- */
 .giris__ana,
@@ -157,7 +167,9 @@
   box-shadow: none;
 }
 .giris__ana[aria-disabled="true"] {
+  color: var(--ui-eylem-ustu); /* global button[aria-disabled] rengini ezer: bekle zemininde ~8:1 */
   background: var(--ui-eylem-bekle);
+  border: var(--ui-cizgi-kalin) solid var(--ui-cizgi);
   cursor: progress;
   box-shadow: none;
   transform: none;
@@ -191,8 +203,12 @@
   text-underline-offset: 3px;
 }
 .giris__baglanti[aria-disabled="true"] {
+  /* Dört durumda aynı görünüm; yalnız tıklama kapanır. Global button[aria-disabled] biçimini ezer. */
   pointer-events: none;
-  color: var(--ui-metal);
+  color: var(--ui-eylem);
+  background: none;
+  border: 0;
+  cursor: default;
 }
 
 /* ---- Sunucu hatası: formun üstünde, hata yazıyla ---- */
@@ -244,7 +260,7 @@
   .giris__resim::after {
     inset: 0;
     height: auto;
-    background: linear-gradient(to right, rgb(var(--ui-kagit-rgb) / 0.95) 0, rgb(var(--ui-kagit-rgb) / 0.92) 560px, rgb(var(--ui-kagit-rgb) / 0) 760px);
+    background: linear-gradient(to right, rgb(var(--ui-kagit-rgb)) 0, rgb(var(--ui-kagit-rgb)) 520px, rgb(var(--ui-kagit-rgb) / 0) 680px);
   }
   .giris__baslik,
   .giris__form,

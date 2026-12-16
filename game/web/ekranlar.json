@@ -5,6 +5,8 @@
     { "ad": "giris-alan-hatasi", "adres": "/?ekran=giris&durum=hata", "aciklama": "Alan hatası: ad alınmış, ad alanı dolu, odak ad alanında" },
     { "ad": "giris-yukleniyor", "adres": "/?ekran=giris&durum=yukleniyor", "aciklama": "Düğme 'Giriliyor…', form kilitli" },
     { "ad": "giris-sunucu-hatasi", "adres": "/?ekran=giris&durum=sunucu-hata", "aciklama": "Formun üstünde uyarı kutusu ve Yeniden dene" },
-    { "ad": "koy", "adres": "/?ekran=koy", "aciklama": "Köy ekranı, örnek köy (halk seçimi atlanır)" }
+    { "ad": "koy", "adres": "/?ekran=koy", "aciklama": "Köy ekranı, örnek köy (halk seçimi atlanır)" },
+    { "ad": "koy-yukleniyor", "adres": "/?ekran=koy&durum=yukleniyor", "aciklama": "Köy yükleniyor: sunucuya gitmez, 'Yükleniyor' durumunda kalır" },
+    { "ad": "koy-baglanti-yok", "adres": "/?ekran=koy&durum=baglanti-yok", "aciklama": "Köy, bağlantı yok: uyarı ve Yeniden dene; sunucuya gitmez" }
   ]
 }

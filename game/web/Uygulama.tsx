@@ -1,7 +1,7 @@
 // Uygulama kabuğu (KAON-0036): oturum yoksa Giris, sonra Akis (halk seçimi ve köy).
 import { useEffect, useRef, useState } from "react";
 import { Akis } from "./Akis.tsx";
-import { ekranCoz, girisDogrula, ORNEK_HATA, oturumVarMi, oturumYaz } from "./girisSaf.ts";
+import { ekranCoz, girisDogrula, ORNEK_HATA, oturumSil, oturumVarMi, oturumYaz } from "./girisSaf.ts";
 import { t } from "./metin.ts";
 import { Giris, type GirisAlanHatasi, type GirisKip } from "./ui/Giris.tsx";
 
@@ -30,8 +30,10 @@ export function Uygulama() {
     if (ornekAd && a && a.value === "") a.value = "Ayşe";
   }, [ornekAd]);
 
-  if (ekran.tur === "koy-ornek") return <Akis ornekKoy />;
-  if (oturum) return <Akis />;
+  // [Hesap] için şimdilik: prototip oturumunu kapatıp girişe döner (tam sayfa yükleme; adres temizlenir).
+  const hesap = () => { try { oturumSil(localStorage); } catch { /* depolama kapalı */ } location.assign(location.pathname); };
+  if (ekran.tur === "koy-ornek") return <Akis ornekKoy durum={ekran.durum} onHesap={hesap} />;
+  if (oturum) return <Akis onHesap={hesap} />;
 
   const gonder = async (ad: string, parola: string) => {
     if (kilit.current) return;

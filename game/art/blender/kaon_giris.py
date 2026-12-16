@@ -57,49 +57,19 @@ def demirhane(M):
     shift_new(b, (1.0, -1.0, K.KZ))     # kaon_render.py'deki recenter ile aynı kaydırma
     K.kaide(M, 7.4, 7.0, (1.8, -0.8))
 
-def yol(M):
-    # x = 4.5 boyunca hafif dalgalı toprak yol; kapıya ve sol alt köşeye uzanır
-    for k, y in enumerate(np.arange(-22.0, 25.0, 1.9)):
-        x = 4.5 + 0.35 * math.sin(k * 0.8)
-        K.A('yol', K.bm_rrect(1.6 + 0.25 * math.sin(k * 1.7), 2.6, 0.04, 0.3), M['dirt'], (x, y, 0.015 + 0.002 * k),
-            (0, 0, 0.12 * math.sin(k * 0.8)), bevel=0.01)
-    for k in range(34):
-        y = RNG.uniform(-21, 24); x = 4.5 + RNG.uniform(-0.75, 0.75)
-        s = RNG.uniform(0.05, 0.1)
-        K.A('çakıl', K.bm_sphere(s * 1.4, s, s * 0.6, u=8, v=6), M['stone'], (x, y, 0.04), (0, 0, RNG.uniform(0, 3)), smooth=True)
-
-def kaya(M, x, y, s, rot=0.0):
-    K.A('kaya', K.bm_sphere(s * 1.1, s * 0.95, s * 0.75, u=18, v=12), M['stone'], (x, y, s * 0.4), (0, 0, rot), smooth=True)
-
 def meadow(M):
-    """Çayır: iki ton yama, tutam ve çiçek. Sol yarı seyrek (sakin alan), köy çevresi dolu."""
-    pa = K.proc('çayır_a', K.hexc('#729158'), 'plain', 0.45, var=0.10, rough=0.95, bump=0.0)
-    pb = K.proc('çayır_b', K.hexc('#67864d'), 'plain', 0.45, var=0.10, rough=0.95, bump=0.0)
-    for i in range(40):
-        x, y = RNG.uniform(-30, 42), RNG.uniform(-30, 42)
-        r = RNG.uniform(1.2, 3.2)
-        if (x + y) / SQ2 < 6.0:        # sol yarı: yama yok, sakin zemin
-            continue
-        K.A('yama', K.bm_sphere(r * 1.3, r, 0.07, u=16, v=6), pa if i % 2 else pb, (x, y, 0.0), (0, 0, RNG.uniform(0, 3)), smooth=True)
+    """Çayır: tutam ve çiçek (yama yok; ton değişimi zemin malzemesinde). Sol yarı seyrek (sakin alan), köy çevresi dolu."""
     busy = [slot(i, j) for i, j in USED]
-    def free(x, y):
-        if abs(x - 4.5) < 1.5:
-            return False
-        return all(abs(x - bx) > 4.3 or abs(y - by) > 4.3 for bx, by in busy)
-    n = 0
-    while n < 420:
-        x, y = RNG.uniform(-28, 44), RNG.uniform(-28, 44)
+    def ok(x, y):
         u, v = (x + y) / SQ2, (y - x) / SQ2
-        if u < -23 or u > 31 or abs(v) > 20 or not free(x, y):
-            continue
+        if u < -23 or u > 31 or abs(v) > 20 or abs(x - 4.5) < 1.5:
+            return None
+        if not all(abs(x - bx) > 4.3 or abs(y - by) > 4.3 for bx, by in busy):
+            return None
         if u < 4.0 and RNG.random() > 0.22:      # sol yarı sakin
-            continue
-        h = RNG.uniform(0.22, 0.42)
-        K.A('tutam', K.bm_cyl(0.07, h, 5, r2=0.0), M['leaf'], (x, y, h / 2), (RNG.uniform(-.25, .25), RNG.uniform(-.25, .25), 0), smooth=True)
-        if RNG.random() < 0.18 and u > 4.0:
-            c = (M['vurgu'], M['blush'], M['white'])[RNG.randrange(3)]
-            K.A('çiçek', K.bm_sphere(0.07, 0.07, 0.06, u=8, v=6), c, (x + 0.12, y, h + 0.04), smooth=True)
-        n += 1
+            return None
+        return u > 4.0
+    K.tutamlar(M, RNG, 420, lambda: (RNG.uniform(-28, 44), RNG.uniform(-28, 44)), ok)
 
 # yuvalar: (i, j) -> x = 9i, y = 9j. Yüksek yapılar iç yuvalarda, düz alanlar kenarda.
 USED = [(0, 0), (1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (2, 0), (0, 2), (2, 2)]
@@ -110,9 +80,8 @@ BINALAR = {
 def kur():
     sc, co = K.setup(K.OPT['samples'], (64, 64))
     M = K.make_mats(HALK)
-    gm = K.proc('çayır', K.hexc('#6d8a4e'), 'plain', 3.0, var=0.2, rough=0.95, bump=0.55)
-    K.A('zemin', K.bm_box(170, 170, 0.2), gm, (0, 0, -0.1))
-    yol(M)
+    K.A('zemin', K.bm_box(170, 170, 0.2), K.cim_mat(), (0, 0, -0.1))
+    K.yol(M, [(4.5 + 0.35 * math.sin(k * 0.8), y) for k, y in enumerate(np.arange(-22.0, 25.0, 1.9))], RNG)
     X = slot
     place(lambda: demirhane(M), X(1, 1)[0] - 1.8, X(1, 1)[1] + 0.8)
     place(lambda: K.build_bina(M, HALK, 2, 'depo'), *X(1, 0))
@@ -134,7 +103,7 @@ def kur():
     K.crate(M, (3.7, -10.9, 0), 0.5, 0.9)
     K.sack(M, (5.8, 6.6, 0), 0.4, 1.1)
     for (x, y, s, r) in ((-6.5, 4.0, 0.9, 0.3), (7.0, -10.5, 0.7, 1.0), (21.0, -3.6, 0.8, 2.0), (-2.5, 13.5, 0.6, 0.4)):
-        kaya(M, x, y, s, r)
+        K.kaya(M, x, y, s, r)
     for i, (x, y, s) in enumerate(((19, 24, 1.2), (12, 24.5, 1.1), (25, 16, 1.15), (-5, 22, 1.15), (6, 13.5, 0.95), (23.8, 2.4, 1.05),
                                    (14, 31, 1.2), (24.5, 23.5, 1.25), (31, 9, 1.1))):
         K.tree(M, HALK, (x, y, 0), s, 0.7 * i)

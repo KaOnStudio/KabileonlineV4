@@ -8,11 +8,14 @@ import { evGorunum, gunlukHiz, yapiBedeli, yapimKalan, yuvaSeviye, yuvaYapimda, 
 import { adi, t } from "./metin.ts";
 import "./izometrik.css";
 import { binaRender, isciRender } from "./render.ts";
-import { binaSiniri, yerlesim } from "./yerlesim.ts";
+import { BinaEtiketi, type BinaDurumu } from "./ui/BinaEtiketi.tsx";
+import { yerlesim } from "./yerlesim.ts";
 
 const SAYAC_MS = 750;
 const URETEN: Partial<Record<Yuva, Kaynak>> = { orman: "odun", ocak: "demir", agil: "deri", tarla: "yiyecek" };
 const ISCI_ENCOK = 3;
+// Kümedeki konum sırası, merkezden dışa: köyün ilk kurulu yedi yapısı ortayı ve önü doldurur, geç açılan tezgâhlar dış kenarda kalır.
+const KUME_SIRASI: readonly Yuva[] = ["ev", "depo", "ambar", "ocak", "tarla", "orman", "agil", "demirhane", "sarachane"];
 const ISCI_PX = 18;
 type Is = "yapi" | "orman" | "ocak" | "agil" | "demirhane" | "sarachane";
 
@@ -73,17 +76,16 @@ export function KoySahne(p: Props) {
   // Sahne genişliği ölçülür; yerleşim piksel cinsinden saf işlevden gelir (yerlesim.ts). Zoom ve yön değişimi de ResizeObserver'dan geçer.
   const sahneEl = useRef<HTMLDivElement>(null);
   const [sahneGen, setSahneGen] = useState(360);
-  const [dpr, setDpr] = useState(1);
   useLayoutEffect(() => {
     const e = sahneEl.current;
     if (!e) return;
-    const ol = () => { setSahneGen(Math.floor(e.clientWidth) || 360); setDpr(window.devicePixelRatio || 1); };
+    const ol = () => setSahneGen(Math.floor(e.clientWidth) || 360);
     ol();
     const ro = new ResizeObserver(ol);
     ro.observe(e);
     return () => ro.disconnect();
   }, []);
-  const yer = yerlesim(sahneGen, YUVALAR.length, binaSiniri(dpr));
+  const yer = yerlesim(sahneGen, YUVALAR.length);
 
   // Sahnede yalnız kurulmuş ya da yapımda olan bina durur; kalanlar "Kurulabilir" satırındadır.
   const kurulu = (y: Yuva) => yuvaSeviye(k, y) > 0 || yuvaYapimda(k, y);
@@ -96,6 +98,8 @@ export function KoySahne(p: Props) {
     const harita: Record<string, number> = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: gorunen.length - 1 };
     if (e.key in harita) { e.preventDefault(); git(harita[e.key] as number); }
   };
+  // Dar ekranda panel alttan açılır; seçilen bina panelin üstünde kalsın diye sahne kayar (kaydırma payı koy.css'te).
+  useEffect(() => { if (secili) slot.current[secili]?.scrollIntoView?.({ block: "nearest", inline: "nearest" }); }, [secili]);
   const kapat = () => { const y = secili; sec(null); if (y) slot.current[y]?.focus(); };
 
   const yuvaAdi = (y: Yuva): string => {
@@ -120,7 +124,7 @@ export function KoySahne(p: Props) {
           style={{ height: yer.yuk }}
         >
           {gorunen.map((y, i) => {
-            const n = YUVALAR.indexOf(y);
+            const n = KUME_SIRASI.indexOf(y);
             const kap = yer.kap[n] as ReturnType<typeof yerlesim>["kap"][number];
             const gv = yer.govde[n] as typeof kap;
             const s = yuvaSeviye(k, y);
@@ -131,7 +135,9 @@ export function KoySahne(p: Props) {
             const r = binaRender(y, k.irk, Math.max(1, gorSeviye));
             const isci = isciRender(k.irk);
             const duruyor = s > 0 && URETEN[y] !== undefined && kaynaklar[URETEN[y] as Kaynak].duruyor;
-            const durum = ilk && kalan ? (kalan.tur === "sure" ? t("sahne.rozet_sn", { sn: kalan.sn }) : kalanMetni(kalan)) : duruyor ? t("sahne.etiket_duruyor") : "";
+            const durum: BinaDurumu | undefined = ilk && kalan
+              ? { tur: "yapim", kalanMetin: kalan.tur === "sure" ? t("sahne.rozet_sn", { sn: kalan.sn }) : kalanMetni(kalan), oran: ilerleme }
+              : duruyor ? { tur: "duruyor" } : undefined;
             return (
               <button
                 key={y} type="button" ref={(e) => { slot.current[y] = e; }}
@@ -141,20 +147,21 @@ export function KoySahne(p: Props) {
                 style={{ left: kap.x, top: kap.y, width: kap.gen, height: kap.yuk }}
                 onFocus={() => setAktif(y)} onKeyDown={(e) => tus(e, i)} onClick={() => sec(y)}
               >
-                <span className="bina-yer" aria-hidden="true" style={{ left: gv.x - kap.x, top: 0, width: gv.gen, height: gv.yuk }}>
-                  {r && <img src={r.src} srcSet={r.srcSetW} sizes={`${gv.gen}px`} alt="" draggable={false} />}
-                  {sayi > 0 && isci && (
-                    <span className="isciler">
-                      {Array.from({ length: Math.min(sayi, ISCI_ENCOK) }, (_, j) => (
-                        <span key={j} className="isci-yer"><img src={isci.src} srcSet={isci.srcSet} width={ISCI_PX} alt="" draggable={false} /></span>
-                      ))}
-                    </span>
-                  )}
+                <span className="bina-yer" aria-hidden="true" style={{ height: gv.yuk }}>
+                  <span className="bina-kab">
+                    {r && <img src={r.src} srcSet={r.srcSet} sizes={`${gv.gen}px`} width={r.en} height={r.boy} alt="" draggable={false} />}
+                    {secili === y && <span className="secim-halkasi" aria-hidden="true" />}
+                    {sayi > 0 && isci && (
+                      <span className="isciler">
+                        {Array.from({ length: Math.min(sayi, ISCI_ENCOK) }, (_, j) => (
+                          <span key={j} className="isci-yer"><img src={isci.src} srcSet={isci.srcSet} width={ISCI_PX} alt="" draggable={false} /></span>
+                        ))}
+                      </span>
+                    )}
+                  </span>
                 </span>
-                <span className="etiket" aria-hidden="true" style={{ top: gv.yuk, height: yer.etiket[n]?.yuk }}>
-                  <span className="etiket-ad">{adi(y)} {s > 0 ? s : ""}</span>
-                  <span className="etiket-durum">{durum}</span>
-                  {yapimda && ilk && kalan?.tur === "sure" && <span className="yapim-cubuk" style={{ ["--oran" as string]: ilerleme }} />}
+                <span className="etiket-yer" aria-hidden="true" style={{ top: gv.yuk }}>
+                  <BinaEtiketi ad={adi(y)} seviye={Math.max(1, gorSeviye)} durum={durum} secili={secili === y} />
                 </span>
               </button>
             );

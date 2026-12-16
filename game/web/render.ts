@@ -41,7 +41,20 @@ export function renderBul(ad: string, anahtar = ad): RenderKaynak | null {
   return { src: x1, srcSet: x2 ? `${x1} 1x, ${x2} 2x` : x1, srcSetW: kume, tabanX: px / g, tabanY: py / y, gen: g / BIRIM_PX, yuk: y / BIRIM_PX };
 }
 
-export const binaRender = (bina: string, irk: Irk, seviye: number): RenderKaynak | null =>
-  renderBul(`${bina}-${halkDosya(irk)}-s${Math.min(3, Math.max(1, seviye))}`);
+// Bina görselleri (KAON-0036): bina/<bina>-<halk>-s<k>-192.webp ve -384.webp; genişlikleri tam 192 ve 384'tür.
+// Boyut ve taban manifestin "bina" anahtarından gelir (192 genişlikte piksel). Gösterim 192 ya da 112 px; srcset 192w/384w tarayıcıya seçtirilir.
+export type BinaKaynak = { src: string; srcSet: string; en: number; boy: number; taban: number };
+type BinaGirdi = { en: number; boy: number; taban: number };
+const binaUrl = import.meta.glob("./gorsel/render/bina/*-{192,384}.webp", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const binaManifest = (Object.values(manifestHam)[0] as unknown as { bina?: Record<string, BinaGirdi> } | undefined)?.bina ?? {};
+
+export function binaRender(bina: string, irk: Irk, seviye: number): BinaKaynak | null {
+  const ad = `${bina}-${halkDosya(irk)}-s${Math.min(3, Math.max(1, seviye))}`;
+  const k192 = binaUrl[`./gorsel/render/bina/${ad}-192.webp`];
+  const k384 = binaUrl[`./gorsel/render/bina/${ad}-384.webp`];
+  const m = binaManifest[ad];
+  if (!k192 || !k384 || !m) return null;
+  return { src: k192, srcSet: `${k192} 192w, ${k384} 384w`, en: m.en, boy: m.boy, taban: m.taban };
+}
 export const isciRender = (irk: Irk): RenderKaynak | null => renderBul(`isci-${halkDosya(irk)}`);
 export const zeminRender = (): RenderKaynak | null => renderBul("zemin-cimen");

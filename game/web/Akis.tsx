@@ -5,6 +5,7 @@ import type { AkisPlan, AkisYapi } from "../server/akis/akis.ts";
 import type { AkisYaniti } from "../server/api.ts";
 import type { Parca } from "../server/kural/kural.ts";
 import { bekleyenIs, bitenler, birlikSecimi, gunlukHiz, kabukHalk, KAYNAKLAR, sonrakiHedef, tahminEt, type Yuva } from "./akisSaf.ts";
+import type { KoyDurum } from "./girisSaf.ts";
 import { HalkSecimi } from "./HalkSecimi.tsx";
 import {
   akisBirlikKur, akisGetir, akisHizYaz, akisIrkSec, akisPlanKaydet, akisYapiEkle, hataCoz, hataMetni, useKilit, type Hata,
@@ -12,16 +13,18 @@ import {
 import { KoySahne, type Eylem } from "./KoySahne.tsx";
 import { adi, t } from "./metin.ts";
 import { Duyuru, EkranBasligi } from "./Ortak.tsx";
+import { UstBilgi } from "./ui/UstBilgi.tsx";
 import simgeHam from "./gorsel/simge/simge-kaynak.svg?raw";
 
 const DAKIKA_MS = 60_000;
 const DUYURU_MS = 6000;
 
 // ornekKoy: prototip deneme kipi (`?ekran=koy`); köy yoksa örnek köy (Düğümlü) kurulur, halk seçimi atlanır.
-export function Akis({ ornekKoy = false }: { ornekKoy?: boolean } = {}) {
+// durum: görüntü aracı için (`?ekran=koy&durum=yukleniyor|baglanti-yok`); sunucuya hiç gitmeden o durumu gösterir.
+export function Akis({ ornekKoy = false, durum, onHesap }: { ornekKoy?: boolean; durum?: KoyDurum; onHesap?: () => void } = {}) {
   const [y, setY] = useState<AkisYaniti | null>(null);
   const [simdi, setSimdi] = useState(() => Date.now());
-  const [hata, setHata] = useState<Hata | null>(null);
+  const [hata, setHata] = useState<Hata | null>(durum === "baglanti-yok" ? { ag: true } : null);
   const [bekleyen, setBekleyen] = useState<(() => Promise<AkisYaniti>) | null>(null);
   const [duyuru, setDuyuru] = useState("");
   const [secili, setSecili] = useState<Yuva | null>(null);
@@ -37,13 +40,13 @@ export function Akis({ ornekKoy = false }: { ornekKoy?: boolean } = {}) {
   }, []);
 
   const yenile = useCallback(async () => {
-    if (okuyor.current) return;
+    if (okuyor.current || durum) return;
     okuyor.current = true;
     try {
       const yn = await akisGetir();
       uygula(ornekKoy && yn.deneme && !yn.kurulu ? await akisIrkSec("dugumlu") : yn);
     } catch (e) { setHata(hataCoz(e)); } finally { okuyor.current = false; }
-  }, [uygula, ornekKoy]);
+  }, [uygula, ornekKoy, durum]);
 
   useEffect(() => {
     void yenile();
@@ -133,8 +136,7 @@ export function Akis({ ornekKoy = false }: { ornekKoy?: boolean } = {}) {
   const hedef = sonrakiHedef(k, kural);
   // Oyun saati: köyün adımı (oyun saniyesi) ve kuralın gün uzunluğu (G) sunucudan gelir; yalnız gösterim için bölünür.
   const gunNo = Math.floor(k.adim / kural.G) + 1;
-  const gunOrani = (k.adim % kural.G) / kural.G;
-  const saat = Math.floor(gunOrani * 24);
+  const saat = Math.floor(((k.adim % kural.G) / kural.G) * 24);
 
   const kayitPlan = (plan: AkisPlan) => { if (!mesgul) { const kimlik = crypto.randomUUID(); gonder(() => akisPlanKaydet(plan, kimlik)); } };
   const eylem: Eylem = {
@@ -151,73 +153,23 @@ export function Akis({ ornekKoy = false }: { ornekKoy?: boolean } = {}) {
     birlikKur: () => { if (!mesgul) { const kimlik = crypto.randomUUID(); const secim = birlikSecimi(k, kural); gonder(() => akisBirlikKur(secim, kimlik)); } },
   };
 
-  const hizYaz = (m: (typeof KAYNAKLAR)[number]) => {
-    if (kaynaklar[m].duruyor) return t("sahne.duruyor");
-    const g = gun[m];
-    return g >= 0 ? t("sahne.gunde_art", { n: g }) : t("sahne.gunde_eksi", { n: -g });
-  };
-
   return (
     <main data-halk={kabukHalk(k)} className="koy">
       <div className="sprite" aria-hidden="true" dangerouslySetInnerHTML={{ __html: simgeHam }} />
-      <EkranBasligi metin={t("akis.baslik")} ek={y.hiz === 0 ? t("sahne.duraklatildi") : undefined} />
+      <UstBilgi
+        kaynaklar={KAYNAKLAR.map((m) => ({
+          anahtar: m, ad: adi(m), miktar: kaynaklar[m].ekran, kapasite: kaynaklar[m].kapasite,
+          gunluk: kaynaklar[m].duruyor ? 0 : Math.round(gun[m] * 10) / 10, // sunucunun verdiği hız; yalnız gösterim için yuvarlanır
+        }))}
+        gunMetni={t("sahne.zaman_gun", { gun: gunNo, saat: String(saat).padStart(2, "0") })}
+        hiz={y.hiz}
+        hizlar={y.deneme ? kural.hizlar : [y.hiz]} // hız uçları yalnız deneme kipinde var
+        onHiz={(h) => { if (y.deneme && !mesgul && y.hiz !== h) gonder(() => akisHizYaz(h)); }}
+        onHesap={onHesap ?? (() => undefined)}
+        hedef={hedef ? { metin: t("sahne.hedef", { n: hedef.n, metin: t(`sahne.hedef_${hedef.n}` as "sahne.hedef_1") }), onGoster: () => setSecili(hedef.yuva) } : undefined}
+      />
       {bildirim}
-
-      <section aria-labelledby="akis-kaynaklar">
-        <h2 id="akis-kaynaklar" className="sr-only">{t("akis.kaynaklar")}</h2>
-        <div className="serit-tablo" role="table" aria-label={t("sahne.tablo_ad")}>
-          <div role="rowgroup" className="serit-govde">
-            {KAYNAKLAR.map((m) => {
-              const d = kaynaklar[m];
-              return (
-                <div role="row" key={m} className="serit-satir">
-                  <span role="rowheader" className="serit-ad">
-                    <svg className="kaynak-simge" aria-hidden="true"><use href={`#k-${m}`} /></svg> {adi(m)}
-                  </span>
-                  <span role="cell" className="sayi">{t("akis.kapasite", { ekran: d.ekran, kapasite: d.kapasite })}</span>
-                  <span role="cell" className="serit-hiz">
-                    {d.dolu && <strong>{t("genel.dolu")}, </strong>}{hizYaz(m)}
-                  </span>
-                  <div className="doluluk" role="meter" aria-label={adi(m)} aria-valuemin={0} aria-valuemax={d.kapasite} aria-valuenow={d.ekran}
-                    data-dolu={String(d.dolu)} style={{ ["--oran" as string]: d.kapasite ? d.ekran / d.kapasite : 0 }} />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <div className="zaman" role="group" aria-label={t("sahne.zaman_ad")} data-gece={String(saat < 6 || saat >= 20)}>
-        <span className="zaman-simge" aria-hidden="true">{saat < 6 || saat >= 20 ? "☾" : "☀"}</span>
-        <span>{t("sahne.zaman_gun", { gun: gunNo, saat: String(saat).padStart(2, "0") })}</span>
-        <span className="zaman-cubuk" aria-hidden="true" style={{ ["--oran" as string]: gunOrani }} />
-      </div>
-
-      {y.deneme && (
-        <div role="group" aria-label={t("sahne.deneme")} className="hiz-satir">
-          {kural.hizlar.map((h) => (
-            <button
-              key={h} type="button" aria-pressed={y.hiz === h} className={y.hiz === h ? "birincil" : undefined}
-              aria-disabled={mesgul} onClick={() => { if (!mesgul && y.hiz !== h) gonder(() => akisHizYaz(h)); }}
-            >
-              {y.hiz === h && <span aria-hidden="true">● </span>}
-              {h === 0 ? t("akis.hiz_duraklat") : t("akis.hiz_kat", { hiz: h })}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="hedef-kutu">
-        {hedef ? (
-          <>
-            <span>{t("sahne.hedef", { n: hedef.n, metin: t(`sahne.hedef_${hedef.n}` as "sahne.hedef_1") })}</span>
-            <button type="button" onClick={() => setSecili(hedef.yuva)}>{t("sahne.goster")}</button>
-          </>
-        ) : <span className="tamam">{t("sahne.hedef_bitti")}</span>}
-      </div>
-
       <KoySahne k={k} kaynaklar={kaynaklar} kural={kural} hiz={y.hiz} mesgul={mesgul} secili={secili} sec={setSecili} eylem={eylem} />
-      <p className="sanat-baglanti"><a href="gorsel/ornek/karsilastirma.html">{t("sahne.karsilastirma")}</a></p>
     </main>
   );
 }

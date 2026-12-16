@@ -581,6 +581,874 @@
   "tarih": "2026-12-16",
   "tohum": 7
  },
+ "bina": {
+  "agil-duglumu-s1": {
+   "boy": 141,
+   "en": 192,
+   "taban": 93
+  },
+  "agil-duglumu-s2": {
+   "boy": 135,
+   "en": 192,
+   "taban": 87
+  },
+  "agil-duglumu-s3": {
+   "boy": 130,
+   "en": 192,
+   "taban": 82
+  },
+  "agil-yamali-s1": {
+   "boy": 150,
+   "en": 192,
+   "taban": 103
+  },
+  "agil-yamali-s2": {
+   "boy": 143,
+   "en": 192,
+   "taban": 95
+  },
+  "agil-yamali-s3": {
+   "boy": 137,
+   "en": 192,
+   "taban": 89
+  },
+  "ambar-duglumu-s1": {
+   "boy": 186,
+   "en": 192,
+   "taban": 135
+  },
+  "ambar-duglumu-s2": {
+   "boy": 180,
+   "en": 192,
+   "taban": 129
+  },
+  "ambar-duglumu-s3": {
+   "boy": 165,
+   "en": 192,
+   "taban": 109
+  },
+  "ambar-yamali-s1": {
+   "boy": 209,
+   "en": 192,
+   "taban": 158
+  },
+  "ambar-yamali-s2": {
+   "boy": 202,
+   "en": 192,
+   "taban": 151
+  },
+  "ambar-yamali-s3": {
+   "boy": 184,
+   "en": 192,
+   "taban": 128
+  },
+  "demirhane-duglumu-s1": {
+   "boy": 168,
+   "en": 192,
+   "taban": 105
+  },
+  "demirhane-duglumu-s2": {
+   "boy": 168,
+   "en": 192,
+   "taban": 105
+  },
+  "demirhane-duglumu-s3": {
+   "boy": 238,
+   "en": 192,
+   "taban": 175
+  },
+  "demirhane-yamali-s1": {
+   "boy": 180,
+   "en": 192,
+   "taban": 117
+  },
+  "demirhane-yamali-s2": {
+   "boy": 178,
+   "en": 192,
+   "taban": 116
+  },
+  "demirhane-yamali-s3": {
+   "boy": 236,
+   "en": 192,
+   "taban": 174
+  },
+  "depo-duglumu-s1": {
+   "boy": 126,
+   "en": 192,
+   "taban": 80
+  },
+  "depo-duglumu-s2": {
+   "boy": 121,
+   "en": 192,
+   "taban": 70
+  },
+  "depo-duglumu-s3": {
+   "boy": 131,
+   "en": 192,
+   "taban": 80
+  },
+  "depo-yamali-s1": {
+   "boy": 133,
+   "en": 192,
+   "taban": 87
+  },
+  "depo-yamali-s2": {
+   "boy": 125,
+   "en": 192,
+   "taban": 74
+  },
+  "depo-yamali-s3": {
+   "boy": 139,
+   "en": 192,
+   "taban": 88
+  },
+  "ev-duglumu-s1": {
+   "boy": 183,
+   "en": 192,
+   "taban": 137
+  },
+  "ev-duglumu-s2": {
+   "boy": 183,
+   "en": 192,
+   "taban": 137
+  },
+  "ev-duglumu-s3": {
+   "boy": 196,
+   "en": 192,
+   "taban": 150
+  },
+  "ev-yamali-s1": {
+   "boy": 184,
+   "en": 192,
+   "taban": 137
+  },
+  "ev-yamali-s2": {
+   "boy": 185,
+   "en": 192,
+   "taban": 137
+  },
+  "ev-yamali-s3": {
+   "boy": 200,
+   "en": 192,
+   "taban": 150
+  },
+  "ocak-duglumu-s1": {
+   "boy": 100,
+   "en": 192,
+   "taban": 52
+  },
+  "ocak-duglumu-s2": {
+   "boy": 100,
+   "en": 192,
+   "taban": 52
+  },
+  "ocak-duglumu-s3": {
+   "boy": 102,
+   "en": 192,
+   "taban": 54
+  },
+  "ocak-yamali-s1": {
+   "boy": 100,
+   "en": 192,
+   "taban": 52
+  },
+  "ocak-yamali-s2": {
+   "boy": 100,
+   "en": 192,
+   "taban": 52
+  },
+  "ocak-yamali-s3": {
+   "boy": 102,
+   "en": 192,
+   "taban": 54
+  },
+  "orman-duglumu-s1": {
+   "boy": 134,
+   "en": 192,
+   "taban": 88
+  },
+  "orman-duglumu-s2": {
+   "boy": 134,
+   "en": 192,
+   "taban": 88
+  },
+  "orman-duglumu-s3": {
+   "boy": 134,
+   "en": 192,
+   "taban": 88
+  },
+  "orman-yamali-s1": {
+   "boy": 137,
+   "en": 192,
+   "taban": 91
+  },
+  "orman-yamali-s2": {
+   "boy": 137,
+   "en": 192,
+   "taban": 91
+  },
+  "orman-yamali-s3": {
+   "boy": 137,
+   "en": 192,
+   "taban": 91
+  },
+  "sarachane-duglumu-s1": {
+   "boy": 154,
+   "en": 192,
+   "taban": 108
+  },
+  "sarachane-duglumu-s2": {
+   "boy": 155,
+   "en": 192,
+   "taban": 109
+  },
+  "sarachane-duglumu-s3": {
+   "boy": 168,
+   "en": 192,
+   "taban": 122
+  },
+  "sarachane-yamali-s1": {
+   "boy": 167,
+   "en": 192,
+   "taban": 120
+  },
+  "sarachane-yamali-s2": {
+   "boy": 167,
+   "en": 192,
+   "taban": 119
+  },
+  "sarachane-yamali-s3": {
+   "boy": 182,
+   "en": 192,
+   "taban": 132
+  },
+  "tarla-duglumu-s1": {
+   "boy": 144,
+   "en": 192,
+   "taban": 96
+  },
+  "tarla-duglumu-s2": {
+   "boy": 136,
+   "en": 192,
+   "taban": 89
+  },
+  "tarla-duglumu-s3": {
+   "boy": 132,
+   "en": 192,
+   "taban": 85
+  },
+  "tarla-yamali-s1": {
+   "boy": 148,
+   "en": 192,
+   "taban": 100
+  },
+  "tarla-yamali-s2": {
+   "boy": 141,
+   "en": 192,
+   "taban": 94
+  },
+  "tarla-yamali-s3": {
+   "boy": 135,
+   "en": 192,
+   "taban": 88
+  }
+ },
+ "bina_olcum": {
+  "agil-duglumu-s1": {
+   "bayt_192": 9186,
+   "bayt_384": 25704,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 282,
+   "opak_oran": 0.975,
+   "ornek": 64,
+   "render_suresi_sn": 3.7,
+   "taban_384": 186,
+   "tarih": "2026-12-16"
+  },
+  "agil-duglumu-s2": {
+   "bayt_192": 9346,
+   "bayt_384": 25954,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 270,
+   "opak_oran": 0.975,
+   "ornek": 64,
+   "render_suresi_sn": 3.4,
+   "taban_384": 174,
+   "tarih": "2026-12-16"
+  },
+  "agil-duglumu-s3": {
+   "bayt_192": 9312,
+   "bayt_384": 25478,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 260,
+   "opak_oran": 0.982,
+   "ornek": 64,
+   "render_suresi_sn": 3.4,
+   "taban_384": 164,
+   "tarih": "2026-12-16"
+  },
+  "agil-yamali-s1": {
+   "bayt_192": 9528,
+   "bayt_384": 26530,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 300,
+   "opak_oran": 0.964,
+   "ornek": 64,
+   "render_suresi_sn": 4.1,
+   "taban_384": 205,
+   "tarih": "2026-12-16"
+  },
+  "agil-yamali-s2": {
+   "bayt_192": 9772,
+   "bayt_384": 26938,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 286,
+   "opak_oran": 0.975,
+   "ornek": 64,
+   "render_suresi_sn": 3.9,
+   "taban_384": 190,
+   "tarih": "2026-12-16"
+  },
+  "agil-yamali-s3": {
+   "bayt_192": 9792,
+   "bayt_384": 26586,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 274,
+   "opak_oran": 0.982,
+   "ornek": 64,
+   "render_suresi_sn": 3.9,
+   "taban_384": 177,
+   "tarih": "2026-12-16"
+  },
+  "ambar-duglumu-s1": {
+   "bayt_192": 9754,
+   "bayt_384": 27744,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 372,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 4.7,
+   "taban_384": 269,
+   "tarih": "2026-12-16"
+  },
+  "ambar-duglumu-s2": {
+   "bayt_192": 10280,
+   "bayt_384": 27620,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 360,
+   "opak_oran": 0.931,
+   "ornek": 64,
+   "render_suresi_sn": 4.7,
+   "taban_384": 259,
+   "tarih": "2026-12-16"
+  },
+  "ambar-duglumu-s3": {
+   "bayt_192": 9776,
+   "bayt_384": 27130,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 330,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 4.7,
+   "taban_384": 219,
+   "tarih": "2026-12-16"
+  },
+  "ambar-yamali-s1": {
+   "bayt_192": 10478,
+   "bayt_384": 28708,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 418,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 5.6,
+   "taban_384": 315,
+   "tarih": "2026-12-16"
+  },
+  "ambar-yamali-s2": {
+   "bayt_192": 10384,
+   "bayt_384": 28550,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 404,
+   "opak_oran": 0.931,
+   "ornek": 64,
+   "render_suresi_sn": 5.4,
+   "taban_384": 303,
+   "tarih": "2026-12-16"
+  },
+  "ambar-yamali-s3": {
+   "bayt_192": 10398,
+   "bayt_384": 27896,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 368,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 5.0,
+   "taban_384": 256,
+   "tarih": "2026-12-16"
+  },
+  "demirhane-duglumu-s1": {
+   "bayt_192": 10662,
+   "bayt_384": 29392,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 336,
+   "opak_oran": 0.935,
+   "ornek": 64,
+   "render_suresi_sn": 4.9,
+   "taban_384": 211,
+   "tarih": "2026-12-16"
+  },
+  "demirhane-duglumu-s2": {
+   "bayt_192": 10496,
+   "bayt_384": 28316,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 336,
+   "opak_oran": 0.935,
+   "ornek": 64,
+   "render_suresi_sn": 5.2,
+   "taban_384": 211,
+   "tarih": "2026-12-16"
+  },
+  "demirhane-duglumu-s3": {
+   "bayt_192": 13204,
+   "bayt_384": 35490,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 476,
+   "opak_oran": 0.935,
+   "ornek": 64,
+   "render_suresi_sn": 7.5,
+   "taban_384": 351,
+   "tarih": "2026-12-16"
+  },
+  "demirhane-yamali-s1": {
+   "bayt_192": 10666,
+   "bayt_384": 30418,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 360,
+   "opak_oran": 0.935,
+   "ornek": 64,
+   "render_suresi_sn": 5.3,
+   "taban_384": 235,
+   "tarih": "2026-12-16"
+  },
+  "demirhane-yamali-s2": {
+   "bayt_192": 10942,
+   "bayt_384": 30130,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 356,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 5.3,
+   "taban_384": 232,
+   "tarih": "2026-12-16"
+  },
+  "demirhane-yamali-s3": {
+   "bayt_192": 13534,
+   "bayt_384": 35810,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 472,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 7.5,
+   "taban_384": 348,
+   "tarih": "2026-12-16"
+  },
+  "depo-duglumu-s1": {
+   "bayt_192": 7916,
+   "bayt_384": 20996,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 252,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.3,
+   "taban_384": 161,
+   "tarih": "2026-12-16"
+  },
+  "depo-duglumu-s2": {
+   "bayt_192": 7834,
+   "bayt_384": 20822,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 242,
+   "opak_oran": 0.945,
+   "ornek": 64,
+   "render_suresi_sn": 3.1,
+   "taban_384": 139,
+   "tarih": "2026-12-16"
+  },
+  "depo-duglumu-s3": {
+   "bayt_192": 8594,
+   "bayt_384": 22368,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 262,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 3.4,
+   "taban_384": 161,
+   "tarih": "2026-12-16"
+  },
+  "depo-yamali-s1": {
+   "bayt_192": 8104,
+   "bayt_384": 22160,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 266,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.5,
+   "taban_384": 174,
+   "tarih": "2026-12-16"
+  },
+  "depo-yamali-s2": {
+   "bayt_192": 8204,
+   "bayt_384": 21532,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 250,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 3.3,
+   "taban_384": 148,
+   "tarih": "2026-12-16"
+  },
+  "depo-yamali-s3": {
+   "bayt_192": 8472,
+   "bayt_384": 23166,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 278,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.7,
+   "taban_384": 177,
+   "tarih": "2026-12-16"
+  },
+  "ev-duglumu-s1": {
+   "bayt_192": 9678,
+   "bayt_384": 25910,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 366,
+   "opak_oran": 0.935,
+   "ornek": 64,
+   "render_suresi_sn": 5.1,
+   "taban_384": 274,
+   "tarih": "2026-12-16"
+  },
+  "ev-duglumu-s2": {
+   "bayt_192": 9920,
+   "bayt_384": 26286,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 366,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 5.3,
+   "taban_384": 274,
+   "tarih": "2026-12-16"
+  },
+  "ev-duglumu-s3": {
+   "bayt_192": 10442,
+   "bayt_384": 28176,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 392,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 5.9,
+   "taban_384": 300,
+   "tarih": "2026-12-16"
+  },
+  "ev-yamali-s1": {
+   "bayt_192": 9862,
+   "bayt_384": 27478,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 368,
+   "opak_oran": 0.935,
+   "ornek": 64,
+   "render_suresi_sn": 5.4,
+   "taban_384": 274,
+   "tarih": "2026-12-16"
+  },
+  "ev-yamali-s2": {
+   "bayt_192": 9814,
+   "bayt_384": 26120,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 370,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 5.4,
+   "taban_384": 274,
+   "tarih": "2026-12-16"
+  },
+  "ev-yamali-s3": {
+   "bayt_192": 10692,
+   "bayt_384": 28928,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 400,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 6.3,
+   "taban_384": 300,
+   "tarih": "2026-12-16"
+  },
+  "ocak-duglumu-s1": {
+   "bayt_192": 6748,
+   "bayt_384": 19304,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 200,
+   "opak_oran": 0.979,
+   "ornek": 64,
+   "render_suresi_sn": 2.9,
+   "taban_384": 104,
+   "tarih": "2026-12-16"
+  },
+  "ocak-duglumu-s2": {
+   "bayt_192": 7254,
+   "bayt_384": 19796,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 200,
+   "opak_oran": 0.979,
+   "ornek": 64,
+   "render_suresi_sn": 3.1,
+   "taban_384": 104,
+   "tarih": "2026-12-16"
+  },
+  "ocak-duglumu-s3": {
+   "bayt_192": 7352,
+   "bayt_384": 20544,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 204,
+   "opak_oran": 0.979,
+   "ornek": 64,
+   "render_suresi_sn": 3.2,
+   "taban_384": 108,
+   "tarih": "2026-12-16"
+  },
+  "ocak-yamali-s1": {
+   "bayt_192": 6860,
+   "bayt_384": 18900,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 200,
+   "opak_oran": 0.977,
+   "ornek": 64,
+   "render_suresi_sn": 2.7,
+   "taban_384": 104,
+   "tarih": "2026-12-16"
+  },
+  "ocak-yamali-s2": {
+   "bayt_192": 7166,
+   "bayt_384": 19576,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 200,
+   "opak_oran": 0.977,
+   "ornek": 64,
+   "render_suresi_sn": 2.9,
+   "taban_384": 104,
+   "tarih": "2026-12-16"
+  },
+  "ocak-yamali-s3": {
+   "bayt_192": 7390,
+   "bayt_384": 20076,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 204,
+   "opak_oran": 0.979,
+   "ornek": 64,
+   "render_suresi_sn": 3.0,
+   "taban_384": 108,
+   "tarih": "2026-12-16"
+  },
+  "orman-duglumu-s1": {
+   "bayt_192": 7738,
+   "bayt_384": 22360,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 268,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.6,
+   "taban_384": 176,
+   "tarih": "2026-12-16"
+  },
+  "orman-duglumu-s2": {
+   "bayt_192": 7634,
+   "bayt_384": 21896,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 268,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.7,
+   "taban_384": 176,
+   "tarih": "2026-12-16"
+  },
+  "orman-duglumu-s3": {
+   "bayt_192": 7822,
+   "bayt_384": 21328,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 268,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.7,
+   "taban_384": 176,
+   "tarih": "2026-12-16"
+  },
+  "orman-yamali-s1": {
+   "bayt_192": 7714,
+   "bayt_384": 21760,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 274,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.6,
+   "taban_384": 182,
+   "tarih": "2026-12-16"
+  },
+  "orman-yamali-s2": {
+   "bayt_192": 7940,
+   "bayt_384": 21902,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 274,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.8,
+   "taban_384": 182,
+   "tarih": "2026-12-16"
+  },
+  "orman-yamali-s3": {
+   "bayt_192": 8160,
+   "bayt_384": 21564,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 274,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.9,
+   "taban_384": 182,
+   "tarih": "2026-12-16"
+  },
+  "sarachane-duglumu-s1": {
+   "bayt_192": 8994,
+   "bayt_384": 23952,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 308,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 4.0,
+   "taban_384": 216,
+   "tarih": "2026-12-16"
+  },
+  "sarachane-duglumu-s2": {
+   "bayt_192": 9108,
+   "bayt_384": 24018,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 310,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 4.3,
+   "taban_384": 218,
+   "tarih": "2026-12-16"
+  },
+  "sarachane-duglumu-s3": {
+   "bayt_192": 9910,
+   "bayt_384": 26512,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 336,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 4.8,
+   "taban_384": 244,
+   "tarih": "2026-12-16"
+  },
+  "sarachane-yamali-s1": {
+   "bayt_192": 9230,
+   "bayt_384": 25306,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 334,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 4.3,
+   "taban_384": 240,
+   "tarih": "2026-12-16"
+  },
+  "sarachane-yamali-s2": {
+   "bayt_192": 9182,
+   "bayt_384": 24688,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 334,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 4.6,
+   "taban_384": 239,
+   "tarih": "2026-12-16"
+  },
+  "sarachane-yamali-s3": {
+   "bayt_192": 10172,
+   "bayt_384": 27028,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 364,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 5.1,
+   "taban_384": 264,
+   "tarih": "2026-12-16"
+  },
+  "tarla-duglumu-s1": {
+   "bayt_192": 9510,
+   "bayt_384": 27044,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 288,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 3.9,
+   "taban_384": 192,
+   "tarih": "2026-12-16"
+  },
+  "tarla-duglumu-s2": {
+   "bayt_192": 9830,
+   "bayt_384": 27304,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 272,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.8,
+   "taban_384": 178,
+   "tarih": "2026-12-16"
+  },
+  "tarla-duglumu-s3": {
+   "bayt_192": 10358,
+   "bayt_384": 29420,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 264,
+   "opak_oran": 0.936,
+   "ornek": 64,
+   "render_suresi_sn": 3.8,
+   "taban_384": 170,
+   "tarih": "2026-12-16"
+  },
+  "tarla-yamali-s1": {
+   "bayt_192": 9814,
+   "bayt_384": 27672,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 296,
+   "opak_oran": 0.932,
+   "ornek": 64,
+   "render_suresi_sn": 3.7,
+   "taban_384": 201,
+   "tarih": "2026-12-16"
+  },
+  "tarla-yamali-s2": {
+   "bayt_192": 10386,
+   "bayt_384": 28560,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 282,
+   "opak_oran": 0.934,
+   "ornek": 64,
+   "render_suresi_sn": 3.7,
+   "taban_384": 188,
+   "tarih": "2026-12-16"
+  },
+  "tarla-yamali-s3": {
+   "bayt_192": 10700,
+   "bayt_384": 29898,
+   "betik": "game/art/blender/kaon_koy.py",
+   "boy_384": 270,
+   "opak_oran": 0.936,
+   "ornek": 64,
+   "render_suresi_sn": 3.6,
+   "taban_384": 176,
+   "tarih": "2026-12-16"
+  }
+ },
  "demirhane-duglumu-s1": {
   "betik": "game/art/blender/kaon_render.py",
   "blender": "5.3.1",
@@ -1850,7 +2718,7 @@
    1100
   ],
   "cihaz": "CPU",
-  "dosya_bayt": 54460,
+  "dosya_bayt": 60938,
   "ek_alanlar": [
    "tarla-s3",
    "agil-s2",
@@ -1861,8 +2729,8 @@
   "halk": "duglumu",
   "isci_sayisi": 7,
   "motor": "CYCLES",
-  "ornek": 96,
-  "render_suresi_sn": 9.7,
+  "ornek": 64,
+  "render_suresi_sn": 6.8,
   "sakin_alan": "üst %40",
   "tohum": 7,
   "webp_kalite": 84
@@ -1882,7 +2750,7 @@
    1536
   ],
   "cihaz": "CPU",
-  "dosya_bayt": 271404,
+  "dosya_bayt": 218700,
   "ek_alanlar": [
    "tarla-s3",
    "agil-s2",
@@ -1893,8 +2761,8 @@
   "halk": "duglumu",
   "isci_sayisi": 7,
   "motor": "CYCLES",
-  "ornek": 96,
-  "render_suresi_sn": 45.2,
+  "ornek": 64,
+  "render_suresi_sn": 32.3,
   "sakin_alan": "sol yarı",
   "tohum": 7,
   "webp_kalite": 84
@@ -2959,6 +3827,16 @@
   "tarih": "2026-12-16",
   "tohum": 7
  },
+ "zemin": {
+  "koy-dar": {
+   "boy": 1260,
+   "en": 1170
+  },
+  "koy-genis": {
+   "boy": 1208,
+   "en": 2732
+  }
+ },
  "zemin-cimen": {
   "betik": "game/art/blender/kaon_render.py",
   "blender": "5.3.1",
@@ -3022,5 +3900,25 @@
   ],
   "tarih": "2026-12-16",
   "tohum": 7
+ },
+ "zemin_olcum": {
+  "koy-dar": {
+   "betik": "game/art/blender/kaon_koy.py",
+   "dosya_bayt": 120574,
+   "ornek": 64,
+   "ortho_birim": 33.0,
+   "render_suresi_sn": 11.2,
+   "tarih": "2026-12-16",
+   "webp_kalite": 86
+  },
+  "koy-genis": {
+   "betik": "game/art/blender/kaon_koy.py",
+   "dosya_bayt": 247470,
+   "ornek": 64,
+   "ortho_birim": 66.0,
+   "render_suresi_sn": 25.3,
+   "tarih": "2026-12-16",
+   "webp_kalite": 86
+  }
  }
 }

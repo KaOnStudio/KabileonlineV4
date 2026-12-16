@@ -4,6 +4,12 @@ import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { ekranCoz, girisDogrula, ORNEK_HATA, OTURUM_ANAHTARI, oturumVarMi, oturumYaz } from "./girisSaf.ts";
 
+test("ekranCoz: köy durumları yalnız bilinen değerlerle açılır", () => {
+  assert.deepEqual(ekranCoz("?ekran=koy&durum=yukleniyor", false), { tur: "koy-ornek", durum: "yukleniyor" });
+  assert.deepEqual(ekranCoz("?ekran=koy&durum=baglanti-yok", true), { tur: "koy-ornek", durum: "baglanti-yok" });
+  assert.deepEqual(ekranCoz("?ekran=koy&durum=bilinmeyen", false), { tur: "koy-ornek" });
+});
+
 test("ekranCoz: oturum yoksa giriş, varsa akış; URL durumları oturumdan bağımsız açılır", () => {
   assert.deepEqual(ekranCoz("", false), { tur: "giris", durum: null });
   assert.deepEqual(ekranCoz("", true), { tur: "akis" });

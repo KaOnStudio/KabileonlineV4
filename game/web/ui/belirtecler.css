@@ -40,6 +40,14 @@
   --ui-dokunma-ana: 48px;
   --ui-okuma-genislik: 440px;
 
+  --ui-serit-yukseklik: 64px;
+  --ui-hedef-yukseklik: 32px;
+  --ui-hap-yukseklik: 24px;
+  --ui-hap-zemin: #f3e7cc; /* opak krem; kalın yazı (--ui-cizgi) ile ~13:1 */
+  --ui-yazi-hap: 0.8125rem;
+  --ui-cubuk: 4px;
+  --ui-cubuk-ince: 3px;
+
   /* Köşe ve çizgi */
   --ui-kose: 8px;
   --ui-cizgi-kalin: 2px;

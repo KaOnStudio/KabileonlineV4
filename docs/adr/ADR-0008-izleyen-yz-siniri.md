@@ -5,7 +5,7 @@
 
 ## Bağlam
 
-Kural, dünyayı izleyen ve onda davranan bir yapay zekâ öngörüyor. işletme ekibi onun yalnızca okumasını önerdi; kural ise oyuncu gibi yazabilmesini istiyor. Tekrar oynatma bozulmamalı, oyun ona bağımlı olmamalı.
+Kural, dünyayı izleyen ve onda davranan bir yapay zekâ öngörüyor. İşletme ekibi onun yalnızca okumasını önerdi; kural ise oyuncu gibi yazabilmesini istiyor. Tekrar oynatma bozulmamalı, oyun ona bağımlı olmamalı.
 
 ## Karar
 

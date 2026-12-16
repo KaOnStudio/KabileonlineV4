@@ -19,5 +19,5 @@ Bütün oyun durumu, komut gelen kutusu (istek kimliği tekil), zamanlı olay ta
 ## Sonuçlar
 
 - PostgreSQL çökerse oyun durur ama işlenmiş hiçbir şey kaybolmaz. Açılınca vakti geçmiş olaylar kendi anlarıyla işlenir.
-- Disk kaybında işletme ekibi'nın yedeğinden ve WAL arşivinden bir ana dönülür. İstek: en çok 5 dakika kayıp.
+- Disk kaybında işletme ekibinin yedeğinden ve WAL arşivinden bir ana dönülür. İstek: en çok 5 dakika kayıp.
 - Tek veritabanı, tek yazıcının (ADR-0005) yazma hızıyla birlikte büyümenin ilk sınırıdır (bölüm 8).

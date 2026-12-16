@@ -10,7 +10,7 @@
 - Patron'un kararı: komut işleme sayıyla sınırlanmaz. İşçi sayısı arttıkça kapasite artmalı, kural setleri olay tiplerine bağlanmalı. Kaynak yetmeyen komut bekler.
 - Ölçüm (tek yazıcılı koşu, [server/yuk-sonuclari/2026-12-16.md](../../server/yuk-sonuclari/2026-12-16.md); sayılar orada): tepe yükte işçi doydu, komutların çoğu 2 sn içinde uygulanmadı ve 202 döndü, uygulanma süresi dakikalara çıktı. Tek yazıcı tek çekirdeğe bağlı.
 - Koddan çıkan ikinci şüphe: sıradaki girdiyi seçen sorgu (`server/src/Kabile.Sunucu/Isci/Depolar.cs:42-49`) her adımda işlenmemiş bütün komut ve olayları birleştirip sıralıyor. Olay anını `floor(extract(epoch ...))` ile süzdüğü için dizini de kullanamıyor. Bu yüzden birikim büyüdükçe her adım pahalanıyor. Bu payı ayrıca ölçülmedi. Her seçenekte düzeltilir (tarif K2).
-- Korunacaklar: saf ve tekrar oynatılabilir kural (zaman dışarıdan), tekillik, tek işlemde etki, giden kutusu, işletme ekibi'nın işletme notları (45 sn kapanış, WebSocket keep-alive 30 sn).
+- Korunacaklar: saf ve tekrar oynatılabilir kural (zaman dışarıdan), tekillik, tek işlemde etki, giden kutusu, işletme ekibinin işletme notları (45 sn kapanış, WebSocket keep-alive 30 sn).
 
 ## Seçenekler
 

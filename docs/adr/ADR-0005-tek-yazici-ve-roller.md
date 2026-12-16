@@ -6,7 +6,7 @@
 
 ## Bağlam
 
-Aynı köye aynı anda varan saldırılar sırayla çözülmeli, aynı komut iki kez etki etmemeli, kural tekrar oynatılabilmeli. işletme ekibi tek yazıcı modelini önerdi. Tahmini yük tepede saniyede ~30 komut ve ~20 olaydır.
+Aynı köye aynı anda varan saldırılar sırayla çözülmeli, aynı komut iki kez etki etmemeli, kural tekrar oynatılabilmeli. İşletme ekibi tek yazıcı modelini önerdi. Tahmini yük tepede saniyede ~30 komut ve ~20 olaydır.
 
 ## Karar
 

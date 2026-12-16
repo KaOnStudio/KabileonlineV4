@@ -61,7 +61,7 @@ Uyan: uçtan uca TypeScript, tek uygulama, tek PostgreSQL, saf kural çekirdeği
 | Sunucu kodu, olay kuyruğu, API, oturum | `game-development-engine` |
 | Tarayıcı kodu, harita ekranı, uçtan uca test | `game-development-web` |
 | Denge benzetimi (binlerce oyuncu gününü koşturan araç) | kimse; analiz `game-design-systems`, aracın kodu tanımsız |
-| Yük testi | senaryosunu kimse yazmıyor; ortamı işletme ekibi'nın |
+| Yük testi | senaryosunu kimse yazmıyor; ortamı işletme ekibinin |
 | Görsel üretim ve görsel arayüz dili (simge, harita karosu, illüstrasyon) | kimse |
 | Ses ve müzik | kimse |
 | Topluluk, duyuru, oyuncu desteği, sohbet ve ad moderasyonu | kimse |

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 780" width="100%" role="img" aria-labelledby="bsl aciklama" lang="tr">
   <title id="bsl">Kabile Online sunucu mimarisi: tek sayfa özet</title>
-  <desc id="aciklama">Oyuncunun tarayıcısı komutu API'ye gönderir (1). API komutu PostgreSQL gelen kutusuna yazar (2). Gelen kutusu, NOTIFY girdi ile oyun işçilerini uyandırır (3). N oyun işçisi dünyayı 256 bölüme paylaşır; her bölümün tek yazıcısı vardır ve sahiplik PostgreSQL danışma kilidiyle belirlenir. İşçi, zamanlı olay tablosundan vakti gelen olayı da alır (4), durumu ve olayı PostgreSQL'e yazar (5). Giden kutusu aynı işlemde dolar (6). Yayımlanan olaylar RabbitMQ'ya gider (7), WebSocket geçidine dağıtılır (8) ve oyuncuya ince bildirim olarak iletilir (9). Altta işletme ekibi işletme katmanı tam genişlikte durur. İki taraflı olay (saldırı gibi) zincirdir: gönder (saldıran bölüm), varış (hedef bölüm), dönüş (saldıran bölüm). Bekleyen komut bekliyor durumundan başladı ya da iptal durumuna geçer. Eşzamanlı oklar düz çizgi, eşzamansız oklar kesik çizgidir. Bu çizim ADR-0012 önerisidir; komut yolu kararı (S1) Patron'dadır.</desc>
+  <desc id="aciklama">Oyuncunun tarayıcısı komutu API'ye gönderir (1). API komutu PostgreSQL gelen kutusuna yazar (2). Gelen kutusu, NOTIFY girdi ile oyun işçilerini uyandırır (3). N oyun işçisi dünyayı 256 bölüme paylaşır; her bölümün tek yazıcısı vardır ve sahiplik PostgreSQL danışma kilidiyle belirlenir. İşçi, zamanlı olay tablosundan vakti gelen olayı da alır (4), durumu ve olayı PostgreSQL'e yazar (5). Giden kutusu aynı işlemde dolar (6). Yayımlanan olaylar RabbitMQ'ya gider (7), WebSocket geçidine dağıtılır (8) ve oyuncuya ince bildirim olarak iletilir (9). Altta işletme ekibi katmanı tam genişlikte durur. İki taraflı olay (saldırı gibi) zincirdir: gönder (saldıran bölüm), varış (hedef bölüm), dönüş (saldıran bölüm). Bekleyen komut bekliyor durumundan başladı ya da iptal durumuna geçer. Eşzamanlı oklar düz çizgi, eşzamansız oklar kesik çizgidir. Bu çizim ADR-0012 önerisidir; komut yolu kararı (S1) Patron'dadır.</desc>
 
   <defs>
     <marker id="uc-dolu" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
@@ -154,11 +154,11 @@
     <text x="680" y="536" font-weight="bold">Bekleyen komut</text>
     <text x="680" y="560">bekliyor → başladı / iptal</text>
 
-    <!-- işletme ekibi şeridi: işlem -->
+    <!-- İşletme ekibi şeridi: işlem -->
     <rect x="40" y="580" width="1160" height="90" fill="#fffdf8" stroke="#2a2118" stroke-width="3"/>
     <use href="#ik-katman" x="52" y="592" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
     <text x="84" y="610">işlem</text>
-    <text x="56" y="642" font-size="18" font-weight="bold">işletme ekibi işletme katmanı</text>
+    <text x="56" y="642" font-size="18" font-weight="bold">İşletme ekibi katmanı</text>
     <text x="56" y="661">makine, ters vekil, TLS, yedek, toplama, alarm, dağıtım; oyun kuralı içermez</text>
 
     <!-- Numara daireleri -->

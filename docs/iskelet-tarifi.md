@@ -107,7 +107,7 @@ Köy durumu `durum_sema` ile sürümlü tek JSONB satırıdır: iskelette şema 
 - **Aktarıcı (`Isci/Aktarici.cs`, işçi sürecinde ayrı `BackgroundService` ve ayrı danışma kilidi):** gönderilmemiş satırları `id` sırasıyla 100'lük partilerle okur; her birini `kabile.olaylar` (topic, kalıcı) değişimine `olay.<tur>` anahtarı, kalıcı ileti ve `MessageId = id` ile yayımlar, onayı bekler, sonra işaretler. `NOTIFY giden` ya da 1 sn yoklamayla uyanır. `YayimlaAsync(satir)` ile `IsaretleAsync(id)` ayrı yöntemdir (çift teslim testi için).
 - **Geçit (`Gecit/BildirimGecidi.cs`):** `/ws?oyuncu=` ile ham WebSocket (`app.UseWebSockets()`), oyuncu başına bağlantı listesi. RabbitMQ'da sunucu adlı, özel, kendiliğinden silinen kuyruk (`olay.#`), ön getirme 100, elle onay. Son 5000 ileti kimliğini bellekte tutar, tekrarı atar. İstemciye `{olayKimligi, tur, koyId, koySurumu, olayAni, metinAnahtari, gec}` gider; `gec`, işleme ile olay anı farkı 60 sn'yi aşınca doğrudur. `ilgiliOyuncular` yalnızca yönlendirmede kullanılır.
 - **Komutlar:** `tasi`, `geri-al <surum>`, `tohum <n>`. Tohum belirlenimli kimlik üretir: oyuncu i `00000000-0000-0000-0000-{i:X12}`, köyü `00000000-0000-0000-0001-{i:X12}` (on altılık: bölüm baytı i % 256, oyuncular 256 bölüme yayılır; KAON-0034 K10 ölçümünde onluk biçimin yalnız 100 bölüm verdiği görüldü); `Kabile.Yuk` aynı formülü kullanır.
-- **Compose (`server/docker-compose.yml`):** `postgres` (`postgres:17-alpine`, `127.0.0.1:5432`, `pgveri` birimi, `pg_isready`), `rabbitmq` (`rabbitmq:4.1-management-alpine`, `127.0.0.1:5672` ve `15672`, `rabbitmq-diagnostics -q ping`), `tasima` (komut `tasi`, bir kez çalışır), `api` (`127.0.0.1:8080`), `isci`, `gecit` (`127.0.0.1:8081`). Son dördü aynı yerel imajdır; roller `tasima` için `service_completed_successfully` bekler. `Dockerfile` iki aşamalı: `mcr.microsoft.com/dotnet/sdk:10.0` ile `publish`, `mcr.microsoft.com/dotnet/aspnet:10.0` ile çalışma, içerik dosyası kopyalanır. Ayarlar ortam değişkeniyle: `ConnectionStrings__Vt`, `Rabbit__Uri`, `Icerik__Dosya`. Yerel bağlantı bilgisi tek sabittir: yalnızca 127.0.0.1'e bağlı geliştirme kapsayıcıları için `kabile` kullanıcısı ve yerel parola (değeri depoda yazılmaz, `.env.example` içindeki boş parola satırından doldurulur); gerçek bir sır değildir, üretim parolası işletme ekibi'nın ortam değişkenidir.
+- **Compose (`server/docker-compose.yml`):** `postgres` (`postgres:17-alpine`, `127.0.0.1:5432`, `pgveri` birimi, `pg_isready`), `rabbitmq` (`rabbitmq:4.1-management-alpine`, `127.0.0.1:5672` ve `15672`, `rabbitmq-diagnostics -q ping`), `tasima` (komut `tasi`, bir kez çalışır), `api` (`127.0.0.1:8080`), `isci`, `gecit` (`127.0.0.1:8081`). Son dördü aynı yerel imajdır; roller `tasima` için `service_completed_successfully` bekler. `Dockerfile` iki aşamalı: `mcr.microsoft.com/dotnet/sdk:10.0` ile `publish`, `mcr.microsoft.com/dotnet/aspnet:10.0` ile çalışma, içerik dosyası kopyalanır. Ayarlar ortam değişkeniyle: `ConnectionStrings__Vt`, `Rabbit__Uri`, `Icerik__Dosya`. Yerel bağlantı bilgisi tek sabittir: yalnızca 127.0.0.1'e bağlı geliştirme kapsayıcıları için `kabile` kullanıcısı ve yerel parola (değeri depoda yazılmaz, `.env.example` içindeki boş parola satırından doldurulur); gerçek bir sır değildir, üretim parolası işletme ekibinin ortam değişkenidir.
 
 ## 6. İçerik dosyası
 
@@ -134,16 +134,16 @@ Köy durumu `durum_sema` ile sürümlü tek JSONB satırıdır: iskelette şema 
 
 `Kabile.Yuk` paket istemeyen bir .NET konsoludur (`HttpClient`, `ClientWebSocket`). Compose ayakta ve `tohum` çalışmış olmalı.
 
-| Ölçü | işletme ekibi (1000) | Bizim senaryo | Gerekçe |
+| Ölçü | İşletme ekibi (1000) | Bizim senaryo | Gerekçe |
 | --- | --- | --- | --- |
-| Bağlantı | 1000 | 500 ana koşu; 1000 pay koşusu | P11 birebir; 1000 koşusu iki kat payı ve işletme ekibi'yla karşılaştırmayı verir |
-| Saniyede komut | 100 | 50 sürekli (10 dk), 100 tepe (1 dk) | işletme ekibi'nın oranı oyuncu başına saniyede 0,1 (on saniyede bir komut); 500'e uygulandı, tepe iki kat |
+| Bağlantı | 1000 | 500 ana koşu; 1000 pay koşusu | P11 birebir; 1000 koşusu iki kat payı ve işletme ekibiyle karşılaştırmayı verir |
+| Saniyede komut | 100 | 50 sürekli (10 dk), 100 tepe (1 dk) | İşletme ekibinin oranı oyuncu başına saniyede 0,1 (on saniyede bir komut); 500'e uygulandı, tepe iki kat |
 | Aynı ana düşen olay | 500 | 500 varış aynı saniyede, 50 hedef köye | Azaltılmadı: yığılma oyuncu sayısıyla değil, koordineli saldırıyla büyür |
 | Yakalama | yok | işçi 5 dk kapalıyken komut sürer | 5.5'in ölçütü: birikimin erime süresi |
 
 Karışım: komutların %70'i "yapı ekle", %30'u "ordu gönder"; her istemci bildirim alınca köyünü okur. Ana koşu sonunda 500 "ordu gönder" bir saniye içinde yollanır; gerçekleşen yayılma rapora yazılır.
 
-**Raporlanacak sayılar** (`server/yuk-sonuclari/<tarih>.md`): komut gecikmesi p50/p95/p99 ve 202 oranı; okuma gecikmesi p50/p95/p99; olay gecikmesi p50/p95/p99 iki biçimde: uçtan uca (olay anı → WebSocket varışı) ve işçi payı (`islendi_ani − an`, bölüm 9'daki SQL); hata oranı (5xx, 10 sn zaman aşımı, beklenmedik WebSocket kopması / toplam); aynı-an yığınının ve yakalamanın erime süresi; bellek ve CPU (Yuk 15 sn'de bir `docker stats --no-stream` çalıştırır; servis başına en yüksek ve ortalama); makinenin çekirdek ve bellek bilgisi. Yuk sunucuyla aynı makinede koştuğu için sonuç kötümserdir; VPS'te yineleme işletme ekibi'nındır. **Öneri eşikler (Patron onayı yok):** komut p95 < 500 ms, uçtan uca olay p95 < 2 sn, hata < %0,1, 500'lük yığın 10 sn içinde erir.
+**Raporlanacak sayılar** (`server/yuk-sonuclari/<tarih>.md`): komut gecikmesi p50/p95/p99 ve 202 oranı; okuma gecikmesi p50/p95/p99; olay gecikmesi p50/p95/p99 iki biçimde: uçtan uca (olay anı → WebSocket varışı) ve işçi payı (`islendi_ani − an`, bölüm 9'daki SQL); hata oranı (5xx, 10 sn zaman aşımı, beklenmedik WebSocket kopması / toplam); aynı-an yığınının ve yakalamanın erime süresi; bellek ve CPU (Yuk 15 sn'de bir `docker stats --no-stream` çalıştırır; servis başına en yüksek ve ortalama); makinenin çekirdek ve bellek bilgisi. Yuk sunucuyla aynı makinede koştuğu için sonuç kötümserdir; VPS'te yineleme işletme ekibinindir. **Öneri eşikler (Patron onayı yok):** komut p95 < 500 ms, uçtan uca olay p95 < 2 sn, hata < %0,1, 500'lük yığın 10 sn içinde erir.
 
 ## 9. Uzmanın çalıştıracağı komutlar
 
@@ -199,4 +199,4 @@ docker compose -f server/docker-compose.yml down
 | 8 | `Kabile.Yuk` ve iki koşu | Bölüm 8'in bütün sayıları raporda; koşulamayan ölçü "ölçülmedi" diye yazılır | orta | ledger kalem 5'in sahibi (HR kararı) |
 | 9 | İskelet incelemesi | Bulgular `dosya:satır` ile, engelleyici ve öneri ayrı | küçük | game-development-architect |
 
-**Açık sorular (Patron):** öneri eşikler (bölüm 8) kabul ölçütü olsun mu? Yük denemesi geliştirme makinesinde mi, işletme ekibi'nın VPS'inde mi koşsun?
+**Açık sorular (Patron):** öneri eşikler (bölüm 8) kabul ölçütü olsun mu? Yük denemesi geliştirme makinesinde mi, işletme ekibinin VPS'inde mi koşsun?

@@ -6,7 +6,7 @@
 
 ## Bağlam
 
-Patron Redis istiyor (P3) ve Aşama 2 akışında "PostgreSQL → Redis → WebSocket" adımı var. Kabul 2 gerekçesi olmayan bileşeni yasaklıyor. işletme ekibi Redis'i 1000 oyuncu için gereksiz buldu. Akla gelen her rol sınandı: durum önbelleği, geçitler arası yayın, oturum, hız sınırı, sıralama, yazıcı kilidi.
+Patron Redis istiyor (P3) ve Aşama 2 akışında "PostgreSQL → Redis → WebSocket" adımı var. Kabul 2 gerekçesi olmayan bileşeni yasaklıyor. İşletme ekibi Redis'i 1000 oyuncu için gereksiz buldu. Akla gelen her rol sınandı: durum önbelleği, geçitler arası yayın, oturum, hız sınırı, sıralama, yazıcı kilidi.
 
 ## Karar
 

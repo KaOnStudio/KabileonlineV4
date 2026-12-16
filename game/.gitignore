@@ -3,3 +3,4 @@ dist
 .data
 # KAON-0027: Blender geçici dizini ve 3x ara render'lar depoya girmez
 art/tmp/
+__pycache__/

@@ -1,6 +1,6 @@
 # Akan zaman: ekran teknolojisi ve sunucu hesap yolu
 
-Direktif: KAON-0022. **Durum: öneri.** Kalıcı teknoloji kararı Patron'da bekliyor ([teknoloji-karari.md](teknoloji-karari.md)); bu belge onu değiştirmez, yalnızca prototip için yol gösterir. Sunucu işletimi işletme ekibi'nındır, burada yoktur.
+Direktif: KAON-0022. **Durum: öneri.** Kalıcı teknoloji kararı Patron'da bekliyor ([teknoloji-karari.md](teknoloji-karari.md)); bu belge onu değiştirmez, yalnızca prototip için yol gösterir. Sunucu işletimi işletme ekibinindir, burada yoktur.
 
 ## Özet
 

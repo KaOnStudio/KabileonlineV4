@@ -5,7 +5,7 @@
 
 ## Bağlam
 
-Patron her ayrıntıya erişmek istiyor; işletme işletme ekibi'nın. Proje tek orta VPS'te başlıyor, 10000 oyuncuya büyüyebilmeli.
+Patron her ayrıntıya erişmek istiyor; işletme, işletme ekibinin. Proje tek orta VPS'te başlıyor, 10000 oyuncuya büyüyebilmeli.
 
 ## Karar
 
@@ -23,5 +23,5 @@ Patron her ayrıntıya erişmek istiyor; işletme işletme ekibi'nın. Proje tek
 
 ## Sonuçlar
 
-- İstek listesi işletme ekibi'ya sayılarla gider (isletme.md, 9.4); toplama aracı onun seçimidir.
+- İstek listesi işletme ekibine sayılarla gider (isletme.md, 9.4); toplama aracı onun seçimidir.
 - Evreler arası geçiş kodu değiştirmez; yalnız yerleşim değişir.

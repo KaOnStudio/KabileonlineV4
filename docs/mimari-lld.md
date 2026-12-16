@@ -1,6 +1,6 @@
 # Alt seviye tasarım (LLD): iskeletteki gerçek koddan
 
-Direktif: KAON-0031, kalem 4. Durum: **anlatım**; yeni karar yok. Kaynak `server/src/` (Kabile.Kural, Kabile.Sunucu, Kabile.Yuk); yalnızca sınıf imzaları ve döngü gövdeleri okundu. **Testleri çalıştırmadım, kod yalnız okundu.** Üst düzey görünüm: [mimari-hld.md](mimari-hld.md). Tarif: [iskelet-tarifi.md](iskelet-tarifi.md). Karar özeti: [mimari-kararlar.md](mimari-kararlar.md). Tablo şeması: [mimari-er.md](mimari-er.md). işletme ekibi'ya devir: [mimari-işletme ekibi.md](mimari-işletme ekibi.md).
+Direktif: KAON-0031, kalem 4. Durum: **anlatım**; yeni karar yok. Kaynak `server/src/` (Kabile.Kural, Kabile.Sunucu, Kabile.Yuk); yalnızca sınıf imzaları ve döngü gövdeleri okundu. **Testleri çalıştırmadım, kod yalnız okundu.** Üst düzey görünüm: [mimari-hld.md](mimari-hld.md). Tarif: [iskelet-tarifi.md](iskelet-tarifi.md). Karar özeti: [mimari-kararlar.md](mimari-kararlar.md). Tablo şeması: [mimari-er.md](mimari-er.md). İşletme ekibine devir belgesi (iç belge).
 
 ## Özet
 
@@ -211,7 +211,7 @@ Kodda var, tarifte yok: `saglik` alt komutu, `SonucBekleyici`, `RabbitBaglantisi
 - **A2** (engine): `Aktarici` zehirli satır tanımaz; kalıcı hata veren tek satır, `id` sırasıyla arkasındaki bütün bildirimleri tıkar.
 - **A3** (mimar): Olay `sonAn`dan eski görünürse kendi anıyla çözülür (`:91-95`). `AkanUretim.MiktarAnda` geri anda miktarı korur (`AkanUretim.cs:19`), ama `Capala` çapayı geri alabilir (`:29`). Bu yola ulaşılabildiği ya da testlendiği doğrulanmadı.
 - **A4** (Patron, kimlik): İskelet kimliği `X-Oyuncu` başlığı ve `?oyuncu=` sorgusudur (`KomutUclari.cs:18-22`, `BildirimGecidi.cs:133`); üretimde oturum çerezi (tarif 6.1) henüz yok ve yeni karar gerektirir.
-- **A5** (engine ve işletme ekibi): Sunucuda hız sınırı ve WebSocket kalp atışı yok (Y7); ters vekilin zaman aşımı ve hız sınırı sorusu [mimari-işletme ekibi.md](mimari-işletme ekibi.md) D4 ve D7'dedir.
+- **A5** (engine ve işletme ekibi): Sunucuda hız sınırı ve WebSocket kalp atışı yok (Y7); ters vekilin zaman aşımı ve hız sınırı sorusu işletme ekibine devir belgesi (iç belge) D4 ve D7'dedir.
 - **A6** (kural sahibi ve mimar): Test düzeneği `EtkiAni`'yi olaya da uygular, sunucu uygulamaz (`TestKit.cs:31-34,53-54` ↔ `ZamanliOlayDongusu.cs:97`); hangisinin doğru olduğu açık, kural testleri üretimin olay yolunu kanıtlamıyor. Bkz. [kod denetimi F5](inceleme-KAON-0031-kod.md).
 - **A7** (engine, açık iş; öneri değil): `RabbitBaglantisi.cs:39-42` `_yayinKanali`'nı declare'den önce atar; declare düşerse yarım kanal açık kalır ve sonraki çağrı declare'i atlar. Bkz. [kod denetimi F1](inceleme-KAON-0031-kod.md).
 - **A8** (infografik): `mimari-infografik.svg:59` "Zamanlı olaylar" → "Tek yazıcı" okunu düz (eşzamanlı) çizer; LLD'de olay satırı `olay` tablosunda bekler, yazıcı döngüsü vakti gelince kendisi seçer (§3-4, bildirim yoksa 1 sn yoklama), yani eşzamansızdır; çizim dili kesikli oku eşzamansız sayar (`:58`). Ok yanlış; SVG'ye dokunulmadı, sahibi düzeltir. (KAON-0031'de SVG düzeltildi)

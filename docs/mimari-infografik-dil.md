@@ -8,7 +8,7 @@ Yalnız değişenler; geri kalan KAON-0031 düzeni aynen durur.
 - Yeni, kutusuz şerit (y 536-560): iki taraflı olay zinciri "gönder: saldıran bölüm → varış: hedef bölüm → dönüş: saldıran bölüm" (iki kesik, açık uçlu ok: olay, bekleme yok) ve "Bekleyen komut: bekliyor → başladı / iptal" notu. Bileşen eklenmedi; yalnız ADR-0012'deki akış.
 - Başlık satırları: sabit sayılar (hedef oyuncu, havuz tavanları, `max_connections`) kaldırıldı; ölçüm sayıları [server/yuk-sonuclari/2026-12-16-olcekli.md](../server/yuk-sonuclari/2026-12-16-olcekli.md) belgesine bağlandı. "ADR-0012 öneri; komut yolu kararı (S1) Patron'da" notu başlıkta. PostgreSQL kutusunda ölçülen darboğaz adıyla yazılı (WAL yazımı). Kapasite ya da süre sayısı çizilmedi.
 - Ana kararlar: 0005 "Üç rol, tek ikili" (yazıcı kısmı 0012'ye geçti), 0012 satırı eklendi (öneri).
-- Çizilmeyenler: işletme ekibi'nın 45 sn kapanış ve WebSocket 30 sn notları SVG'de yoktu, eklenmedi; belgelerde korunur.
+- Çizilmeyenler: işletme ekibinin 45 sn kapanış ve WebSocket 30 sn notları SVG'de yoktu, eklenmedi; belgelerde korunur.
 
 ## Özet
 - Tek sayfa SVG, düz renk, filtre ve gradyan yok, dış kaynak yok, sistem yazı tipi.
@@ -32,7 +32,7 @@ Yalnız değişenler; geri kalan KAON-0031 düzeni aynen durur.
 | 1 (ana yol) | 236, 120 | Oyuncu/istemci | API | Gelen kutusu | N oyun işçisi | PostgreSQL |
 | 2 (dönüş) | 396, 120 | | WebSocket geçidi | boş (ok geçer) | RabbitMQ | Outbox |
 | Not şeridi | 530-565 | Olay zinciri (x 40-580) | | | Bekleyen komut notu (x 680) | |
-| Şerit | 580, 90 | işletme ekibi işletme katmanı: x 40 → 1200, tam genişlik | | | | |
+| Şerit | 580, 90 | İşletme ekibi işletme katmanı: x 40 → 1200, tam genişlik | | | | |
 
 Başlık y 40 (28 kalın). Gösterge (renk ve ok anahtarı) y 690-750, sol hizalı. Sıra, okların kesişmemesi için seçildi; mimari belge farklı bir akış söylerse sıra o belgeye uyar, kural (soldan sağa, dönüş altta) kalır.
 

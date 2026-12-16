@@ -1,6 +1,6 @@
 # Kalıcı oyun sunucusu mimarisi: büyüme, işletme ve yayın (bölüm 8-9)
 
-Direktif: KAON-0024. **Durum: öneri.** Patron onaylayana kadar bağlayıcı değildir. [sunucu-mimarisi.md](sunucu-mimarisi.md) bölüm 1-3 ve [sunucu-mimarisi-akislar.md](sunucu-mimarisi-akislar.md) bölüm 4-7 üzerine kurulur. İşletme (sunucu, yedek, izleme, dağıtım) işletme ekibi'nındır; burada yalnızca tasarım, sınır ve istek listesi var. Sayılar tahmindir, ölçülmedi.
+Direktif: KAON-0024. **Durum: öneri.** Patron onaylayana kadar bağlayıcı değildir. [sunucu-mimarisi.md](sunucu-mimarisi.md) bölüm 1-3 ve [sunucu-mimarisi-akislar.md](sunucu-mimarisi-akislar.md) bölüm 4-7 üzerine kurulur. İşletme (sunucu, yedek, izleme, dağıtım) işletme ekibinindir; burada yalnızca tasarım, sınır ve istek listesi var. Sayılar tahmindir, ölçülmedi.
 
 ## Özet
 
@@ -9,7 +9,7 @@ Direktif: KAON-0024. **Durum: öneri.** Patron onaylayana kadar bağlayıcı de�
 - **Redis** ancak API birden çok kopyaya çıkınca (paylaşılan hız sınırı) ya da çevrimiçi bilgisi geçitler arasında gerekince girer (ADR-0004'ün koşulları).
 - **Gözlemlenebilirlik:** JSON log, Prometheus metrik, OpenTelemetry iz. Oyunun "neden"i log'da değil PostgreSQL'deki girdi satırlarındadır. Ana alarm: vakti geçmiş işlenmemiş girdi (ADR-0009).
 - **Yayın:** tek VPS'te docker compose; sonra veritabanı ayrı makineye; en son çok makine. Tek imaj, rol bir argümandır.
-- **işletme ekibi'ya istek listesi** 9.4'te, sayılarla.
+- **İşletme ekibine istek listesi** 9.4'te, sayılarla.
 
 ## 8. Büyüme yolu: 1000'den 10000 oyuncuya
 
@@ -62,7 +62,7 @@ Varsayım: 1000 günlük aktif ve akşam 300 eşzamanlı oyuncu, on katına çı
 | Açık WebSocket bağlantısı, gönderilen bildirim | Geçit sağlığı |
 | HTTP istek süresi ve hata oranı (uca göre) | API sağlığı |
 
-PostgreSQL ve RabbitMQ'nun kendi metrikleri hazır dışa aktarıcılarla toplanır (işletme ekibi'nın seçimi).
+PostgreSQL ve RabbitMQ'nun kendi metrikleri hazır dışa aktarıcılarla toplanır (işletme ekibinin seçimi).
 
 **İz:** OpenTelemetry, OTLP ile. Bir komutun izi API'de başlar; iz bağlamı gelen kutusu ve giden kutusu satırında taşınır, böylece işçi ve geçit aynı izi sürdürür. Örnekleme oranı düşük (ör. %10), hatalar tam (doğrulanacak). İz isteğe bağlıdır; alıcı yoksa kapalı çalışır.
 
@@ -74,7 +74,7 @@ PostgreSQL ve RabbitMQ'nun kendi metrikleri hazır dışa aktarıcılarla toplan
 | --- | --- | --- |
 | **A. Tek VPS** | İlk sürüm, 1000 oyuncu | Docker compose: ters vekil (TLS), api, isci, gecit, postgres, rabbitmq; ileride gozcu. Kalıcı birimler: PostgreSQL verisi, RabbitMQ verisi |
 | **B. İki makine** | PostgreSQL belleği ya da diski uygulamayla yarışınca | Veritabanı makinesi: PostgreSQL. Uygulama makinesi: kalan her şey |
-| **C. Çok makine** | 10000 yolunda, ölçüm gösterince | N uygulama makinesi (api ve gecit kopyaları, bölge yazıcıları), PostgreSQL birincil ve okuma kopyası, tek RabbitMQ. Orkestratör seçimi işletme ekibi'nın |
+| **C. Çok makine** | 10000 yolunda, ölçüm gösterince | N uygulama makinesi (api ve gecit kopyaları, bölge yazıcıları), PostgreSQL birincil ve okuma kopyası, tek RabbitMQ. Orkestratör seçimi işletme ekibinin |
 
 - **Tek imaj:** aynı Go ikilisi, rol bir argümandır. Yapılandırma ortam değişkeniyle, gizli bilgi dosya ya da ortam değişkeniyle gelir; imajda ve depoda yoktur.
 - **Yayın sırası:** (1) şema taşıması, geriye uyumlu üç adımlı kurala göre (teknoloji-karari.md); (2) işçi: eskisi kilidi bırakır, yenisi alır, birkaç saniyelik ara olaylarda kayıp yaratmaz (akislar.md, 5.5); (3) api ve gecit sırayla yeniden başlatılır, istemciler yeniden bağlanıp okur.
@@ -83,14 +83,14 @@ PostgreSQL ve RabbitMQ'nun kendi metrikleri hazır dışa aktarıcılarla toplan
 
 ### 9.3 Sınır: KAON ne verir, işletme ekibi ne yapar
 
-| KAON verir | işletme ekibi yapar |
+| KAON verir | İşletme ekibi yapar |
 | --- | --- |
 | İmaj, compose dosyası, taşıma komutu, sağlık uçları | Makine, ağ, TLS, ters vekil, dağıtım |
 | Metrik listesi ve her alarmın anlamı, ilk müdahale notu | Toplama, saklama, alarm yönlendirme |
 | Yedekten dönüş sonrası doğrulama adımı (işçi geçmişi işler, sayımlar tutar) | Yedek alma, saklama, geri yükleme denemesi |
 | Yük denemesi için tohum verisi ve komut karışımı | Yük denemesinin ortamı ve koşturulması |
 
-### 9.4 işletme ekibi'ya istek listesi
+### 9.4 İşletme ekibine istek listesi
 
 | # | İstek | Sayı (1000 oyuncu) | Not |
 | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ PostgreSQL ve RabbitMQ'nun kendi metrikleri hazır dışa aktarıcılarla toplan
 | 7 | Metrik | 15 sn kazıma, 30 gün saklama | Alarm: vakti geçmiş girdi > 60 sn (acil); giden kutusu en eski > 5 dk; yazıcı yok > 1 dk; disk > %80; yedek başarısız |
 | 8 | İz | OTLP alıcısı, 7 gün saklama | İsteğe bağlı; ilk sürümde ertelenebilir |
 | 9 | Ağ | Alan adı, TLS; ters vekil WebSocket yükseltmesini geçirir, boşta zaman aşımı ≥ 60 sn | Kalp atışı ~30 sn |
-| 10 | Yük denemesi | işletme ekibi'nın hedefi: 1000 bağlantı, saniyede 100 komut, aynı ana düşen 500 olay | Aşama 2'de; sonuç sayılarla |
+| 10 | Yük denemesi | İşletme ekibinin hedefi: 1000 bağlantı, saniyede 100 komut, aynı ana düşen 500 olay | Aşama 2'de; sonuç sayılarla |
 
 ## Açık sorular
 

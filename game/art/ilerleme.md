@@ -5,7 +5,7 @@ Bağlam özetlenirse buradan devam edilir. Betik: `game/art/blender/kaon_render.
 ## Durum: TAMAM (ilk tur)
 
 Komut (BİREBİR, düz bölü):
-`<blender> --background --factory-startup --python-exit-code 1 --python <kaon>/game/art/blender/kaon_render.py -- --root <kaon> --samples 128 --jobs bina:duglumu:1 ... isci:yamali ortam:odun ortam:tekne`
+`<blender>/blender.exe --background --factory-startup --python-exit-code 1 --python <şirket kökü>/game/art/blender/kaon_render.py -- --root <şirket kökü> --samples 128 --jobs bina:duglumu:1 ... isci:yamali ortam:odun ortam:tekne`
 Kontrol levhası: `-- --root ... --sheet <aynı boyutlu adlar>` (yalnız tmp; bina ile işçi karıştırılmaz).
 
 ## Sıra

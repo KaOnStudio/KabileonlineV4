@@ -17,11 +17,11 @@ flowchart LR
   oyuncu["Oyuncu<br/>tarayıcıda oynar"]
   yonetici["Yönetici KAON<br/>içerik ve kural sürümü yayımlar"]
   sistem["Kabile Online<br/>oyun sunucusu ve istemci"]
-  işletme ekibi["işletme ekibi işletimi<br/>VPS, TLS, yedek, izleme"]
+  isletme["İşletme ekibi<br/>VPS, TLS, yedek, izleme"]
   dm["Dil modeli hizmeti<br/>isteğe bağlı, Patron kararı"]
   oyuncu -- "komut: HTTPS, bildirim: WebSocket" --> sistem
   yonetici -- "içerik sürümü, yönetim komutu" --> sistem
-  işletme ekibi -- "yedek alır, log ve metrik toplar" --> sistem
+  isletme -- "yedek alır, log ve metrik toplar" --> sistem
   sistem -. "yalnızca metin ister" .-> dm
 ```
 
@@ -124,7 +124,7 @@ Geçit durumsuzdur; kaçırılanı yeniden oynatmaz, istemci API'den okur.
 | Kural çekirdeği | Saf fonksiyon: aynı durum ve girdi, aynı sonuç | Veritabanı, saat ve ağ içe aktaramaz (linter ile denetlenir) |
 | PostgreSQL | Durum, gelen/giden kutusu, olay tablosu, raporlar, sürümler | Kural içermez; yalnız bütünlük kısıtları |
 | RabbitMQ | İşlenmiş olayların dağıtımı | Zamanlı olay, komut, durum taşımaz; gerçek değildir |
-| işletme ekibi | Makine, TLS, yedek, toplama, alarm, dağıtım | Oyun kuralı |
+| İşletme ekibi | Makine, TLS, yedek, toplama, alarm, dağıtım | Oyun kuralı |
 | KAON | İmaj, compose, taşıma komutu, sağlık uçları, metrik listesi | Sunucu işletimi |
 
 ## 5. Dış bağımlılıklar
@@ -137,7 +137,7 @@ Geçit durumsuzdur; kaçırılanı yeniden oynatmaz, istemci API'den okur.
 | Dil modeli hizmeti | İzleyen YZ metni; isteğe bağlı | Oyun etkilenmez; hesap verisi dışarı gitmez |
 | NuGet paketleri | Npgsql, Dapper, RabbitMQ istemcisi; her paket [iskelet-tarifi.md](iskelet-tarifi.md)'nde gerekçeli | Sürüm ve lisans izlenir (ADR-0001) |
 
-Bağlantı bütçesi: havuz tavanları api 30, gecit 5; işçi başına havuz 5 (tarif K9); PostgreSQL `max_connections = 100`. İşçi sayısı değişince bütçe yeniden hesaplanır ([ADR-0012](adr/ADR-0012-olceklenen-olay-isleme.md), [tarif K9](olcekli-isleme-tarifi.md); eski tavan: ADR-0005). Çoklu işçi ve k8s işletme notları: [mimari-işletme ekibi.md](mimari-işletme ekibi.md) bölüm 6.
+Bağlantı bütçesi: havuz tavanları api 30, gecit 5; işçi başına havuz 5 (tarif K9); PostgreSQL `max_connections = 100`. İşçi sayısı değişince bütçe yeniden hesaplanır ([ADR-0012](adr/ADR-0012-olceklenen-olay-isleme.md), [tarif K9](olcekli-isleme-tarifi.md); eski tavan: ADR-0005). Çoklu işçi ve k8s işletme notları: işletme ekibine devir belgesi (iç belge) bölüm 6.
 
 ## 6. Yayın topolojisi
 

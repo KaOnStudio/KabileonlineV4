@@ -9,7 +9,7 @@ Direktif: KAON-0024. **Durum: öneri.** Patron onaylayana kadar bağlayıcı de�
 - **RabbitMQ dar bir rolle öneriliyor:** yalnızca işlenmiş olayları yan tüketicilere (bildirim geçidi, izleyen YZ) dağıtır. Oyunun kritik yolunda değildir; çökerse oyun sürer. Gerekçesi yük değil, yalıtımdır.
 - **Redis ilk sürümde önerilmiyor.** Bugün PostgreSQL'in, RabbitMQ'nun ya da süreç belleğinin yapmadığı bir işi yok. Ne zaman gireceği ADR-0004'te yazılı.
 - **Düzen:** tek .NET uygulaması, üç rol (api, işçi, geçit). Dünyanın durumunu tek yazıcı değiştirir.
-- **işletme ekibi ile:** yük ve Redis konusunda katılıyorum. RabbitMQ'da ayrılıyorum; gerekçem yük değil, yalıtım.
+- **İşletme ekibi ile:** yük ve Redis konusunda katılıyorum. RabbitMQ'da ayrılıyorum; gerekçem yük değil, yalıtım.
 - **Gerilim:** Patron'un "her ayrıntısına erişilen yapı" isteği servis sayısıyla değil, net sınırlarla ve her değişikliğin kayıtlı nedeniyle karşılanır.
 
 ## 0. Kuraldan çıkan gereksinim
@@ -21,7 +21,7 @@ Mimariye kural yön verir, mimari kuralı kısmaz. [oyun-yonu.md](oyun-yonu.md) 
 - **Adil zaman:** olay, kendi anının sırasıyla çözülür. Çevrimdışı oyuncu ya da kapalı sunucu sonucu değiştirmez.
 - **Aynı köye aynı anda varan saldırılar** toplanmaz, sırayla çözülür. Aynı komut iki kez gelirse ikinci etki doğmaz.
 - **İzleyen YZ** oyuncu gibi davranır: okur, komutla yazar.
-- **Yük (varsayım):** 1000 günlük aktif, akşam 300 eşzamanlı oyuncu. Tepede saniyede ~30 komut ve ~20 olay. işletme ekibi'nın deneme hedefi: 1000 bağlantı, saniyede 100 komut, aynı ana düşen 500 olay. "1000 aktif" günlük mü eşzamanlı mı sorusu hâlâ açık.
+- **Yük (varsayım):** 1000 günlük aktif, akşam 300 eşzamanlı oyuncu. Tepede saniyede ~30 komut ve ~20 olay. İşletme ekibinin deneme hedefi: 1000 bağlantı, saniyede 100 komut, aynı ana düşen 500 olay. "1000 aktif" günlük mü eşzamanlı mı sorusu hâlâ açık.
 
 ## 1. Dil seçimi
 
@@ -57,9 +57,9 @@ Mimariye kural yön verir, mimari kuralı kısmaz. [oyun-yonu.md](oyun-yonu.md) 
 
 ## 2. Bileşen rolleri
 
-### 2.0 işletme ekibi'nın analizine göre
+### 2.0 İşletme ekibinin analizine göre
 
-| işletme ekibi'nın görüşü | Benim görüşüm | Gerekçe |
+| İşletme ekibinin görüşü | Benim görüşüm | Gerekçe |
 | --- | --- | --- |
 | Tek yazıcı modeli | Katılıyorum (ADR-0005) | Sıra, tekrar oynatma ve aynı ana düşen saldırılar kilit yarışına değil, tek sıraya bağlanır |
 | Zamanlı olaylar için `due_at` tablosu | Katılıyorum | Olay tablosu zamanlayıcının kuyruğunun kendisidir; RabbitMQ'ya taşınmaz (2.2) |
@@ -74,7 +74,7 @@ Mimariye kural yön verir, mimari kuralı kısmaz. [oyun-yonu.md](oyun-yonu.md) 
 - **Taşıdığı:** hesap ve oturum, köy durumu (kaynak başına miktar, oran, tavan, son hesap anı), zamanlı olay tablosu `(an, sıra no, tür, hedef, yük, kural sürümü)`, komut gelen kutusu (istek kimliği tekil), giden kutusu, savaş ve olay raporları, sıralama anlık görüntüleri, şema ve içerik sürümleri.
 - **Gerçeğin kaynağı mı?** Evet, tek kaynaktır. Her durum değişikliğinin nedeni (bir komut ya da bir olay) aynı veritabanında bir satırdır. Bu, "her ayrıntıya erişim" isteğinin asıl karşılığıdır: herhangi bir anın durumu sorgulanabilir ve kayıtlı girdilerden yeniden hesaplanabilir.
 - **Çökerse:** API yazamaz ve okuyamaz, oyun durur. İşlenmiş hiçbir şey kaybolmaz (WAL). Yeniden açılınca işçi vakti geçmiş olayları kendi anlarıyla sırayla işler; adalet bozulmaz, yalnızca ekran gecikir.
-- **Verisini kaybederse:** işletme ekibi'nın aldığı temel yedek ve WAL arşivinden belirli bir ana dönülür. İstek: en çok 5 dakika kayıp (önceki istek aynen). O dakikaların emeği yiter; oyunculara duyurulur.
+- **Verisini kaybederse:** işletme ekibinin aldığı temel yedek ve WAL arşivinden belirli bir ana dönülür. İstek: en çok 5 dakika kayıp (önceki istek aynen). O dakikaların emeği yiter; oyunculara duyurulur.
 - **Olmasaydı:** oyun olmazdı. Kalıcılık, tekillik, sıralı olay kuyruğu ve geçmiş için başka bir yer yok.
 - **Kuralı tetikleyiciye gömmeyiz:** kural Go'daki saf çekirdektedir. Veritabanında yalnızca bütünlük kısıtları (tekil istek kimliği, yabancı anahtar) durur.
 
@@ -125,11 +125,11 @@ flowchart LR
   oyuncu["Oyuncu<br/>tarayıcıda oynar"]
   yonetici["Yönetici (KAON)<br/>içerik ve kural sürümü yayımlar"]
   sistem["Kabile Online<br/>oyun sunucusu ve istemci"]
-  işletme ekibi["işletme ekibi işletimi<br/>VPS, yedek, izleme"]
+  isletme["İşletme ekibi<br/>VPS, yedek, izleme"]
   dm["Dil modeli hizmeti<br/>isteğe bağlı, Patron kararı"]
   oyuncu -- "komut: HTTPS / bildirim: WebSocket" --> sistem
   yonetici -- "içerik sürümü, yönetim komutu" --> sistem
-  işletme ekibi -- "yedek alır, log ve metrik toplar" --> sistem
+  isletme -- "yedek alır, log ve metrik toplar" --> sistem
   sistem -. "yalnızca metin ister" .-> dm
 ```
 
@@ -205,4 +205,4 @@ flowchart LR
 ## Bölüm 4-9
 
 - [sunucu-mimarisi-akislar.md](sunucu-mimarisi-akislar.md): 4. olay akışı, 5. tutarlılık modeli, 6. gerçek zaman, 7. izleyen YZ (ADR-0006, 0007, 0008).
-- [sunucu-mimarisi-isletme.md](sunucu-mimarisi-isletme.md): 8. büyüme yolu, 9. işletme ve yayın, işletme ekibi'ya istek listesi (ADR-0009, 0010).
+- [sunucu-mimarisi-isletme.md](sunucu-mimarisi-isletme.md): 8. büyüme yolu, 9. işletme ve yayın, işletme ekibine istek listesi (ADR-0009, 0010).

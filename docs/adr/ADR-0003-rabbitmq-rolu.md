@@ -6,7 +6,7 @@
 
 ## Bağlam
 
-Patron RabbitMQ istiyor (P3); kabul 2 gerekçesi olmayan bileşeni yasaklıyor. işletme ekibi ileti kuyruğunu 1000 oyuncunun yükü için gereksiz buldu. Yük açısından işletme ekibi haklıdır. Ama yazıcının işlediği olayları dinleyecek yan tüketiciler var: bildirim geçidi, ileride izleyen YZ (dil modeli çağırabilir, yavaş ve hataya açık), e-posta ya da web push.
+Patron RabbitMQ istiyor (P3); kabul 2 gerekçesi olmayan bileşeni yasaklıyor. İşletme ekibi ileti kuyruğunu 1000 oyuncunun yükü için gereksiz buldu. Yük açısından işletme ekibi haklıdır. Ama yazıcının işlediği olayları dinleyecek yan tüketiciler var: bildirim geçidi, ileride izleyen YZ (dil modeli çağırabilir, yavaş ve hataya açık), e-posta ya da web push.
 
 ## Karar
 

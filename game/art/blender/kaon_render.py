@@ -174,8 +174,8 @@ def make_mats(halk):
     M['stone'] = proc('taş', hexc('#8c8474'), 'cells', 2.2, (1, 1, 1.4), 0.22, 0.95, 0.9, edge=0.09)
     M['brick'] = proc('tuğla', hexc('#a4694c'), 'cells', 3.2, (1, 1, 2.4), 0.18, 0.9, 0.8, edge=0.07)
     M['roof'] = proc('çatı', hexc(P['cati'], 1.25), 'cells', 2.6, (1, 1, 1.7), 0.2, 0.7, 0.7, edge=0.10)
-    M['metal'] = proc('metal', hexc('#4a4642'), 'plain', 6, var=0.2, rough=0.38, bump=0.2, metal=0.85)
-    M['anvil'] = proc('örs', hexc('#3a3a3e'), 'plain', 8, var=0.2, rough=0.33, bump=0.15, metal=0.9)
+    M['metal'] = proc('metal', hexc('#4a4642'), 'plain', 6, var=0.2, rough=0.45, bump=0.2, metal=0.5)
+    M['anvil'] = proc('örs', hexc('#3a3a3e'), 'plain', 8, var=0.2, rough=0.4, bump=0.15, metal=0.6)
     M['glass'] = proc('cam', hexc('#26333d'), 'plain', 3, var=0.1, rough=0.08, bump=0)
     M['ana'] = proc('ana', hexc(P['ana']), 'plain', 5, var=0.08, rough=0.6, bump=0.15)
     M['acik'] = proc('açık', hexc(P['acik']), 'plain', 5, var=0.06, rough=0.7, bump=0.1)
@@ -284,8 +284,8 @@ def A(name, bm, mat, loc=(0, 0, 0), rot=(0, 0, 0), smooth=False, bevel=0.0, pare
                 p.material_index = 1
     if smooth:
         for p in me.polygons:
-            p.use_smooth = True
-    ob = bpy.data.objects.new(name, me)
+            p.use_smooth = len(p.vertices) <= 4     # silindir kapakları (çokgen) düz kalır
+    ob =bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
     if parent is not None:
         ob.parent = parent
@@ -360,10 +360,10 @@ def setup(samples, res):
         pass
     bg = [n for n in w.node_tree.nodes if n.type == 'BACKGROUND'][0]
     bg.inputs['Color'].default_value = (0.60, 0.72, 0.95, 1)
-    bg.inputs['Strength'].default_value = 0.62
+    bg.inputs['Strength'].default_value = 0.95
     # tek anahtar ışık: sıcak, sol üst
     sun = bpy.data.lights.new('günes', 'SUN')
-    sun.energy = 3.4
+    sun.energy = 4.2
     sun.color = (1.0, 0.88, 0.70)
     sun.angle = math.radians(7)
     so = bpy.data.objects.new('günes', sun)
@@ -450,16 +450,16 @@ def worker(M, halk, loc, rotz=0.0, scale=1.0):
     A('önlük', bm_box(0.3, 0.03, 0.38), M['leather'], (0, -0.172, 0.7), bevel=0.01, parent=R)
     A('yaka', bm_torus(0.15, 0.045, 28, 8, 0.85), M['ana'], (0, 0, 1.03), smooth=True, parent=R)
     # kollar: sağ kol çekiçle havada, sol kol belde
-    limb('kol_r1', (0.25, 0, 0.95), (0.42, -0.02, 0.98), 0.075, M['cloth'], R)
-    limb('kol_r2', (0.42, -0.02, 0.98), (0.38, -0.14, 1.27), 0.058, M['skin'], R)
-    A('el_r', bm_sphere(0.068, 0.068, 0.068, u=12, v=8), M['skin'], (0.38, -0.14, 1.3), smooth=True, parent=R)
-    limb('sap', (0.38, -0.14, 1.12), (0.38, -0.14, 1.66), 0.022, M['wood_z'], R, 1.0)
-    A('çekiç', bm_box(0.22, 0.09, 0.09), M['metal'], (0.38, -0.14, 1.68), bevel=0.012, parent=R)
+    limb('kol_r1', (0.25, 0, 0.95), (0.47, -0.02, 0.98), 0.075, M['cloth'], R)
+    limb('kol_r2', (0.47, -0.02, 0.98), (0.58, -0.14, 1.27), 0.058, M['skin'], R)
+    A('el_r', bm_sphere(0.068, 0.068, 0.068, u=12, v=8), M['skin'], (0.58, -0.14, 1.3), smooth=True, parent=R)
+    limb('sap', (0.58, -0.14, 1.12), (0.58, -0.14, 1.66), 0.022, M['wood_z'], R, 1.0)
+    A('çekiç', bm_box(0.22, 0.09, 0.09), M['metal'], (0.58, -0.14, 1.68), bevel=0.012, parent=R)
     limb('kol_s1', (-0.25, 0, 0.95), (-0.41, 0.0, 0.79), 0.075, M['cloth'], R)
     limb('kol_s2', (-0.41, 0.0, 0.79), (-0.30, -0.1, 0.64), 0.058, M['skin'], R)
     A('el_s', bm_sphere(0.068, 0.068, 0.068, u=12, v=8), M['skin'], (-0.3, -0.1, 0.63), smooth=True, parent=R)
     # baş: çene hafif yukarıda
-    H = empty('baş', (0, 0, 1.0), (math.radians(-9), 0, 0), parent=R)
+    H = empty('baş', (0, 0, 1.0), (math.radians(-9), 0, 0), parent=R, scale=1.3)
     A('kafa', bm_sphere(0.26, 0.245, 0.26), M['skin'], (0, 0, 0.22), smooth=True, parent=H)
     for sx in (-1, 1):
         A('kulak', bm_sphere(0.045, 0.03, 0.06, u=10, v=8), M['skin'], (sx * 0.255, 0, 0.2), smooth=True, parent=H)
@@ -475,7 +475,7 @@ def worker(M, halk, loc, rotz=0.0, scale=1.0):
     cu.bevel_resolution = 3
     sp = cu.splines.new('BEZIER')
     sp.bezier_points.add(2)
-    pts = [(-0.088, -0.218, 0.14), (0.0, -0.236, 0.095), (0.088, -0.218, 0.14)]
+    pts = [(-0.1, -0.205, 0.125), (0.0, -0.232, 0.062), (0.1, -0.205, 0.125)]
     for bp, p in zip(sp.bezier_points, pts):
         bp.co = p
         bp.handle_left_type = bp.handle_right_type = 'AUTO'
@@ -532,13 +532,13 @@ def build_demirhane(M, halk, level):
     if rd:
         hb = DOOR_H - DOOR_W / 2
         A('kapı_kasa', bm_box(0.18, DOOR_W + 0.34, hb), M['wood_z'], (fx + 0.04, dy, z0 + hb / 2), bevel=0.03)
-        A('kapı_kasa_kemer', bm_cyl((DOOR_W + 0.34) / 2, 0.18, 28), M['wood_z'], (fx + 0.04, dy, z0 + hb), rot_ax['x'], smooth=True, bevel=0.03)
+        A('kapı_kasa_kemer', bm_cyl((DOOR_W + 0.34) / 2, 0.18, 28), M['wood_z'], (fx + 0.04, dy, z0 + hb), rot_ax['x'], smooth=True)
         A('kapı', bm_box(0.12, DOOR_W, hb), M['door'], (fx + 0.1, dy, z0 + hb / 2), bevel=0.02)
-        A('kapı_kemer', bm_cyl(DOOR_W / 2, 0.12, 28), M['door'], (fx + 0.1, dy, z0 + hb), rot_ax['x'], smooth=True, bevel=0.02)
+        A('kapı_kemer', bm_cyl(DOOR_W / 2, 0.14, 28), M['door'], (fx + 0.11, dy, z0 + hb), rot_ax['x'], smooth=True)
     else:
         A('kapı_kasa', bm_box(0.18, DOOR_W + 0.34, DOOR_H + 0.17), M['wood_z'], (fx + 0.04, dy, z0 + (DOOR_H + 0.17) / 2), bevel=0.03)
         A('kapı', bm_box(0.12, DOOR_W, DOOR_H), M['door'], (fx + 0.1, dy, z0 + DOOR_H / 2), bevel=0.02)
-    for zz in (0.5, 1.4):
+    for zz in (0.45, 1.0):
         A('kapı_kuşak', bm_box(0.04, DOOR_W, 0.09), M['metal'], (fx + 0.18, dy, z0 + zz), bevel=0.01)
     A('kapı_kol', bm_sphere(0.05, 0.05, 0.05, u=10, v=8), M['metal'], (fx + 0.2, dy + 0.33, z0 + 1.0), smooth=True)
     A('eşik', bm_box(0.5, DOOR_W + 0.2, 0.08), M['stone'], (fx + 0.22, dy, z0 + 0.04), bevel=0.02)
@@ -720,7 +720,7 @@ def run_job(job):
     shadow_catcher(M)
     if kind == 'bina':
         build_demirhane(M, halk, level)
-        aim(co, OPT['ortho'] or 12.0, (0.2, 0.4, 3.2))
+        aim(co, OPT['ortho'] or 12.5, (0.6, 0.24, 2.5 + (1.2 if level == 3 else 0.0)))
     elif kind == 'isci':
         worker(M, halk, (0, 0, 0), 0.0)
         aim(co, OPT['ortho'] or 3.4, (0, 0, 0.95))

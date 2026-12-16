@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demirhane: eski SVG, yeni render, çıta (KAON-0027)</title>
+<style>
+  :root { --zemin:#efe6d2; --kart:#fbf7ec; --yazi:#3b3128; --soluk:#7a6c5c; --cizgi:#d8cbb0; --vurgu:#2f5d62; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--zemin); color:var(--yazi); font:15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:1280px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:34px 0 10px; border-bottom:2px solid var(--cizgi); padding-bottom:4px; }
+  p.alt { color:var(--soluk); margin:0 0 12px; }
+  .kart { background:var(--kart); border:1px solid var(--cizgi); border-radius:10px; padding:14px 16px; }
+  .cita { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:14px; }
+  .cita a { color:var(--vurgu); font-weight:600; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--cizgi); vertical-align:top; }
+  th { font-size:13px; color:var(--soluk); font-weight:600; }
+  .uc { display:grid; grid-template-columns:minmax(260px,1fr) minmax(520px,2fr) minmax(260px,1fr); gap:14px; align-items:start; }
+  @media (max-width:1000px) { .uc { grid-template-columns:1fr; } }
+  .uc img { display:block; max-width:100%; height:auto; }
+  .izgara { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+  .izgara figure { margin:0; text-align:center; font-size:12px; color:var(--soluk); }
+  .izgara img { width:100%; background:repeating-conic-gradient(#e6dcc4 0 25%, #f1e9d6 0 50%) 0 0/16px 16px; border-radius:6px; }
+  .puan td.bos { background:#fff; min-width:70px; height:30px; }
+  .baglam { background:linear-gradient(135deg,#cdbf94 0%,#b9c48f 100%); border-radius:10px; padding:18px 10px 6px; }
+  .sahne { display:flex; justify-content:center; align-items:flex-end; gap:0; flex-wrap:wrap; }
+  .sahne img { width:min(46%, 380px); height:auto; }
+  .sahne .kucuk { width:min(16%, 130px); }
+  .pafta { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 4px; align-items:flex-end; }
+  .pafta figure { margin:0; font-size:11px; color:var(--soluk); text-align:center; }
+  .pafta img { width:64px; height:auto; image-rendering:auto; background:#cdbf94; }
+  .etiket { font-size:12px; color:var(--soluk); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Demirhane: eski SVG, yeni render, çıta</h1>
+  <p class="alt">KAON-0027. Bu sayfa tek ve statiktir. Çıtaya yalnızca bağlantı verilir; dış sitelerden görsel alınmamıştır. Puanları sanat yönetmeni verdi (render'lar açılıp görüldü); son söz Patron'un gözüdür.</p>
+
+  <h2>1. Çıta şeridi</h2>
+  <div class="cita">
+    <div class="kart">
+      <a href="https://www.travian.com/" rel="noopener noreferrer" target="_blank">Travian (resmi sayfa)</a>
+      <p class="etiket">Gözlem, doğrulanmadı: yumuşak gün ışığı, toprak tonları, taş ahşap saman kiremit ayrı okunur, bina çevresinde eşya.</p>
+    </div>
+    <div class="kart">
+      <a href="https://forgeofempires.com/" rel="noopener noreferrer" target="_blank">Forge of Empires (resmi sayfa)</a>
+      <p class="etiket">Modellenip render edilmiş bina, sabit render ışığı, kısıtlı palet ve hedefli vurgu, her çağın kendi biçim dili.</p>
+    </div>
+    <div class="kart" style="grid-column:1/-1">
+      <table>
+        <tr><th>Ölçüt</th><th>Bizim için sınanabilir eşik (docs/uretim-plani.md, bölüm 1)</th></tr>
+        <tr><td>Işık ve gölge</td><td>Sol üstten tek anahtar ışık, gökyüzü dolgu. Yüzlerde geçişli ton, iç köşede AO, yumuşak taban gölgesi. Gri tonda üç yüz seçilmeli.</td></tr>
+        <tr><td>Malzeme dokusu</td><td>256 px'te en az üç malzeme adıyla söylenebilmeli: duvar, çatı örtüsü, metal veya ahşap.</td></tr>
+        <tr><td>Ayrıntı yoğunluğu</td><td>256 px'te 8-15 okunur öğe, kenar pahı, 2-3 çevre öğesi. 64 px'te siluet bozulmamalı.</td></tr>
+        <tr><td>Ölçek</td><td>Kapı yüksekliği her binada aynı birim. Eşyalar kapıya göre boyutlanır (örs kapıdan küçük).</td></tr>
+        <tr><td>Renk derinliği</td><td>Düşük doygunluk, sıcak ışık, soğuk gölge. Halk rengi yalnızca vurgu alanında.</td></tr>
+        <tr><td>Seviye farkı</td><td>Kademe yalnızca boyu değil yapıyı ya da malzemeyi de değiştirir. 64 px gri tonda ayırt edilmeli.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>2. Üç sütun: eski SVG, yeni render, puan</h2>
+  <div class="uc">
+    <div class="kart">
+      <strong>Eski: demirhane-pafta.svg</strong>
+      <img src="demirhane-pafta.svg" alt="Eski SVG Demirhane paftası">
+    </div>
+    <div class="kart">
+      <strong>Yeni: Blender render (256 px WebP)</strong>
+      <div class="izgara">
+        <figure><img src="../render/demirhane-duglumu-s1@2x.webp" alt="Demirhane Düğümlü S1" width="256" height="320">Düğümlü S1</figure>
+        <figure><img src="../render/demirhane-duglumu-s2@2x.webp" alt="Demirhane Düğümlü S2" width="256" height="320">Düğümlü S2</figure>
+        <figure><img src="../render/demirhane-duglumu-s3@2x.webp" alt="Demirhane Düğümlü S3" width="256" height="320">Düğümlü S3</figure>
+        <figure><img src="../render/demirhane-yamali-s1@2x.webp" alt="Demirhane Yamalı S1" width="256" height="320">Yamalı S1</figure>
+        <figure><img src="../render/demirhane-yamali-s2@2x.webp" alt="Demirhane Yamalı S2" width="256" height="320">Yamalı S2</figure>
+        <figure><img src="../render/demirhane-yamali-s3@2x.webp" alt="Demirhane Yamalı S3" width="256" height="320">Yamalı S3</figure>
+      </div>
+    </div>
+    <div class="kart puan">
+      <strong>Puan (0-3, yönetmen)</strong>
+      <table>
+        <tr><th>Ölçüt</th><th>Eski SVG</th><th>Yeni render</th></tr>
+        <tr><td>Işık ve gölge</td><td>1</td><td><strong>2</strong><br><span class="etiket">Sol üst sıcak ışık, sağa yumuşak taban gölgesi, kubbede geçiş. Gri 64 px'te sol ve sağ yüz farkı zayıf.</span></td></tr>
+        <tr><td>Malzeme dokusu</td><td>0</td><td><strong>2</strong><br><span class="etiket">Taş döşeme çatı, sıva, ahşap, tuğla ve taş baca adıyla söylenir. Çatı tek desen.</span></td></tr>
+        <tr><td>Ayrıntı yoğunluğu</td><td>0-1</td><td><strong>2</strong><br><span class="etiket">256 px'te yaklaşık 12 öğe: pencere, kapı kasası, kuşak, baca, örs, odun, tekne, işçi. Zemin kaidesi yok.</span></td></tr>
+        <tr><td>Ölçek</td><td>0</td><td><strong>2</strong><br><span class="etiket">Örs kapıdan çok küçük, işçi kapıdan kısa. İşçi oranı betikte sabit yazı, ölçülmedi.</span></td></tr>
+        <tr><td>Renk derinliği</td><td>1</td><td><strong>2</strong> (sınırda)<br><span class="etiket">Sıcak ışık ve düşük doygun malzeme var. Gölge gözle nötr görünüyor, soğuk fark zayıf, piksel ölçülmedi.</span></td></tr>
+        <tr><td>Seviye farkı</td><td>1-2</td><td><strong>2</strong><br><span class="etiket">Yan oda, taş temel, taş ve daha uzun baca. 64 px gri'de S1, S2 ve S3 ayrılır, S2 ile S3 farkı küçük (baca).</span></td></tr>
+      </table>
+      <p class="etiket">Eski sütun docs/uretim-plani.md bölüm 2'den. Hiçbir ölçüte 3 verilmedi: temiz, oyuncak gibi bir bina, el boyası inceliği yok. Ayrıntı docs/uretim-plani.md bölüm 8'de.</p>
+    </div>
+  </div>
+
+  <h2>3. Bağlam satırı</h2>
+  <p class="alt">Köy zemininde iki halkın S3 Demirhane'si, işçiler ve ortam parçaları yan yana. Zemin düz renk geçişidir (karo dokusu henüz yok).</p>
+  <div class="baglam">
+    <div class="sahne">
+      <img src="../render/demirhane-duglumu-s3@2x.webp" alt="Düğümlü S3">
+      <img src="../render/demirhane-yamali-s3@2x.webp" alt="Yamalı S3">
+    </div>
+    <div class="sahne">
+      <img class="kucuk" src="../render/isci-duglumu@2x.webp" alt="Düğümlü işçi">
+      <img class="kucuk" src="../render/ortam-odun@2x.webp" alt="Odun yığını">
+      <img class="kucuk" src="../render/ortam-tekne@2x.webp" alt="Su teknesi">
+      <img class="kucuk" src="../render/isci-yamali@2x.webp" alt="Yamalı işçi">
+    </div>
+  </div>
+  <div class="kart" style="margin-top:12px">
+    <strong>64 px pafta: renkli</strong>
+    <div class="pafta">
+      <figure><img src="../render/demirhane-duglumu-s1-64.webp" alt="" width="64" height="80"><br>D S1</figure>
+      <figure><img src="../render/demirhane-duglumu-s2-64.webp" alt="" width="64" height="80"><br>D S2</figure>
+      <figure><img src="../render/demirhane-duglumu-s3-64.webp" alt="" width="64" height="80"><br>D S3</figure>
+      <figure><img src="../render/demirhane-yamali-s1-64.webp" alt="" width="64" height="80"><br>Y S1</figure>
+      <figure><img src="../render/demirhane-yamali-s2-64.webp" alt="" width="64" height="80"><br>Y S2</figure>
+      <figure><img src="../render/demirhane-yamali-s3-64.webp" alt="" width="64" height="80"><br>Y S3</figure>
+      <figure><img src="../render/isci-duglumu-64.webp" alt="" width="64" height="64"><br>işçi D</figure>
+      <figure><img src="../render/isci-yamali-64.webp" alt="" width="64" height="64"><br>işçi Y</figure>
+      <figure><img src="../render/ortam-odun-64.webp" alt="" width="64" height="64"><br>odun</figure>
+      <figure><img src="../render/ortam-tekne-64.webp" alt="" width="64" height="64"><br>tekne</figure>
+    </div>
+    <strong>64 px pafta: gri ton</strong>
+    <div class="pafta">
+      <figure><img src="../render/demirhane-duglumu-s1-64-gri.webp" alt="" width="64" height="80"><br>D S1</figure>
+      <figure><img src="../render/demirhane-duglumu-s2-64-gri.webp" alt="" width="64" height="80"><br>D S2</figure>
+      <figure><img src="../render/demirhane-duglumu-s3-64-gri.webp" alt="" width="64" height="80"><br>D S3</figure>
+      <figure><img src="../render/demirhane-yamali-s1-64-gri.webp" alt="" width="64" height="80"><br>Y S1</figure>
+      <figure><img src="../render/demirhane-yamali-s2-64-gri.webp" alt="" width="64" height="80"><br>Y S2</figure>
+      <figure><img src="../render/demirhane-yamali-s3-64-gri.webp" alt="" width="64" height="80"><br>Y S3</figure>
+      <figure><img src="../render/isci-duglumu-64-gri.webp" alt="" width="64" height="64"><br>işçi D</figure>
+      <figure><img src="../render/isci-yamali-64-gri.webp" alt="" width="64" height="64"><br>işçi Y</figure>
+      <figure><img src="../render/ortam-odun-64-gri.webp" alt="" width="64" height="64"><br>odun</figure>
+      <figure><img src="../render/ortam-tekne-64-gri.webp" alt="" width="64" height="64"><br>tekne</figure>
+    </div>
+  </div>
+
+  <h2>4. Bedel satırı</h2>
+  <div class="kart">
+    <table>
+      <tr><th>Varlık</th><th>256 px WebP</th><th>128 px WebP</th><th>64 px (renkli / gri)</th><th>Render süresi</th></tr>
+      <tr><td>Düğümlü S1 / S2 / S3</td><td>15,1 / 15,3 / 16,8 KB</td><td>5,3 / 5,6 / 6,0 KB</td><td>2,4 / 2,5 / 2,6 KB (gri 2,3-2,5)</td><td>11,8 / 12,0 / 12,8 sn</td></tr>
+      <tr><td>Yamalı S1 / S2 / S3</td><td>15,4 / 15,9 / 17,3 KB</td><td>5,4 / 5,7 / 6,2 KB</td><td>2,5 / 2,6 / 2,7 KB (gri 2,4-2,6)</td><td>11,9 / 12,1 / 12,8 sn</td></tr>
+      <tr><td>İşçi Düğümlü / Yamalı</td><td>10,1 / 11,1 KB</td><td>3,8 / 4,1 KB</td><td>1,8 / 2,0 KB</td><td>8,0 / 8,1 sn</td></tr>
+      <tr><td>Odun yığını / tekne</td><td>9,9 / 8,9 KB</td><td>3,8 / 3,2 KB</td><td>1,7 / 1,6 KB</td><td>7,7 / 7,6 sn</td></tr>
+    </table>
+    <p class="etiket">Hepsi 60 KB eşiğinin altında (en büyüğü yaklaşık 17,3 KB). Blender 5.3.1, Cycles CPU, 128 örnek, OpenImageDenoise, sabit tohum. Render 768 px (bina 768x960) alınır, 3 kat küçültülerek 256 px, 6 kat küçültülerek 128 px, 12 kat küçültülerek 64 px yapılır. Ölçümler <code>render/manifest.json</code> dosyasındandır; 3x ara render'lar depoda değildir.</p>
+  </div>
+</main>
+</body>
+</html>

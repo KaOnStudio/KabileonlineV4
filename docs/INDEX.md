@@ -40,7 +40,8 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 | [gorsel-yon-teknik.md](gorsel-yon-teknik.md) | Öneri: 2B, izometrik 2.5B ve 3B'nin istemci katmanına, telefona, harita ölçeğine ve indirmeye etkisi; PixiJS ve Three.js'e geçiş eşikleri | KAON-0025 |
 | [gorsel-yon.md](gorsel-yon.md) | Öneri: 2B / izometrik 2.5B / 3B karşılaştırması ve tek tavsiye (vektör izometrik), tür örnekleri, altı üretim yöntemi tablosu, önerilen hat (parça setinden SVG), araçla seçenek; Patron onayı bekliyor | KAON-0025 |
 | [stil-rehberi.md](stil-rehberi.md) | Öneri: 2:1 dimetrik ızgara, palet ilkesi, ışık ve ton kuralı, halk ayrımı, arayüzle uyum, yapılmayacaklar, Demirhane örnek teslim tarifi, gorsel-dil ile çelişkiler | KAON-0025 |
-| [varlik-kayit.md](varlik-kayit.md) | Varlık kaynak ve lisans kaydı: kurallar, şablon, `game/web/gorsel/` dosyaları (özgün, KAON), kütüphane lisans notları | KAON-0025 |
+| [varlik-kayit.md](varlik-kayit.md) | Varlık kaynak ve lisans kaydı: kurallar, şablon, `game/web/gorsel/` dosyaları (özgün, KAON), Blender render dosyaları (6 satır, 43 dosya), Blender araç kaydı, kütüphane lisans notları | KAON-0027 |
+| [uretim-plani.md](uretim-plani.md) | Öneri: Travian ve FoE çıtası altı ölçüt, SVG paftanın puanı, hat karşılaştırması (tavsiye Blender + Python), araç ve uzman girdisi; bölüm 8: ilk Blender render turunun puanı (6 ölçütün 6'sı en az 2) ve 6 maddelik düzeltme listesi | KAON-0027 |
 | [gelistirme-plani.md](gelistirme-plani.md) | Öneri: işletme ekibi sınırı, kod öncesi kararlar, prototipin kalemleri, sahipleri ve maliyeti | KAON-0016 |
 | [prototip-paketleri.md](prototip-paketleri.md) | Prototipin npm paketleri, sürümleri, kurulum komutları, betikleri ve tsconfig ayarları | KAON-0018 |
 | [koy-ekrani.md](koy-ekrani.md) | Öneri: halk seçimi ve görünür köy ekranının metinle taslağı; kaynak şeridi, SVG sahne, bina paneli, sonraki hedef, iki bildirim anı, erişilebilirlik | KAON-0022 |

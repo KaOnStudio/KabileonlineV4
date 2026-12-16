@@ -40,6 +40,21 @@ Dayanak: `docs/gorsel-dil.md` 3. satır, "Çizim özgündür; referans görsel k
 | `game/web/gorsel/ornek/demirhane-pafta.svg` | depo içi | KAON | özgün, KAON | dayanak: KAON-0025 teslimi, game-development-visual | 2026-12-15 | KAON'un kendi işi | onayli |
 | `game/web/gorsel/ornek/README.md` | depo içi | KAON | özgün, KAON | dayanak: KAON-0025 teslimi, game-development-visual | 2026-12-15 | KAON'un kendi işi | onayli |
 
+### Blender render varlıkları (KAON-0027, kalem 9)
+
+Dayanak: aşağıdaki "Araç kaydı: Blender" bölümü ve `game/web/gorsel/render/manifest.json` (betik `game/art/blender/kaon_render.py`, Blender 5.3.1, Cycles CPU, 128 örnek, OpenImageDenoise, tohum 7, tarih 2026-12-16). Betiğin okunan kısımlarında (malzeme tanımları, sahne, kapı, çevre) malzeme prosedürel ve model koddan kuruluyor; dışarıdan doku, model ya da HDRI çağrısı görülmedi. Betiğin tamamı bu turda okunmadı. Dosyalar manifest'ten listelendi; görsel olarak açılanlar `docs/uretim-plani.md` bölüm 8'de yazılı. Her desen 4 dosyaya açılır: `@2x.webp`, `@1x.webp`, `-64.webp`, `-64-gri.webp`.
+
+| Varlık | Kaynak adresi | Yazar | Lisans (ad, sürüm) | Lisansın okunduğu adres | Okuma tarihi | Kullanım koşulu (atıf; paylaşım; ticari) | Durum |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `game/web/gorsel/render/demirhane-{duglumu,yamali}-{s1,s2,s3}{@2x,@1x,-64,-64-gri}.webp` (24 dosya) | depo içi | KAON | özgün, KAON (Blender render), Blender 5.3.1 | dayanak: manifest.json ve araç kaydı (bu belge). Blender çıktı hakkı yalnızca kılavuz cümlesi kadar onaylı | 2026-12-16 | KAON'un kendi işi | onayli |
+| `game/web/gorsel/render/isci-{duglumu,yamali}{@2x,@1x,-64,-64-gri}.webp` (8 dosya) | depo içi | KAON | özgün, KAON (Blender render), Blender 5.3.1 | dayanak: manifest.json ve araç kaydı (bu belge) | 2026-12-16 | KAON'un kendi işi | onayli |
+| `game/web/gorsel/render/ortam-{odun,tekne}{@2x,@1x,-64,-64-gri}.webp` (8 dosya) | depo içi | KAON | özgün, KAON (Blender render), Blender 5.3.1 | dayanak: manifest.json ve araç kaydı (bu belge) | 2026-12-16 | KAON'un kendi işi | onayli |
+| `game/web/gorsel/render/manifest.json` | depo içi | KAON | özgün, KAON | dayanak: betik çıktısı | 2026-12-16 | KAON'un kendi işi | onayli |
+| `game/art/blender/kaon_render.py` | depo içi | KAON | özgün, KAON | dayanak: KAON-0027 teslimi, game-art-assets | 2026-12-16 | KAON'un kendi işi | onayli |
+| `game/web/gorsel/ornek/karsilastirma.html` | depo içi | KAON | özgün, KAON | dayanak: KAON-0027 teslimi. Sayfada dış görsel yok, Travian ve Forge of Empires'a yalnızca bağlantı var | 2026-12-16 | KAON'un kendi işi | onayli |
+
+Not: Blender'ın GPL lisansı araç içindir; "Blender License" sayfası (blender.org) okunamadı, çıktı hakkına yalnızca kılavuz cümlesi kadar güvenilir ("The GPL only applies to the Blender application and not the artwork you create with it."). Bu belirsizlik Patron'a ayrı karar olarak duruyor. "Dışarıdan varlık yok" sonucu betiğin tamamı taranarak doğrulanmadı; ilk turda `game-art-assets`'e betikte `image` ya da dış dosya yükleyen çağrı olup olmadığını listelettirmek yeterli olur.
+
 Açık nokta: ürün deposunun kendi lisansı (KAON çizimlerini başkasının nasıl kullanabileceği) bu kaydın konusu değildir; Patron'a ayrı karar.
 
 ## Kütüphane notları (varlık satırı değildir)

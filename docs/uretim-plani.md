@@ -157,3 +157,50 @@ Okuma tarihi 2026-12-16. K ile işaretlenenler sayfanın kendisinden, A ile işa
 - A3: Dizin düzeni (`portable`): https://docs.blender.org/manual/en/5.2/advanced/blender_directory_layout.html
 - A4: FoE sanatçı portfolyoları: https://gustavnordgren.artstation.com/projects/8elW16 ve https://manuel_vormwald.artstation.com/projects/1NyV28
 - 403 verdi, okunamadı: https://www.blender.org/download/ , https://www.blender.org/about/license/ , komut satırı kılavuzu
+
+## 8. İlk render turu (KAON-0027)
+
+Tarih 2026-12-16. Puanı sanat yönetmeni verdi, bölüm 1'deki eşiklere göre, 0-3. Puanlar sayfada da var: `game/web/gorsel/ornek/karsilastirma.html`. Çıta (Travian, FoE) sayfaları bu turda açılmadı; karşılaştırma bölüm 1'deki yazılı tarife göre. Travian sütunu hâlâ gözlem, doğrulanmadı.
+
+**Neyi açıp gördüm:** Düğümlü S1, S2, S3 ve Yamalı S1, S2, S3 (256 px), iki işçi, odun yığını, tekne, altı bina için 64 px gri. **Açmadığım:** 128 px dosyalar, renkli 64 px dosyalar (yalnızca Düğümlü işçi açıldı), ortam ve Yamalı işçinin 64 px'i. **Ölçmedim:** piksel parlaklığı, gölge rengi, kapı-işçi oranı. Bu araçla piksel ölçülemiyor; ilgili puan notlarında "gözle" yazıyor.
+
+### Puan tablosu
+
+| Ölçüt | Eski SVG | Yeni render | Gerekçe (render'dan) |
+| --- | --- | --- | --- |
+| Işık ve gölge | 1 | 2 | Sol üst sıcak güneş (betikte 1,0-0,88-0,70), sağa yumuşak taban gölgesi, kubbe ve baca gövdesinde geçişli ton, kapı altında koyulaşma. Gri 64 px'te üç yüz tam seçilmiyor: çatı ve gövde parlaklığı yakın |
+| Malzeme dokusu | 0 | 2 | Taş döşeme çatı, sıva, ahşap kuşak ve kapı, tuğla ya da taş baca adıyla söylenir. Çatı iki halkta da tek ve aynı tür desen; kiremit sırası yok. FoE'nin "gerçekçi ayrıntı"sı değil |
+| Ayrıntı yoğunluğu | 0-1 | 2 | 256 px'te yaklaşık 12 öğe: çerçeveli pencere, kapı kasası, kuşak, tepe süsü, baca, örs, odun, tekne, işçi, kıvılcım (S3). Pah var. Zemin kaidesi ve çit yok |
+| Ölçek | 0 | 2 | Örs kapıdan çok küçük, tekne ve odun kapıya göre makul. Kapı her kademede aynı birim (betikte `DOOR_H`). İşçi gözle kapıdan biraz kısa; betikteki "isci_boy~1,68" sabit yazı, ölçüm değil |
+| Renk derinliği | 1 | 2 (sınırda) | Krem ve tuğla sıcak, malzeme doygunluğu düşük, halk rengi çatıda ve vurguda. Betikte gökyüzü dolgusu soğuk mavi, ama gölge gözle nötr koyu görünüyor; soğuk fark zayıf |
+| Seviye farkı | 1-2 | 2 | S2'de yan oda, S3'te taş temel, taş ve daha uzun baca, kıvılcım: yapı ve malzeme değişiyor. 64 px gri'de S1, S2 ve S3 ayrılıyor; S2 ile S3 farkı yalnızca baca boyu ve yan odanın temeli, küçük |
+
+Eski puanlar bölüm 2'deki tablodan alındı, değiştirilmedi. Hiçbir ölçüte 3 verilmedi: bina temiz ve oyuncak gibi, el boyası inceliği yok; bölüm 3'teki dürüst sınır doğrulandı.
+
+### Kabul önerisi kontrolü (bölüm 6)
+
+- **Her ölçüt en az 2:** 6 ölçütte 6'sı geçti. Renk derinliği sınırda (ölçülmedi); ölçümde 1'e düşerse tek eksik o olur.
+- **Gri tonda halk ve kademe ayırt edilmeli:** halk evet (kubbe ve piramit çatı, iki halkta farklı silüt). Kademe evet, S2-S3 sınırda.
+- **256 px WebP 60 KB altında:** evet. En büyüğü Yamalı S3, 17.754 bayt (manifest).
+- Son söz Patron'un gözüdür; bu kontrol kabul kriterinin yerine geçmez.
+
+### P15 ek ölçütleri (gülümsetiyor mu: puan verilmedi, Patron'un gözü)
+
+| Ölçüt (stil-rehberi, P15) | Sonuç |
+| --- | --- |
+| İşçi oranı (baş büyük, gövde kısa) | Karşılandı, hatta fazla: boy gözle 2-2,5 baş, eşik 3-3,5 baş; bebeksi |
+| İşçi ölçeği (kapının yaklaşık 0,8'i) | Betik 1,68 / 2,0 = 0,84 diyor, ölçülmedi; gözle uygun |
+| Duruş | Bir kol havada (alet), ağırlık tek bacakta, yüz hafif yukarıda: karşılandı. 64 px'te şapka, baş ve gövde okunuyor, kalkık kol ayrı seçilmiyor |
+| Halk farkı | Düğümlü yuvarlak kubbe şapka, Yamalı sivri koni şapka, ikisinde sarı bant vurgu: karşılandı, yeni özellik yok |
+| Yüz | 256 px'te göz ve burun seçiliyor; ağız eğrisi çok ince, okunurluğu Patron değerlendirir |
+| Sıcak ışık | Karşılandı (güneş rengi, krem ve tuğla tonları). Soğuk gölge zayıf (yukarıda) |
+| Ortam parçası | Odun yığını ve tekne var, bina siluetini bozmuyor, 256 px'te okunuyor. Kasıtlı düzensizlik: odunda yamuk kütük (betik satır 420-421), görüntüde sağda öne çıkık; teknede yok |
+
+### Bir sonraki turda düzeltilecekler (en çok 6)
+
+1. **Gri tonda yüz ayrımı:** sağ yüzün albedosunu yaklaşık %10-15 koyulaştır ya da güneş açısını kıs; betiğe sol yüz, sağ yüz ve çatı için ortalama parlaklık çıktısı ekle, üçü arasında en az bir kademe fark ara.
+2. **Soğuk gölge:** gölge rengini piksel örnekle; nötr çıkarsa gökyüzü dolgu gücünü ya da mavisini artır, hedef: gölge sıcak yüzden belirgin soğuk.
+3. **Çatı malzemesi:** iki halkta aynı taş döşeme deseni. Çatı için sıralı (kiremit ya da çıta) bir malzeme ekle, halk farkı biçimde kalsın (kubbe ve piramit); motif eklenmez.
+4. **Ölçek ölçümü:** `isci_boy~1,68` sabit yazısını sınırlayıcı kutudan hesaplanan değerle değiştir; işçi boyu kapı yüksekliğinin 0,8 ±0,05'i, çıktı manifest'e yazılsın. Oran için baş %10 küçülsün ya da gövde uzasın (hedef 3 baş).
+5. **Zemin ve çevre:** binanın altına küçük kaide (toprak ya da ot) ve bir çit ya da alet askısı ekle; ayrıntı yoğunluğunu 3'e yaklaştırır, 64 px'te silinebilir kalsın.
+6. **Kademe S2-S3 farkı:** S3'ün baca boyunu ve taş temel bandını 64 px gri'de iki kademe okunacak kadar belirginleştir (kademe kuralı tek eksen kalır, [gorsel-dil.md](gorsel-dil.md)).

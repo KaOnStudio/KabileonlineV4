@@ -33,6 +33,15 @@
   .pafta figure { margin:0; font-size:11px; color:var(--soluk); text-align:center; }
   .pafta img { width:64px; height:auto; image-rendering:auto; background:#cdbf94; }
   .etiket { font-size:12px; color:var(--soluk); }
+  .tur { display:grid; grid-template-columns:90px repeat(6, 1fr); gap:6px; align-items:end; margin:6px 0; }
+  .tur b { font-size:13px; }
+  .tur img { width:100%; height:auto; background:#cdbf94; border-radius:4px; display:block; }
+  .tur.gri img { width:64px; }
+  .tur.gri { grid-template-columns:90px repeat(6, 64px); }
+  .karo { background:linear-gradient(135deg,#cdbf94 0%,#b9c48f 100%); border-radius:10px; padding:14px; display:flex; flex-direction:column; align-items:center; }
+  .karo div { display:flex; margin-top:-40px; } .karo div:first-child { margin-top:0; }
+  .karo img { width:160px; height:80px; display:block; }
+  .ok { color:#2f6b2f; font-weight:600; } .kis { color:#9a6a00; font-weight:600; }
 </style>
 </head>
 <body>
@@ -148,6 +157,75 @@
       <tr><td>Odun yığını / tekne</td><td>9,9 / 8,9 KB</td><td>3,8 / 3,2 KB</td><td>1,7 / 1,6 KB</td><td>7,7 / 7,6 sn</td></tr>
     </table>
     <p class="etiket">Hepsi 60 KB eşiğinin altında (en büyüğü yaklaşık 17,3 KB). Blender 5.3.1, Cycles CPU, 128 örnek, OpenImageDenoise, sabit tohum. Render 768 px (bina 768x960) alınır, 3 kat küçültülerek 256 px, 6 kat küçültülerek 128 px, 12 kat küçültülerek 64 px yapılır. Ölçümler <code>render/manifest.json</code> dosyasındandır; 3x ara render'lar depoda değildir.</p>
+  </div>
+
+  <h2>5. 2. tur (KAON-0035): hacim ve okunurluk</h2>
+  <p class="alt">Sayfa adresi (yerelde): <code>game/web/gorsel/ornek/karsilastirma.html</code>. Bu turda docs/uretim-plani.md bölüm 8'deki altı madde Demirhane'ye uygulandı, 8 yeni bina ve zemin karosu aynı hatla üretildi. Puan verilmedi; ölçümler render'dan alındı (<code>render/manifest.json</code>, <code>olcum</code> alanı). Son söz Patron'un gözüdür.</p>
+
+  <h3>5.1 Demirhane: önce ve sonra</h3>
+  <div class="kart">
+    <p class="etiket"><strong>Önce</strong> (1. tur render'ları dosya adı değişmeden yenilendi, eski görüntüler git geçmişinde KAON-0027 işindedir): düz zemin yok, çatı tek taş deseni, S3 baca 7,9 birim, işçi 2-2,5 baş ve ölçülmemiş, gölge nötr, yüz parlaklığı ölçülmemiş.</p>
+    <strong>Sonra (256 px)</strong>
+    <div class="izgara">
+      <figure><img src="../render/demirhane-duglumu-s1@2x.webp" alt="Demirhane Düğümlü S1" width="256" height="320">Düğümlü S1</figure>
+      <figure><img src="../render/demirhane-duglumu-s2@2x.webp" alt="Demirhane Düğümlü S2" width="256" height="320">Düğümlü S2</figure>
+      <figure><img src="../render/demirhane-duglumu-s3@2x.webp" alt="Demirhane Düğümlü S3" width="256" height="320">Düğümlü S3</figure>
+      <figure><img src="../render/demirhane-yamali-s1@2x.webp" alt="Demirhane Yamalı S1" width="256" height="320">Yamalı S1</figure>
+      <figure><img src="../render/demirhane-yamali-s2@2x.webp" alt="Demirhane Yamalı S2" width="256" height="320">Yamalı S2</figure>
+      <figure><img src="../render/demirhane-yamali-s3@2x.webp" alt="Demirhane Yamalı S3" width="256" height="320">Yamalı S3</figure>
+    </div>
+  </div>
+
+  <h3>5.2 Bölüm 8 maddeleri</h3>
+  <div class="kart">
+    <table>
+      <tr><th>#</th><th>Madde</th><th>Sonuç</th><th>Ölçüm / gözlem</th></tr>
+      <tr><td>1</td><td>Gri tonda yüz ayrımı</td><td><span class="kis">Kısmen karşılandı</span></td><td>Sağ yüz albedosu yüzey normaline göre %16 koyulaştı. Ölçülen sol / sağ / çatı gri (0-1): yeni binalarda yaklaşık 0,69-0,75 / 0,47-0,55 / 0,31-0,32, en küçük fark 0,15-0,20. Demirhane'de en küçük fark: Düğümlü S1 0,079, S2 0,032, S3 0,074; Yamalı S1 0,083, S2 0,055, S3 0,114. S2'de yan oda gölgesi ana gövdenin sol yüzünü karartıyor, hedef (en az bir kademe, yaklaşık 0,07) tutmadı.</td></tr>
+      <tr><td>2</td><td>Soğuk gölge</td><td><span class="ok">Karşılandı</span></td><td>Gökyüzü dolgusu daha mavi ve güçlü (0,40 / 0,60 / 1,0, güç 1,2). Gölgeli (sağ) yüzde mavi/kırmızı oranı 1,03-1,04, ışıklı yüzde 0,86-0,89. Zemine düşen gölge siyah yerine soğuk mavi-mor (sRGB 0,20 / 0,26 / 0,42).</td></tr>
+      <tr><td>3</td><td>Çatı malzemesi</td><td><span class="ok">Karşılandı</span></td><td>Çatıda sıralı, kaydırmalı kiremit deseni (açı x yükseklik); iki halkta renk aynı kurala bağlı, fark yalnız biçimde (kubbe / piramit). Motif eklenmedi.</td></tr>
+      <tr><td>4</td><td>Ölçek ölçümü</td><td><span class="ok">Karşılandı</span></td><td>Boy, işçi mesh köşe noktalarından hesaplandı: 1,600 birim, kapı 2,0, oran 0,800 (hedef 0,8 ±0,05). Baş 0,545, boy 2,94 baş (hedef 3). Başlık ve çekiç boya dahil değil.</td></tr>
+      <tr><td>5</td><td>Kaide, çit, alet askısı</td><td><span class="ok">Karşılandı</span></td><td>Her binada toprak kenarlı çimen kaide. Demirhane'de çit ve alet askısı (çekiç, kıskaç, kova); ağıl ve tarlada çit. Kaide 64 px'te yeşil bant olarak okunuyor.</td></tr>
+      <tr><td>6</td><td>Kademe S2-S3</td><td><span class="ok">Karşılandı (gözle)</span></td><td>S3: taş temel 0,85 birim, baca 9,4 birim ve daha geniş, taş kaplı, kapı önü taş basamak; S2 baca 4,8 birim. Düğümlü S3 gri 64 px'te uzun baca ve taş taban seçiliyor. S1 ile S2 gri karşılaştırması bu turda ayrıca açılmadı.</td></tr>
+    </table>
+  </div>
+
+  <h3>5.3 Yeni binalar (128 px renkli, altında 64 px gri)</h3>
+  <p class="alt">Her satırda Düğümlü S1-S3, sonra Yamalı S1-S3. Kademe tek eksen: büyüklük ve malzeme (S3'te taş temel). Halk farkı yalnız çatı biçimi; tarlada korkuluk şapkası, ağaçta taç biçimi (yuvarlak / çam), ocakta kaya biçimi (yuvarlak / köşeli) ve ağılda barınak çatısı.</p>
+  <div class="kart">
+    <div class="tur"><b>Depo (sandık)</b><img src="../render/depo-duglumu-s1@1x.webp" alt="Depo D S1"><img src="../render/depo-duglumu-s2@1x.webp" alt="Depo D S2"><img src="../render/depo-duglumu-s3@1x.webp" alt="Depo D S3"><img src="../render/depo-yamali-s1@1x.webp" alt="Depo Y S1"><img src="../render/depo-yamali-s2@1x.webp" alt="Depo Y S2"><img src="../render/depo-yamali-s3@1x.webp" alt="Depo Y S3"></div>
+    <div class="tur gri"><b>gri 64</b><img src="../render/depo-duglumu-s1-64-gri.webp" alt=""><img src="../render/depo-duglumu-s2-64-gri.webp" alt=""><img src="../render/depo-duglumu-s3-64-gri.webp" alt=""><img src="../render/depo-yamali-s1-64-gri.webp" alt=""><img src="../render/depo-yamali-s2-64-gri.webp" alt=""><img src="../render/depo-yamali-s3-64-gri.webp" alt=""></div>
+    <div class="tur"><b>Ambar (çuval)</b><img src="../render/ambar-duglumu-s1@1x.webp" alt="Ambar D S1"><img src="../render/ambar-duglumu-s2@1x.webp" alt="Ambar D S2"><img src="../render/ambar-duglumu-s3@1x.webp" alt="Ambar D S3"><img src="../render/ambar-yamali-s1@1x.webp" alt="Ambar Y S1"><img src="../render/ambar-yamali-s2@1x.webp" alt="Ambar Y S2"><img src="../render/ambar-yamali-s3@1x.webp" alt="Ambar Y S3"></div>
+    <div class="tur gri"><b>gri 64</b><img src="../render/ambar-duglumu-s1-64-gri.webp" alt=""><img src="../render/ambar-duglumu-s2-64-gri.webp" alt=""><img src="../render/ambar-duglumu-s3-64-gri.webp" alt=""><img src="../render/ambar-yamali-s1-64-gri.webp" alt=""><img src="../render/ambar-yamali-s2-64-gri.webp" alt=""><img src="../render/ambar-yamali-s3-64-gri.webp" alt=""></div>
+    <div class="tur"><b>Ev (çiçeklik, fener)</b><img src="../render/ev-duglumu-s1@1x.webp" alt="Ev D S1"><img src="../render/ev-duglumu-s2@1x.webp" alt="Ev D S2"><img src="../render/ev-duglumu-s3@1x.webp" alt="Ev D S3"><img src="../render/ev-yamali-s1@1x.webp" alt="Ev Y S1"><img src="../render/ev-yamali-s2@1x.webp" alt="Ev Y S2"><img src="../render/ev-yamali-s3@1x.webp" alt="Ev Y S3"></div>
+    <div class="tur gri"><b>gri 64</b><img src="../render/ev-duglumu-s1-64-gri.webp" alt=""><img src="../render/ev-duglumu-s2-64-gri.webp" alt=""><img src="../render/ev-duglumu-s3-64-gri.webp" alt=""><img src="../render/ev-yamali-s1-64-gri.webp" alt=""><img src="../render/ev-yamali-s2-64-gri.webp" alt=""><img src="../render/ev-yamali-s3-64-gri.webp" alt=""></div>
+    <div class="tur"><b>Saraçhane (post, semer)</b><img src="../render/sarachane-duglumu-s1@1x.webp" alt="Saraçhane D S1"><img src="../render/sarachane-duglumu-s2@1x.webp" alt="Saraçhane D S2"><img src="../render/sarachane-duglumu-s3@1x.webp" alt="Saraçhane D S3"><img src="../render/sarachane-yamali-s1@1x.webp" alt="Saraçhane Y S1"><img src="../render/sarachane-yamali-s2@1x.webp" alt="Saraçhane Y S2"><img src="../render/sarachane-yamali-s3@1x.webp" alt="Saraçhane Y S3"></div>
+    <div class="tur gri"><b>gri 64</b><img src="../render/sarachane-duglumu-s1-64-gri.webp" alt=""><img src="../render/sarachane-duglumu-s2-64-gri.webp" alt=""><img src="../render/sarachane-duglumu-s3-64-gri.webp" alt=""><img src="../render/sarachane-yamali-s1-64-gri.webp" alt=""><img src="../render/sarachane-yamali-s2-64-gri.webp" alt=""><img src="../render/sarachane-yamali-s3-64-gri.webp" alt=""></div>
+    <div class="tur"><b>Tarla (ekin, korkuluk)</b><img src="../render/tarla-duglumu-s1@1x.webp" alt="Tarla D S1"><img src="../render/tarla-duglumu-s2@1x.webp" alt="Tarla D S2"><img src="../render/tarla-duglumu-s3@1x.webp" alt="Tarla D S3"><img src="../render/tarla-yamali-s1@1x.webp" alt="Tarla Y S1"><img src="../render/tarla-yamali-s2@1x.webp" alt="Tarla Y S2"><img src="../render/tarla-yamali-s3@1x.webp" alt="Tarla Y S3"></div>
+    <div class="tur gri"><b>gri 64</b><img src="../render/tarla-duglumu-s1-64-gri.webp" alt=""><img src="../render/tarla-duglumu-s2-64-gri.webp" alt=""><img src="../render/tarla-duglumu-s3-64-gri.webp" alt=""><img src="../render/tarla-yamali-s1-64-gri.webp" alt=""><img src="../render/tarla-yamali-s2-64-gri.webp" alt=""><img src="../render/tarla-yamali-s3-64-gri.webp" alt=""></div>
+    <div class="tur"><b>Orman (ağaç, kütük)</b><img src="../render/orman-duglumu-s1@1x.webp" alt="Orman D S1"><img src="../render/orman-duglumu-s2@1x.webp" alt="Orman D S2"><img src="../render/orman-duglumu-s3@1x.webp" alt="Orman D S3"><img src="../render/orman-yamali-s1@1x.webp" alt="Orman Y S1"><img src="../render/orman-yamali-s2@1x.webp" alt="Orman Y S2"><img src="../render/orman-yamali-s3@1x.webp" alt="Orman Y S3"></div>
+    <div class="tur gri"><b>gri 64</b><img src="../render/orman-duglumu-s1-64-gri.webp" alt=""><img src="../render/orman-duglumu-s2-64-gri.webp" alt=""><img src="../render/orman-duglumu-s3-64-gri.webp" alt=""><img src="../render/orman-yamali-s1-64-gri.webp" alt=""><img src="../render/orman-yamali-s2-64-gri.webp" alt=""><img src="../render/orman-yamali-s3-64-gri.webp" alt=""></div>
+    <div class="tur"><b>Ocak (taş yığını)</b><img src="../render/ocak-duglumu-s1@1x.webp" alt="Ocak D S1"><img src="../render/ocak-duglumu-s2@1x.webp" alt="Ocak D S2"><img src="../render/ocak-duglumu-s3@1x.webp" alt="Ocak D S3"><img src="../render/ocak-yamali-s1@1x.webp" alt="Ocak Y S1"><img src="../render/ocak-yamali-s2@1x.webp" alt="Ocak Y S2"><img src="../render/ocak-yamali-s3@1x.webp" alt="Ocak Y S3"></div>
+    <div class="tur gri"><b>gri 64</b><img src="../render/ocak-duglumu-s1-64-gri.webp" alt=""><img src="../render/ocak-duglumu-s2-64-gri.webp" alt=""><img src="../render/ocak-duglumu-s3-64-gri.webp" alt=""><img src="../render/ocak-yamali-s1-64-gri.webp" alt=""><img src="../render/ocak-yamali-s2-64-gri.webp" alt=""><img src="../render/ocak-yamali-s3-64-gri.webp" alt=""></div>
+    <div class="tur"><b>Ağıl (çit, koyun)</b><img src="../render/agil-duglumu-s1@1x.webp" alt="Ağıl D S1"><img src="../render/agil-duglumu-s2@1x.webp" alt="Ağıl D S2"><img src="../render/agil-duglumu-s3@1x.webp" alt="Ağıl D S3"><img src="../render/agil-yamali-s1@1x.webp" alt="Ağıl Y S1"><img src="../render/agil-yamali-s2@1x.webp" alt="Ağıl Y S2"><img src="../render/agil-yamali-s3@1x.webp" alt="Ağıl Y S3"></div>
+    <div class="tur gri"><b>gri 64</b><img src="../render/agil-duglumu-s1-64-gri.webp" alt=""><img src="../render/agil-duglumu-s2-64-gri.webp" alt=""><img src="../render/agil-duglumu-s3-64-gri.webp" alt=""><img src="../render/agil-yamali-s1-64-gri.webp" alt=""><img src="../render/agil-yamali-s2-64-gri.webp" alt=""><img src="../render/agil-yamali-s3-64-gri.webp" alt=""></div>
+  </div>
+
+  <h3>5.4 Zemin karosu ve yol</h3>
+  <p class="alt">Hücre 6 x 6 birim, @1x 80 x 40 px (2:1), @2x 160 x 80 px. Kenarlarda doku sönümlenir, komşu karolar dikişsiz birleşir. Yol karosu bir eksende düz akar; öbür eksen için görüntüyü yatay aynalamak zemin için ışığı bozmaz.</p>
+  <div class="karo">
+    <div><img src="../render/zemin-cimen@2x.webp" alt="Çimen"><img src="../render/zemin-yol@2x.webp" alt="Yol"><img src="../render/zemin-cimen@2x.webp" alt="Çimen"></div>
+    <div class="k"><img src="../render/zemin-yol@2x.webp" alt="Yol"><img src="../render/zemin-cimen@2x.webp" alt="Çimen"></div>
+  </div>
+
+  <h3>5.5 Bedel</h3>
+  <div class="kart">
+    <table>
+      <tr><th>Kalem</th><th>Değer</th></tr>
+      <tr><td>Üretilen WebP</td><td>236 dosya: 8 yeni bina x 6 x 4 (@1x, @2x, 64, 64 gri), Demirhane 6 x 4 yenilendi, işçi 2 x 4, ortam 2 x 4, zemin 2 x 2</td></tr>
+      <tr><td>256 px boyut</td><td>Bina en çok 17,1 KB (Demirhane Yamalı S3); yeni binalar 7-14 KB; eşik 60 KB</td></tr>
+      <tr><td>Render süresi</td><td>Bina başına yaklaşık 6-7 sn (Cycles CPU, 64 örnek, OpenImageDenoise); zemin karosu 0,5 sn; toplam yaklaşık 7 dk</td></tr>
+      <tr><td>Hizalama</td><td>Tüm bina render'ları aynı kamera, aynı ölçek (hücre 6 birim = 80 px @1x); taban noktası @1x (64, 133), @2x (128, 266); manifest'te <code>taban_px</code> ve <code>taban_px_2x</code></td></tr>
+    </table>
   </div>
 </main>
 </body>

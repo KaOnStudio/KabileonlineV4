@@ -6,8 +6,9 @@ import type { Parca } from "../server/kural/kural.ts";
 import { birlikEksik } from "../server/akis/akis.ts";
 import { binaSvg, evGorunum, EV_FIGUR_ENCOK, gunlukHiz, yapiBedeli, yapimKalan, yuvaSeviye, yuvaYapimda, YUVALAR, type Kalan, type Yuva } from "./akisSaf.ts";
 import { adi, t } from "./metin.ts";
-import sahneHam from "./gorsel/sahne/sahne-koy.svg?raw";
 import iscHam from "./gorsel/isci/isci.svg?raw";
+import "./izometrik.css";
+import { BIRIM_PX, VARSAYILAN_1X, binaRender, isciRender, zeminRender } from "./render.ts";
 import depoHam from "./gorsel/bina/bina-depo.svg?raw";
 import ambarHam from "./gorsel/bina/bina-ambar.svg?raw";
 import evHam from "./gorsel/bina/bina-ev.svg?raw";
@@ -22,11 +23,21 @@ const BINA: Record<Yuva, string> = {
   ev: evHam, depo: depoHam, ambar: ambarHam, demirhane: demirhaneHam, sarachane: sarachaneHam,
   tarla: tarlaHam, orman: ormanHam, ocak: ocakHam, agil: agilHam,
 };
-// sahne-koy.svg yuva konumları (viewBox 420x350, yuva 90x90).
-const KONUM: Record<Yuva, [number, number]> = {
-  ev: [20, 10], depo: [165, 10], ambar: [310, 10], demirhane: [20, 130], sarachane: [165, 130], ocak: [310, 130],
-  tarla: [20, 250], orman: [165, 250], agil: [310, 250],
+// İzometrik 2:1 ızgara (3x3). Birim: karo genişliği 2, yüksekliği 1; sahne 6 x 5.4 birim.
+// Yuva i, satır i/3 ve sütun i%3 hücresine oturur; hücre merkezi binanın taban ortasıdır.
+const SAHNE_GEN = 6;
+const SAHNE_YUK = 5.4;
+const ILK_Y = 2.8;
+// Bina kutusu render'ın kendi boyutundan gelir (render.ts: gen/yuk, 40 px = 1 birim); düşüş SVG'si 128x160 ile aynı kutuyu kullanır.
+const DUSUS_GEN = VARSAYILAN_1X[0] / BIRIM_PX;
+const DUSUS_YUK = VARSAYILAN_1X[1] / BIRIM_PX;
+const hucre = (i: number) => {
+  const c = i % 3, r = Math.floor(i / 3);
+  return { x: 3 + (c - r), y: ILK_Y + (c + r) * 0.5, derinlik: c + r };
 };
+const yuzdeX = (b: number) => `${(b / SAHNE_GEN) * 100}%`;
+const yuzdeY = (b: number) => `${(b / SAHNE_YUK) * 100}%`;
+const SAYAC_MS = 750;
 const URETEN: Partial<Record<Yuva, Kaynak>> = { orman: "odun", ocak: "demir", agil: "deri", tarla: "yiyecek" };
 const ISCI_ENCOK = 5;
 type Is = "yapi" | "orman" | "ocak" | "agil" | "demirhane" | "sarachane";
@@ -64,6 +75,27 @@ export function KoySahne(p: Props) {
   const [aktif, setAktif] = useState(0);
   const slot = useRef<Array<HTMLButtonElement | null>>([]);
   const kalan = yapimKalan(k, kural, hiz);
+  const ev = evGorunum(k, kural);
+  const gorSev = (y: Yuva): number => (y === "ev" ? ev.seviye : yuvaSeviye(k, y));
+
+  // Yapım ilerlemesi: sunucu kalan süreyi verir; toplam, bu yapı için görülen en büyük kalan süredir (kural yeniden yazılmaz).
+  const yapimTaban = useRef<{ yuva: Yuva | null; sn: number }>({ yuva: null, sn: 0 });
+  const ilkYuva = (k.plan.yapiListe[0] as Yuva | undefined) ?? null;
+  if (yapimTaban.current.yuva !== ilkYuva) yapimTaban.current = { yuva: ilkYuva, sn: 0 };
+  if (kalan?.tur === "sure") yapimTaban.current.sn = Math.max(yapimTaban.current.sn, kalan.sn);
+  const ilerleme = kalan?.tur === "sure" && yapimTaban.current.sn > 0 ? 1 - kalan.sn / yapimTaban.current.sn : 0;
+
+  // Yapı bitince (seviye artınca) binaya kısa bir zıplama verilir.
+  const [zipla, setZipla] = useState<Yuva | null>(null);
+  const onceki = useRef<Partial<Record<Yuva, number>>>({});
+  useEffect(() => {
+    for (const y of YUVALAR) {
+      const s = gorSev(y), o = onceki.current[y];
+      if (o !== undefined && s > o) { setZipla(y); setTimeout(() => setZipla((z) => (z === y ? null : z)), SAYAC_MS); }
+      onceki.current[y] = s;
+    }
+  });
+  const zemin = zeminRender();
 
   const git = (i: number) => { const n = (i + YUVALAR.length) % YUVALAR.length; setAktif(n); slot.current[n]?.focus(); };
   const tus = (e: KeyboardEvent, i: number) => {
@@ -91,35 +123,69 @@ export function KoySahne(p: Props) {
       <div className="sahne-kutu">
         <div
           className="sahne" role="group" aria-label={t("sahne.sahne_ad")}
-          style={{ aspectRatio: "420 / 350" }}
+          style={{ aspectRatio: `${SAHNE_GEN} / ${SAHNE_YUK}` }}
         >
-          <div className="sahne-zemin" aria-hidden="true" dangerouslySetInnerHTML={{ __html: sahneHam }} />
+          <div className="sahne-zemin" aria-hidden="true">
+            {YUVALAR.map((y, i) => {
+              const h = hucre(i);
+              return (
+                <span key={y} className="karo" style={{ left: yuzdeX(h.x - 1), top: yuzdeY(h.y - 0.5), width: yuzdeX(2), height: yuzdeY(1) }}>
+                  {zemin && <img src={zemin.src} srcSet={zemin.srcSet} alt="" draggable={false} />}
+                </span>
+              );
+            })}
+          </div>
           {YUVALAR.map((y, i) => {
-            const [x, yy] = KONUM[y];
+            const h = hucre(i);
             const s = yuvaSeviye(k, y);
             const yapimda = yuvaYapimda(k, y);
             const ilk = k.plan.yapiListe[0] === y;
-            const ev = evGorunum(k, kural);
             const sayi = isciSayisi(k, y) + (yapiYuvasi(k) === y ? k.plan.yapi : 0) + (y === "ev" ? ev.figur : 0);
-            const gorSeviye = y === "ev" ? ev.seviye : s;
+            const gorSeviye = gorSev(y);
             const figurEncok = y === "ev" ? EV_FIGUR_ENCOK : ISCI_ENCOK;
+            const r = (s > 0 || yapimda) ? binaRender(y, k.irk, Math.max(1, gorSeviye)) : null;
+            const isci = isciRender(k.irk);
+            const dolulukKaynak = y === "depo" ? "odun" : y === "ambar" ? "yiyecek" : null;
+            const doluluk = dolulukKaynak ? kaynaklar[dolulukKaynak] : null;
+            const tx = r?.tabanX ?? 0.5, ty = r?.tabanY ?? 1;
+            const bg = r?.gen ?? DUSUS_GEN, by = r?.yuk ?? DUSUS_YUK;
             return (
               <button
                 key={y} type="button" ref={(e) => { slot.current[i] = e; }}
-                className="yuva-dugme" data-yuva={y} aria-label={yuvaAdi(y)} aria-expanded={secili === y}
+                className={`yuva-dugme${zipla === y ? " ziplama" : ""}${yapimda ? " yapimda" : ""}${s === 0 && !yapimda ? " bos" : ""}`}
+                data-yuva={y} data-render={r ? "var" : "yok"} aria-label={yuvaAdi(y)} aria-expanded={secili === y}
                 tabIndex={i === aktif ? 0 : -1}
-                style={{ left: `${(x / 420) * 100}%`, top: `${(yy / 350) * 100}%`, width: `${(90 / 420) * 100}%`, height: `${(90 / 350) * 100}%` }}
+                style={{
+                  left: yuzdeX(h.x - tx * bg), top: yuzdeY(h.y - ty * by), width: yuzdeX(bg), height: yuzdeY(by),
+                  zIndex: h.derinlik + 1,
+                }}
                 onFocus={() => setAktif(i)} onKeyDown={(e) => tus(e, i)} onClick={() => sec(y)}
               >
-                <span className="bina-yer" aria-hidden="true" dangerouslySetInnerHTML={{ __html: binaSvg(BINA[y], gorSeviye, yapimda) }} />
+                {r ? (
+                  <span className="bina-yer" aria-hidden="true">
+                    <img src={r.src} srcSet={r.srcSet} alt="" draggable={false} />
+                  </span>
+                ) : (
+                  <span className="bina-yer" aria-hidden="true" dangerouslySetInnerHTML={{ __html: binaSvg(BINA[y], gorSeviye, yapimda) }} />
+                )}
+                {yapimda && ilk && (
+                  <span className="yapim-cubuk" aria-hidden="true" title={t("sahne.yapim_ilerleme")} style={{ ["--oran" as string]: ilerleme }} />
+                )}
+                {doluluk && dolulukKaynak && s > 0 && (
+                  <span className="doluluk-rozet" aria-hidden="true" data-dolu={String(doluluk.dolu)}>
+                    <svg className="kaynak-simge"><use href={`#k-${dolulukKaynak}`} /></svg>
+                    <span className="doluluk" style={{ ["--oran" as string]: doluluk.kapasite ? doluluk.ekran / doluluk.kapasite : 0 }} />
+                  </span>
+                )}
                 <span className="yuva-yazi" aria-hidden="true">{adi(y)} {s > 0 ? s : ""}</span>
                 {s === 0 && !k.plan.yapiListe.includes(y as AkisYapi) && <span className="rozet" aria-hidden="true">{t("sahne.rozet_kurulabilir")}</span>}
                 {ilk && kalan && <span className="rozet" aria-hidden="true">{kalan.tur === "sure" ? t("sahne.rozet_sn", { sn: kalan.sn }) : kalanMetni(kalan)}</span>}
                 {s > 0 && URETEN[y] && kaynaklar[URETEN[y] as Kaynak].duruyor && <span className="rozet dolu" aria-hidden="true">{t("sahne.rozet_dolu")}</span>}
                 {sayi > 0 && (
                   <span className="isciler" aria-hidden="true">
-                    {Array.from({ length: Math.min(sayi, figurEncok) }, (_, j) => (
-                      <span key={j} className="isci-yer" dangerouslySetInnerHTML={{ __html: iscHam.replace("<svg ", `<svg data-durum="${y === yapiYuvasi(k) && k.plan.yapiListe.length === 0 ? "bos" : "is"}" `) }} />
+                    {Array.from({ length: Math.min(sayi, figurEncok) }, (_, j) => (isci
+                      ? <span key={j} className="isci-yer"><img src={isci.src} srcSet={isci.srcSet} alt="" draggable={false} /></span>
+                      : <span key={j} className="isci-yer" dangerouslySetInnerHTML={{ __html: iscHam.replace("<svg ", `<svg data-durum="${y === yapiYuvasi(k) && k.plan.yapiListe.length === 0 ? "bos" : "is"}" `) }} />
                     ))}
                     {sayi > figurEncok && <span className="isci-sayi">×{sayi}</span>}
                   </span>

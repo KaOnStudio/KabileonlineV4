@@ -1,4 +1,586 @@
 {
+ "agil-duglumu-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1406,
+   "-64-gri": 1332,
+   "@1x": 2940,
+   "@2x": 7730
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 5.9,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "agil-duglumu-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1490,
+   "-64-gri": 1420,
+   "@1x": 3112,
+   "@2x": 8450
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "agil-duglumu-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1538,
+   "-64-gri": 1468,
+   "@1x": 3338,
+   "@2x": 9302
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "agil-yamali-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1408,
+   "-64-gri": 1334,
+   "@1x": 3040,
+   "@2x": 7984
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "agil-yamali-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1494,
+   "-64-gri": 1430,
+   "@1x": 3140,
+   "@2x": 8410
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "agil-yamali-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1608,
+   "-64-gri": 1516,
+   "@1x": 3410,
+   "@2x": 9564
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ambar-duglumu-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1844,
+   "-64-gri": 1738,
+   "@1x": 4146,
+   "@2x": 10948
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.312,
+     "piksel": 639,
+     "rgb": [
+      0.239,
+      0.323,
+      0.377
+     ]
+    },
+    "en_az_fark": 0.199,
+    "golge_mavi_oran": 1.028,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.868,
+    "sag": {
+     "gri": 0.526,
+     "piksel": 239,
+     "rgb": [
+      0.508,
+      0.532,
+      0.522
+     ]
+    },
+    "sol": {
+     "gri": 0.725,
+     "piksel": 306,
+     "rgb": [
+      0.75,
+      0.724,
+      0.651
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 5.8,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ambar-duglumu-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1944,
+   "-64-gri": 1826,
+   "@1x": 4176,
+   "@2x": 11282
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.315,
+     "piksel": 784,
+     "rgb": [
+      0.24,
+      0.326,
+      0.38
+     ]
+    },
+    "en_az_fark": 0.2,
+    "golge_mavi_oran": 1.027,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.876,
+    "sag": {
+     "gri": 0.535,
+     "piksel": 329,
+     "rgb": [
+      0.516,
+      0.54,
+      0.53
+     ]
+    },
+    "sol": {
+     "gri": 0.735,
+     "piksel": 386,
+     "rgb": [
+      0.757,
+      0.735,
+      0.663
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 5.8,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ambar-duglumu-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 2060,
+   "-64-gri": 1924,
+   "@1x": 4716,
+   "@2x": 12896
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.313,
+     "piksel": 965,
+     "rgb": [
+      0.239,
+      0.324,
+      0.377
+     ]
+    },
+    "en_az_fark": 0.198,
+    "golge_mavi_oran": 1.028,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.886,
+    "sag": {
+     "gri": 0.555,
+     "piksel": 465,
+     "rgb": [
+      0.535,
+      0.561,
+      0.55
+     ]
+    },
+    "sol": {
+     "gri": 0.753,
+     "piksel": 512,
+     "rgb": [
+      0.773,
+      0.753,
+      0.685
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 5.9,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ambar-yamali-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1890,
+   "-64-gri": 1768,
+   "@1x": 4230,
+   "@2x": 11610
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.301,
+     "piksel": 718,
+     "rgb": [
+      0.382,
+      0.273,
+      0.27
+     ]
+    },
+    "en_az_fark": 0.197,
+    "golge_mavi_oran": 1.026,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.872,
+    "sag": {
+     "gri": 0.52,
+     "piksel": 314,
+     "rgb": [
+      0.503,
+      0.525,
+      0.516
+     ]
+    },
+    "sol": {
+     "gri": 0.717,
+     "piksel": 354,
+     "rgb": [
+      0.741,
+      0.717,
+      0.646
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 5.7,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ambar-yamali-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 2022,
+   "-64-gri": 1876,
+   "@1x": 4426,
+   "@2x": 12176
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.303,
+     "piksel": 877,
+     "rgb": [
+      0.385,
+      0.275,
+      0.272
+     ]
+    },
+    "en_az_fark": 0.205,
+    "golge_mavi_oran": 1.032,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.877,
+    "sag": {
+     "gri": 0.515,
+     "piksel": 355,
+     "rgb": [
+      0.497,
+      0.521,
+      0.513
+     ]
+    },
+    "sol": {
+     "gri": 0.72,
+     "piksel": 422,
+     "rgb": [
+      0.742,
+      0.719,
+      0.651
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 5.8,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ambar-yamali-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 2176,
+   "-64-gri": 2044,
+   "@1x": 4794,
+   "@2x": 13604
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.304,
+     "piksel": 1069,
+     "rgb": [
+      0.384,
+      0.277,
+      0.275
+     ]
+    },
+    "en_az_fark": 0.201,
+    "golge_mavi_oran": 1.033,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.885,
+    "sag": {
+     "gri": 0.543,
+     "piksel": 488,
+     "rgb": [
+      0.523,
+      0.549,
+      0.54
+     ]
+    },
+    "sol": {
+     "gri": 0.744,
+     "piksel": 558,
+     "rgb": [
+      0.765,
+      0.744,
+      0.677
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
  "demirhane-duglumu-s1": {
   "betik": "game/art/blender/kaon_render.py",
   "blender": "5.3.1",
@@ -8,15 +590,67 @@
   ],
   "cihaz": "CPU",
   "dosya_bayt": {
-   "-64": 2408,
-   "-64-gri": 2316,
-   "@1x": 5450,
-   "@2x": 15474
+   "-64": 2092,
+   "-64-gri": 1944,
+   "@1x": 4840,
+   "@2x": 14034
   },
   "gurultu_giderici": "OPENIMAGEDENOISE",
   "motor": "CYCLES",
-  "ornek": 128,
-  "render_suresi_sn": 11.8,
+  "olcum": {
+   "bas_h": 0.545,
+   "isci_bas_sayisi": 2.94,
+   "isci_boy": 1.6,
+   "isci_kapi_orani": 0.8,
+   "kapi_h": 2.0,
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.32,
+     "piksel": 1171,
+     "rgb": [
+      0.244,
+      0.332,
+      0.385
+     ]
+    },
+    "en_az_fark": 0.079,
+    "golge_mavi_oran": 1.042,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.882,
+    "sag": {
+     "gri": 0.399,
+     "piksel": 276,
+     "rgb": [
+      0.381,
+      0.405,
+      0.397
+     ]
+    },
+    "sol": {
+     "gri": 0.679,
+     "piksel": 448,
+     "rgb": [
+      0.692,
+      0.681,
+      0.61
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.5,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
   "tarih": "2026-12-16",
   "tohum": 7
  },
@@ -29,15 +663,67 @@
   ],
   "cihaz": "CPU",
   "dosya_bayt": {
-   "-64": 2462,
-   "-64-gri": 2366,
-   "@1x": 5776,
-   "@2x": 15650
+   "-64": 2086,
+   "-64-gri": 1962,
+   "@1x": 4938,
+   "@2x": 13704
   },
   "gurultu_giderici": "OPENIMAGEDENOISE",
   "motor": "CYCLES",
-  "ornek": 128,
-  "render_suresi_sn": 12.0,
+  "olcum": {
+   "bas_h": 0.545,
+   "isci_bas_sayisi": 2.94,
+   "isci_boy": 1.6,
+   "isci_kapi_orani": 0.8,
+   "kapi_h": 2.0,
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.32,
+     "piksel": 1171,
+     "rgb": [
+      0.244,
+      0.332,
+      0.385
+     ]
+    },
+    "en_az_fark": 0.032,
+    "golge_mavi_oran": 1.042,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 1.029,
+    "sag": {
+     "gri": 0.399,
+     "piksel": 276,
+     "rgb": [
+      0.38,
+      0.404,
+      0.396
+     ]
+    },
+    "sol": {
+     "gri": 0.431,
+     "piksel": 210,
+     "rgb": [
+      0.413,
+      0.436,
+      0.425
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.6,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
   "tarih": "2026-12-16",
   "tohum": 7
  },
@@ -50,15 +736,67 @@
   ],
   "cihaz": "CPU",
   "dosya_bayt": {
-   "-64": 2600,
-   "-64-gri": 2526,
-   "@1x": 6170,
-   "@2x": 17158
+   "-64": 2324,
+   "-64-gri": 2168,
+   "@1x": 5692,
+   "@2x": 16614
   },
   "gurultu_giderici": "OPENIMAGEDENOISE",
   "motor": "CYCLES",
-  "ornek": 128,
-  "render_suresi_sn": 12.8,
+  "olcum": {
+   "bas_h": 0.545,
+   "isci_bas_sayisi": 2.94,
+   "isci_boy": 1.6,
+   "isci_kapi_orani": 0.8,
+   "kapi_h": 2.0,
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.318,
+     "piksel": 1142,
+     "rgb": [
+      0.243,
+      0.329,
+      0.379
+     ]
+    },
+    "en_az_fark": 0.074,
+    "golge_mavi_oran": 1.036,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.967,
+    "sag": {
+     "gri": 0.437,
+     "piksel": 229,
+     "rgb": [
+      0.419,
+      0.442,
+      0.434
+     ]
+    },
+    "sol": {
+     "gri": 0.511,
+     "piksel": 256,
+     "rgb": [
+      0.508,
+      0.514,
+      0.491
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.9,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
   "tarih": "2026-12-16",
   "tohum": 7
  },
@@ -71,15 +809,67 @@
   ],
   "cihaz": "CPU",
   "dosya_bayt": {
-   "-64": 2490,
-   "-64-gri": 2372,
-   "@1x": 5502,
-   "@2x": 15742
+   "-64": 2112,
+   "-64-gri": 1962,
+   "@1x": 4982,
+   "@2x": 14196
   },
   "gurultu_giderici": "OPENIMAGEDENOISE",
   "motor": "CYCLES",
-  "ornek": 128,
-  "render_suresi_sn": 11.9,
+  "olcum": {
+   "bas_h": 0.545,
+   "isci_bas_sayisi": 2.94,
+   "isci_boy": 1.6,
+   "isci_kapi_orani": 0.8,
+   "kapi_h": 2.0,
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.314,
+     "piksel": 1171,
+     "rgb": [
+      0.398,
+      0.285,
+      0.279
+     ]
+    },
+    "en_az_fark": 0.083,
+    "golge_mavi_oran": 1.026,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.863,
+    "sag": {
+     "gri": 0.397,
+     "piksel": 219,
+     "rgb": [
+      0.381,
+      0.401,
+      0.391
+     ]
+    },
+    "sol": {
+     "gri": 0.705,
+     "piksel": 372,
+     "rgb": [
+      0.722,
+      0.707,
+      0.623
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.4,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
   "tarih": "2026-12-16",
   "tohum": 7
  },
@@ -92,15 +882,67 @@
   ],
   "cihaz": "CPU",
   "dosya_bayt": {
-   "-64": 2562,
-   "-64-gri": 2442,
-   "@1x": 5826,
-   "@2x": 16256
+   "-64": 2128,
+   "-64-gri": 1990,
+   "@1x": 5092,
+   "@2x": 14322
   },
   "gurultu_giderici": "OPENIMAGEDENOISE",
   "motor": "CYCLES",
-  "ornek": 128,
-  "render_suresi_sn": 12.1,
+  "olcum": {
+   "bas_h": 0.545,
+   "isci_bas_sayisi": 2.94,
+   "isci_boy": 1.6,
+   "isci_kapi_orani": 0.8,
+   "kapi_h": 2.0,
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.314,
+     "piksel": 1171,
+     "rgb": [
+      0.398,
+      0.285,
+      0.279
+     ]
+    },
+    "en_az_fark": 0.055,
+    "golge_mavi_oran": 1.026,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 1.009,
+    "sag": {
+     "gri": 0.396,
+     "piksel": 219,
+     "rgb": [
+      0.381,
+      0.401,
+      0.391
+     ]
+    },
+    "sol": {
+     "gri": 0.451,
+     "piksel": 108,
+     "rgb": [
+      0.434,
+      0.456,
+      0.438
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.5,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
   "tarih": "2026-12-16",
   "tohum": 7
  },
@@ -113,15 +955,883 @@
   ],
   "cihaz": "CPU",
   "dosya_bayt": {
-   "-64": 2700,
-   "-64-gri": 2578,
-   "@1x": 6346,
-   "@2x": 17754
+   "-64": 2358,
+   "-64-gri": 2210,
+   "@1x": 6006,
+   "@2x": 17062
   },
   "gurultu_giderici": "OPENIMAGEDENOISE",
   "motor": "CYCLES",
-  "ornek": 128,
-  "render_suresi_sn": 12.8,
+  "olcum": {
+   "bas_h": 0.545,
+   "isci_bas_sayisi": 2.94,
+   "isci_boy": 1.6,
+   "isci_kapi_orani": 0.8,
+   "kapi_h": 2.0,
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.308,
+     "piksel": 1134,
+     "rgb": [
+      0.395,
+      0.279,
+      0.268
+     ]
+    },
+    "en_az_fark": 0.114,
+    "golge_mavi_oran": 1.02,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.918,
+    "sag": {
+     "gri": 0.422,
+     "piksel": 169,
+     "rgb": [
+      0.408,
+      0.427,
+      0.416
+     ]
+    },
+    "sol": {
+     "gri": 0.539,
+     "piksel": 138,
+     "rgb": [
+      0.547,
+      0.539,
+      0.502
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.9,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "depo-duglumu-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1792,
+   "-64-gri": 1694,
+   "@1x": 3754,
+   "@2x": 10226
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.324,
+     "piksel": 636,
+     "rgb": [
+      0.252,
+      0.336,
+      0.386
+     ]
+    },
+    "en_az_fark": 0.173,
+    "golge_mavi_oran": 1.038,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.878,
+    "sag": {
+     "gri": 0.497,
+     "piksel": 103,
+     "rgb": [
+      0.478,
+      0.502,
+      0.496
+     ]
+    },
+    "sol": {
+     "gri": 0.695,
+     "piksel": 243,
+     "rgb": [
+      0.715,
+      0.695,
+      0.628
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 5.9,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "depo-duglumu-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1912,
+   "-64-gri": 1798,
+   "@1x": 4158,
+   "@2x": 11236
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.328,
+     "piksel": 804,
+     "rgb": [
+      0.253,
+      0.339,
+      0.389
+     ]
+    },
+    "en_az_fark": 0.151,
+    "golge_mavi_oran": 1.032,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.877,
+    "sag": {
+     "gri": 0.479,
+     "piksel": 186,
+     "rgb": [
+      0.464,
+      0.483,
+      0.479
+     ]
+    },
+    "sol": {
+     "gri": 0.704,
+     "piksel": 360,
+     "rgb": [
+      0.726,
+      0.704,
+      0.637
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 5.9,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "depo-duglumu-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 2072,
+   "-64-gri": 1922,
+   "@1x": 4634,
+   "@2x": 12810
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.33,
+     "piksel": 996,
+     "rgb": [
+      0.254,
+      0.342,
+      0.393
+     ]
+    },
+    "en_az_fark": 0.187,
+    "golge_mavi_oran": 1.022,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.882,
+    "sag": {
+     "gri": 0.517,
+     "piksel": 294,
+     "rgb": [
+      0.503,
+      0.521,
+      0.514
+     ]
+    },
+    "sol": {
+     "gri": 0.75,
+     "piksel": 483,
+     "rgb": [
+      0.773,
+      0.749,
+      0.682
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "depo-yamali-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1810,
+   "-64-gri": 1678,
+   "@1x": 3956,
+   "@2x": 11112
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.321,
+     "piksel": 686,
+     "rgb": [
+      0.412,
+      0.29,
+      0.282
+     ]
+    },
+    "en_az_fark": 0.164,
+    "golge_mavi_oran": 1.032,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.876,
+    "sag": {
+     "gri": 0.485,
+     "piksel": 149,
+     "rgb": [
+      0.467,
+      0.491,
+      0.482
+     ]
+    },
+    "sol": {
+     "gri": 0.697,
+     "piksel": 279,
+     "rgb": [
+      0.718,
+      0.697,
+      0.629
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 5.8,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "depo-yamali-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1936,
+   "-64-gri": 1808,
+   "@1x": 4356,
+   "@2x": 11820
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.323,
+     "piksel": 841,
+     "rgb": [
+      0.412,
+      0.292,
+      0.284
+     ]
+    },
+    "en_az_fark": 0.129,
+    "golge_mavi_oran": 1.032,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.878,
+    "sag": {
+     "gri": 0.452,
+     "piksel": 187,
+     "rgb": [
+      0.439,
+      0.456,
+      0.453
+     ]
+    },
+    "sol": {
+     "gri": 0.682,
+     "piksel": 399,
+     "rgb": [
+      0.704,
+      0.681,
+      0.618
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 5.9,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "depo-yamali-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 2114,
+   "-64-gri": 1954,
+   "@1x": 4694,
+   "@2x": 13220
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.323,
+     "piksel": 1045,
+     "rgb": [
+      0.41,
+      0.293,
+      0.286
+     ]
+    },
+    "en_az_fark": 0.169,
+    "golge_mavi_oran": 1.025,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.883,
+    "sag": {
+     "gri": 0.492,
+     "piksel": 306,
+     "rgb": [
+      0.479,
+      0.495,
+      0.491
+     ]
+    },
+    "sol": {
+     "gri": 0.736,
+     "piksel": 512,
+     "rgb": [
+      0.759,
+      0.735,
+      0.67
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ev-duglumu-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1778,
+   "-64-gri": 1676,
+   "@1x": 3720,
+   "@2x": 10200
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.316,
+     "piksel": 500,
+     "rgb": [
+      0.244,
+      0.327,
+      0.378
+     ]
+    },
+    "en_az_fark": 0.18,
+    "golge_mavi_oran": 1.014,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.877,
+    "sag": {
+     "gri": 0.509,
+     "piksel": 107,
+     "rgb": [
+      0.495,
+      0.514,
+      0.502
+     ]
+    },
+    "sol": {
+     "gri": 0.689,
+     "piksel": 173,
+     "rgb": [
+      0.707,
+      0.69,
+      0.62
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ev-duglumu-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1860,
+   "-64-gri": 1744,
+   "@1x": 4194,
+   "@2x": 11246
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.318,
+     "piksel": 622,
+     "rgb": [
+      0.244,
+      0.329,
+      0.381
+     ]
+    },
+    "en_az_fark": 0.167,
+    "golge_mavi_oran": 0.998,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.877,
+    "sag": {
+     "gri": 0.527,
+     "piksel": 184,
+     "rgb": [
+      0.516,
+      0.531,
+      0.515
+     ]
+    },
+    "sol": {
+     "gri": 0.694,
+     "piksel": 256,
+     "rgb": [
+      0.715,
+      0.694,
+      0.627
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.4,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ev-duglumu-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 2024,
+   "-64-gri": 1908,
+   "@1x": 4484,
+   "@2x": 12484
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.321,
+     "piksel": 768,
+     "rgb": [
+      0.246,
+      0.333,
+      0.385
+     ]
+    },
+    "en_az_fark": 0.159,
+    "golge_mavi_oran": 0.986,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.888,
+    "sag": {
+     "gri": 0.564,
+     "piksel": 280,
+     "rgb": [
+      0.556,
+      0.567,
+      0.548
+     ]
+    },
+    "sol": {
+     "gri": 0.723,
+     "piksel": 368,
+     "rgb": [
+      0.744,
+      0.722,
+      0.661
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.7,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ev-yamali-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1806,
+   "-64-gri": 1694,
+   "@1x": 3920,
+   "@2x": 10808
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.308,
+     "piksel": 558,
+     "rgb": [
+      0.391,
+      0.28,
+      0.276
+     ]
+    },
+    "en_az_fark": 0.16,
+    "golge_mavi_oran": 0.998,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.887,
+    "sag": {
+     "gri": 0.514,
+     "piksel": 150,
+     "rgb": [
+      0.505,
+      0.517,
+      0.504
+     ]
+    },
+    "sol": {
+     "gri": 0.674,
+     "piksel": 214,
+     "rgb": [
+      0.689,
+      0.675,
+      0.611
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ev-yamali-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1944,
+   "-64-gri": 1808,
+   "@1x": 4194,
+   "@2x": 11722
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.31,
+     "piksel": 684,
+     "rgb": [
+      0.396,
+      0.281,
+      0.276
+     ]
+    },
+    "en_az_fark": 0.173,
+    "golge_mavi_oran": 1.0,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.879,
+    "sag": {
+     "gri": 0.507,
+     "piksel": 189,
+     "rgb": [
+      0.498,
+      0.511,
+      0.498
+     ]
+    },
+    "sol": {
+     "gri": 0.68,
+     "piksel": 270,
+     "rgb": [
+      0.701,
+      0.68,
+      0.616
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.2,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ev-yamali-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 2092,
+   "-64-gri": 1952,
+   "@1x": 4636,
+   "@2x": 12990
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.31,
+     "piksel": 837,
+     "rgb": [
+      0.392,
+      0.283,
+      0.279
+     ]
+    },
+    "en_az_fark": 0.169,
+    "golge_mavi_oran": 0.977,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.889,
+    "sag": {
+     "gri": 0.536,
+     "piksel": 300,
+     "rgb": [
+      0.533,
+      0.537,
+      0.521
+     ]
+    },
+    "sol": {
+     "gri": 0.705,
+     "piksel": 398,
+     "rgb": [
+      0.727,
+      0.704,
+      0.646
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.5,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
   "tarih": "2026-12-16",
   "tohum": 7
  },
@@ -134,15 +1844,30 @@
   ],
   "cihaz": "CPU",
   "dosya_bayt": {
-   "-64": 1826,
-   "-64-gri": 1770,
-   "@1x": 3860,
-   "@2x": 10356
+   "-64": 2020,
+   "-64-gri": 1912,
+   "@1x": 4492,
+   "@2x": 12276
   },
   "gurultu_giderici": "OPENIMAGEDENOISE",
   "motor": "CYCLES",
-  "ornek": 128,
-  "render_suresi_sn": 8.0,
+  "olcum": {
+   "bas_h": 0.545,
+   "isci_bas_sayisi": 2.94,
+   "isci_boy": 1.6,
+   "isci_kapi_orani": 0.8,
+   "kapi_h": 2.0
+  },
+  "ornek": 64,
+  "render_suresi_sn": 4.7,
+  "taban_px": [
+   64,
+   95
+  ],
+  "taban_px_2x": [
+   128,
+   190
+  ],
   "tarih": "2026-12-16",
   "tohum": 7
  },
@@ -155,15 +1880,378 @@
   ],
   "cihaz": "CPU",
   "dosya_bayt": {
-   "-64": 1998,
-   "-64-gri": 1906,
-   "@1x": 4204,
-   "@2x": 11354
+   "-64": 2112,
+   "-64-gri": 1996,
+   "@1x": 4812,
+   "@2x": 12862
   },
   "gurultu_giderici": "OPENIMAGEDENOISE",
   "motor": "CYCLES",
-  "ornek": 128,
-  "render_suresi_sn": 8.1,
+  "olcum": {
+   "bas_h": 0.545,
+   "isci_bas_sayisi": 2.94,
+   "isci_boy": 1.6,
+   "isci_kapi_orani": 0.8,
+   "kapi_h": 2.0
+  },
+  "ornek": 64,
+  "render_suresi_sn": 4.6,
+  "taban_px": [
+   64,
+   95
+  ],
+  "taban_px_2x": [
+   128,
+   190
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ocak-duglumu-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1156,
+   "-64-gri": 1098,
+   "@1x": 2428,
+   "@2x": 6700
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ocak-duglumu-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1294,
+   "-64-gri": 1228,
+   "@1x": 2652,
+   "@2x": 7066
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ocak-duglumu-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1332,
+   "-64-gri": 1282,
+   "@1x": 2706,
+   "@2x": 7516
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.2,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ocak-yamali-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1162,
+   "-64-gri": 1100,
+   "@1x": 2432,
+   "@2x": 6690
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ocak-yamali-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1292,
+   "-64-gri": 1232,
+   "@1x": 2586,
+   "@2x": 7164
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "ocak-yamali-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1324,
+   "-64-gri": 1268,
+   "@1x": 2768,
+   "@2x": 7488
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "orman-duglumu-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1698,
+   "-64-gri": 1590,
+   "@1x": 3506,
+   "@2x": 9556
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "orman-duglumu-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1708,
+   "-64-gri": 1602,
+   "@1x": 3532,
+   "@2x": 9686
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "orman-duglumu-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1722,
+   "-64-gri": 1630,
+   "@1x": 3630,
+   "@2x": 10032
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "orman-yamali-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1668,
+   "-64-gri": 1570,
+   "@1x": 3424,
+   "@2x": 9270
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "orman-yamali-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1708,
+   "-64-gri": 1610,
+   "@1x": 3578,
+   "@2x": 9904
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "orman-yamali-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1772,
+   "-64-gri": 1676,
+   "@1x": 3904,
+   "@2x": 10154
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
   "tarih": "2026-12-16",
   "tohum": 7
  },
@@ -176,15 +2264,23 @@
   ],
   "cihaz": "CPU",
   "dosya_bayt": {
-   "-64": 1788,
-   "-64-gri": 1730,
-   "@1x": 3908,
-   "@2x": 10138
+   "-64": 2046,
+   "-64-gri": 1928,
+   "@1x": 4438,
+   "@2x": 11798
   },
   "gurultu_giderici": "OPENIMAGEDENOISE",
   "motor": "CYCLES",
-  "ornek": 128,
-  "render_suresi_sn": 7.7,
+  "ornek": 64,
+  "render_suresi_sn": 4.7,
+  "taban_px": [
+   64,
+   75
+  ],
+  "taban_px_2x": [
+   128,
+   150
+  ],
   "tarih": "2026-12-16",
   "tohum": 7
  },
@@ -197,15 +2293,669 @@
   ],
   "cihaz": "CPU",
   "dosya_bayt": {
-   "-64": 1622,
-   "-64-gri": 1570,
-   "@1x": 3282,
-   "@2x": 9076
+   "-64": 1812,
+   "-64-gri": 1682,
+   "@1x": 3814,
+   "@2x": 10670
   },
   "gurultu_giderici": "OPENIMAGEDENOISE",
   "motor": "CYCLES",
-  "ornek": 128,
-  "render_suresi_sn": 7.6,
+  "ornek": 64,
+  "render_suresi_sn": 4.6,
+  "taban_px": [
+   64,
+   75
+  ],
+  "taban_px_2x": [
+   128,
+   150
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "sarachane-duglumu-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1800,
+   "-64-gri": 1690,
+   "@1x": 3892,
+   "@2x": 10470
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.322,
+     "piksel": 611,
+     "rgb": [
+      0.25,
+      0.333,
+      0.383
+     ]
+    },
+    "en_az_fark": 0.149,
+    "golge_mavi_oran": 1.02,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.872,
+    "sag": {
+     "gri": 0.471,
+     "piksel": 109,
+     "rgb": [
+      0.457,
+      0.475,
+      0.466
+     ]
+    },
+    "sol": {
+     "gri": 0.712,
+     "piksel": 246,
+     "rgb": [
+      0.734,
+      0.711,
+      0.64
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "sarachane-duglumu-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1936,
+   "-64-gri": 1822,
+   "@1x": 4052,
+   "@2x": 11468
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.325,
+     "piksel": 764,
+     "rgb": [
+      0.251,
+      0.336,
+      0.387
+     ]
+    },
+    "en_az_fark": 0.182,
+    "golge_mavi_oran": 1.018,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.873,
+    "sag": {
+     "gri": 0.507,
+     "piksel": 177,
+     "rgb": [
+      0.492,
+      0.512,
+      0.501
+     ]
+    },
+    "sol": {
+     "gri": 0.711,
+     "piksel": 362,
+     "rgb": [
+      0.734,
+      0.711,
+      0.641
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "sarachane-duglumu-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 2084,
+   "-64-gri": 1940,
+   "@1x": 4640,
+   "@2x": 12720
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.327,
+     "piksel": 944,
+     "rgb": [
+      0.251,
+      0.339,
+      0.39
+     ]
+    },
+    "en_az_fark": 0.206,
+    "golge_mavi_oran": 1.013,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.885,
+    "sag": {
+     "gri": 0.538,
+     "piksel": 320,
+     "rgb": [
+      0.524,
+      0.543,
+      0.531
+     ]
+    },
+    "sol": {
+     "gri": 0.744,
+     "piksel": 479,
+     "rgb": [
+      0.766,
+      0.744,
+      0.678
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.5,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "sarachane-yamali-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1852,
+   "-64-gri": 1724,
+   "@1x": 4028,
+   "@2x": 11088
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.318,
+     "piksel": 656,
+     "rgb": [
+      0.406,
+      0.288,
+      0.281
+     ]
+    },
+    "en_az_fark": 0.161,
+    "golge_mavi_oran": 1.006,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.874,
+    "sag": {
+     "gri": 0.479,
+     "piksel": 160,
+     "rgb": [
+      0.468,
+      0.483,
+      0.471
+     ]
+    },
+    "sol": {
+     "gri": 0.706,
+     "piksel": 310,
+     "rgb": [
+      0.729,
+      0.705,
+      0.637
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.3,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "sarachane-yamali-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1976,
+   "-64-gri": 1848,
+   "@1x": 4396,
+   "@2x": 11874
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.321,
+     "piksel": 811,
+     "rgb": [
+      0.409,
+      0.292,
+      0.284
+     ]
+    },
+    "en_az_fark": 0.151,
+    "golge_mavi_oran": 1.026,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.879,
+    "sag": {
+     "gri": 0.472,
+     "piksel": 187,
+     "rgb": [
+      0.457,
+      0.477,
+      0.469
+     ]
+    },
+    "sol": {
+     "gri": 0.692,
+     "piksel": 397,
+     "rgb": [
+      0.713,
+      0.691,
+      0.627
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.1,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "sarachane-yamali-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 2132,
+   "-64-gri": 1970,
+   "@1x": 4688,
+   "@2x": 13410
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "olcum": {
+   "yuz_olcum": {
+    "cati": {
+     "gri": 0.321,
+     "piksel": 1011,
+     "rgb": [
+      0.408,
+      0.291,
+      0.284
+     ]
+    },
+    "en_az_fark": 0.194,
+    "golge_mavi_oran": 1.022,
+    "golge_zemin_rgb": [
+     0.2,
+     0.26,
+     0.42
+    ],
+    "isikli_mavi_oran": 0.883,
+    "sag": {
+     "gri": 0.515,
+     "piksel": 342,
+     "rgb": [
+      0.5,
+      0.519,
+      0.511
+     ]
+    },
+    "sol": {
+     "gri": 0.731,
+     "piksel": 538,
+     "rgb": [
+      0.754,
+      0.73,
+      0.666
+     ]
+    }
+   }
+  },
+  "ornek": 64,
+  "render_suresi_sn": 6.3,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "tarla-duglumu-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1330,
+   "-64-gri": 1272,
+   "@1x": 2738,
+   "@2x": 7428
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 5.9,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "tarla-duglumu-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1494,
+   "-64-gri": 1422,
+   "@1x": 3128,
+   "@2x": 8608
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "tarla-duglumu-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1628,
+   "-64-gri": 1538,
+   "@1x": 3476,
+   "@2x": 9768
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "tarla-yamali-s1": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1338,
+   "-64-gri": 1280,
+   "@1x": 2778,
+   "@2x": 7530
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "tarla-yamali-s2": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1484,
+   "-64-gri": 1406,
+   "@1x": 3140,
+   "@2x": 8682
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "tarla-yamali-s3": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_3x": [
+   768,
+   960
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "-64": 1620,
+   "-64-gri": 1528,
+   "@1x": 3496,
+   "@2x": 9844
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 6.0,
+  "taban_px": [
+   64,
+   133
+  ],
+  "taban_px_2x": [
+   128,
+   266
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "zemin-cimen": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_1x": [
+   80,
+   40
+  ],
+  "boyut_3x": [
+   480,
+   240
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "@1x": 1148,
+   "@2x": 1966
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "hucre_birim": 6.0,
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 0.5,
+  "taban_px": [
+   40,
+   20
+  ],
+  "taban_px_2x": [
+   80,
+   40
+  ],
+  "tarih": "2026-12-16",
+  "tohum": 7
+ },
+ "zemin-yol": {
+  "betik": "game/art/blender/kaon_render.py",
+  "blender": "5.3.1",
+  "boyut_1x": [
+   80,
+   40
+  ],
+  "boyut_3x": [
+   480,
+   240
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": {
+   "@1x": 1196,
+   "@2x": 2054
+  },
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "hucre_birim": 6.0,
+  "motor": "CYCLES",
+  "ornek": 64,
+  "render_suresi_sn": 0.6,
+  "taban_px": [
+   40,
+   20
+  ],
+  "taban_px_2x": [
+   80,
+   40
+  ],
   "tarih": "2026-12-16",
   "tohum": 7
  }

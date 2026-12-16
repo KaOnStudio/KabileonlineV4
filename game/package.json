@@ -9,7 +9,8 @@
     "test": "node --test",
     "typecheck": "tsc",
     "build": "vite build",
-    "dev": "npm run build && node server/main.ts --deneme"
+    "dev": "npm run build && node server/main.ts --deneme",
+    "shots": "node tools/shots.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.3.16",
@@ -19,6 +20,7 @@
     "react-dom": "19.1.10"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@types/node": "24.3.0",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",

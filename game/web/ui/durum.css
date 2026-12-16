@@ -1,0 +1,34 @@
+/* Köy yükleniyor / bağlantı yok sayfası (KAON-0036 Q3). İşaretleme web'in Akis.tsx dalıdır (main > h1 + .yukleniyor-yer | .hata-kutu);
+   yalnız seçici ile bağlanır. Sol hiza köy üst bilgisiyle aynı (390: 16, geniş: 24); zemin köy görselidir, metin dolu kâğıt kutuda. */
+main:is(:has(> .yukleniyor-yer), :has(> .hata-kutu)) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ui-bosluk-3);
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: var(--ui-bosluk-5) var(--ui-bosluk-4);
+  background: var(--ui-kagit) url("../gorsel/render/zemin/koy-dar.webp") center / cover no-repeat;
+}
+main:is(:has(> .yukleniyor-yer), :has(> .hata-kutu)) > :is(header.ust, .yukleniyor-yer, .hata-kutu) {
+  box-sizing: border-box;
+  max-width: min(100%, 32rem);
+  margin: 0;
+  padding: var(--ui-bosluk-2) var(--ui-bosluk-3);
+  color: var(--ui-cizgi);
+  background: var(--ui-kagit);
+  border: 2px solid var(--ui-cizgi);
+  border-radius: var(--ui-kose);
+}
+main:is(:has(> .yukleniyor-yer), :has(> .hata-kutu)) .hata-kutu > p {
+  margin: 0 0 var(--ui-bosluk-3);
+}
+@media (min-width: 56rem) {
+  main:is(:has(> .yukleniyor-yer), :has(> .hata-kutu)) {
+    padding: var(--ui-bosluk-5);
+    background-image: url("../gorsel/render/zemin/koy-genis.webp");
+  }
+}

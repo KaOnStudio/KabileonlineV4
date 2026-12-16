@@ -762,6 +762,20 @@ def window(M, face, u, z, w, d, off=0.0):
     for sg in (-1, 1):
         A('kepenk', bm_box(*sz(0.07, 0.3, 1.1)), M['ana'], P(0.09, 0, sg * 0.65), bevel=0.015)
 
+def door_x(M, rd, fx, dy, zb):
+    """+x yüzünde kapı; yüksekliği her binada DOOR_H. Düğümlü kemerli, Yamalı dikdörtgen."""
+    if rd:
+        hb = DOOR_H - DOOR_W / 2
+        A('kapı_kasa', bm_box(0.18, DOOR_W + 0.3, hb), M['wood_z'], (fx + 0.04, dy, zb + hb / 2), bevel=0.03)
+        A('kapı_kasa_kemer', bm_cyl((DOOR_W + 0.3) / 2, 0.18, 28), M['wood_z'], (fx + 0.04, dy, zb + hb), (0, math.pi / 2, 0), smooth=True)
+        A('kapı', bm_box(0.12, DOOR_W, hb), M['door'], (fx + 0.1, dy, zb + hb / 2), bevel=0.02)
+        A('kapı_kemer', bm_cyl(DOOR_W / 2, 0.14, 28), M['door'], (fx + 0.11, dy, zb + hb), (0, math.pi / 2, 0), smooth=True)
+    else:
+        A('kapı_kasa', bm_box(0.18, DOOR_W + 0.3, DOOR_H + 0.15), M['wood_z'], (fx + 0.04, dy, zb + (DOOR_H + 0.15) / 2), bevel=0.03)
+        A('kapı', bm_box(0.12, DOOR_W, DOOR_H), M['door'], (fx + 0.1, dy, zb + DOOR_H / 2), bevel=0.02)
+    A('kapı_kol', bm_sphere(0.05, 0.05, 0.05, u=10, v=8), M['metal'], (fx + 0.2, dy + 0.33, zb + 1.0), smooth=True)
+    A('eşik', bm_box(0.5, DOOR_W + 0.2, 0.1), M['stone'], (fx + 0.22, dy, zb + 0.04), bevel=0.02)
+
 def std_body(M, halk, level, w, d, H):
     rd = (halk == 'duglumu')
     rc = 0.6 if rd else 0.0
@@ -780,17 +794,7 @@ def std_body(M, halk, level, w, d, H):
     # kapı (+x yüzü), yüksekliği her binada DOOR_H
     dy = -d * 0.15
     fx = w / 2
-    if rd:
-        hb = DOOR_H - DOOR_W / 2
-        A('kapı_kasa', bm_box(0.18, DOOR_W + 0.3, hb), M['wood_z'], (fx + 0.04, dy, zb + hb / 2), bevel=0.03)
-        A('kapı_kasa_kemer', bm_cyl((DOOR_W + 0.3) / 2, 0.18, 28), M['wood_z'], (fx + 0.04, dy, zb + hb), (0, math.pi / 2, 0), smooth=True)
-        A('kapı', bm_box(0.12, DOOR_W, hb), M['door'], (fx + 0.1, dy, zb + hb / 2), bevel=0.02)
-        A('kapı_kemer', bm_cyl(DOOR_W / 2, 0.14, 28), M['door'], (fx + 0.11, dy, zb + hb), (0, math.pi / 2, 0), smooth=True)
-    else:
-        A('kapı_kasa', bm_box(0.18, DOOR_W + 0.3, DOOR_H + 0.15), M['wood_z'], (fx + 0.04, dy, zb + (DOOR_H + 0.15) / 2), bevel=0.03)
-        A('kapı', bm_box(0.12, DOOR_W, DOOR_H), M['door'], (fx + 0.1, dy, zb + DOOR_H / 2), bevel=0.02)
-    A('kapı_kol', bm_sphere(0.05, 0.05, 0.05, u=10, v=8), M['metal'], (fx + 0.2, dy + 0.33, zb + 1.0), smooth=True)
-    A('eşik', bm_box(0.5, DOOR_W + 0.2, 0.1), M['stone'], (fx + 0.22, dy, zb + 0.04), bevel=0.02)
+    door_x(M, rd, fx, dy, zb)
     ztop = zb + H
     window(M, 'y', -w * 0.22, zb + H * 0.6, w, d)
     window(M, 'y', w * 0.2, zb + H * 0.6, w, d)
@@ -802,28 +806,165 @@ def std_body(M, halk, level, w, d, H):
         A('levha', bm_box(0.08, 0.38, 0.38), M['vurgu'], (fx + 0.06, dy, zb + DOOR_H + 0.4), bevel=0.02)
     return zb, ztop, dy
 
+def build_depo(M, halk, level):
+    """Depo: geniş alçak kutu (gorsel-dil.md). Koyu tahta duvar, alçak çatı, -y yüzünde çift kanatlı büyük kapı."""
+    rd = (halk == 'duglumu')
+    k = (1.0, 1.1, 1.2)[level - 1]
+    w, d, H = 6.0 * k, 3.4 * k, 2.4
+    rc = 0.5 if rd else 0.0
+    wing = 1.8 if level >= 2 else 0.0          # S2+: yan kanat
+    kaide(M, w + wing + 1.8, d + 1.8, (wing / 2, 0))
+    zb = KZ
+    if level == 3:
+        A('temel', bm_rrect(w + 0.4, d + 0.4, 0.5, rc + 0.1 if rd else 0), M['stone'], (0, 0, KZ + 0.25), bevel=0.05)
+        zb = KZ + 0.5
+    else:
+        A('etek', bm_rrect(w + 0.1, d + 0.1, 0.4, rc + 0.05 if rd else 0), M['stone'], (0, 0, KZ + 0.2), bevel=0.03)
+    A('gövde', bm_rrect(w, d, H, rc), M['wood_x'], (0, 0, zb + H / 2), bevel=0.05)
+    A('korniş', bm_rrect(w + 0.2, d + 0.2, 0.25, rc + 0.1 if rd else 0), M['ana'], (0, 0, zb + H - 0.1), bevel=0.03)
+    ztop = zb + H
+    if rd:
+        A('kubbe', bm_sphere(w * 0.545, d * 0.56, 0.95, hemi=True, u=36, v=14), M['roof'], (0, 0, ztop), smooth=True)
+        A('saçak', bm_torus(w * 0.545 - 0.02, 0.12, 44, 10, d * 0.56 / (w * 0.545)), M['cati_c'], (0, 0, ztop + 0.04), smooth=True)
+        rh = 0.95
+    else:
+        A('piramit', bm_pyramid(w * 0.54, d * 0.56, 1.5), M['roof'], (0, 0, ztop + 0.75), bevel=0.04)
+        A('saçak', bm_box(w + 0.6, d + 0.6, 0.15), M['cati_c'], (0, 0, ztop), bevel=0.03)
+        rh = 1.5
+    if level == 3:       # bayrak
+        A('bayrak_direk', bm_box(0.07, 0.07, 1.9), M['wood_z'], (0, 0, ztop + rh + 0.8), bevel=0.01)
+        A('bayrak', bm_box(0.9, 0.03, 0.5), M['vurgu'], (0.45, 0, ztop + rh + 1.45))
+    elif rd:
+        A('alem', bm_sphere(0.15, 0.15, 0.15, u=14, v=10), M['vurgu'], (0, 0, ztop + rh + 0.08), smooth=True)
+    else:
+        A('alem', bm_pyramid(0.15, 0.15, 0.4), M['vurgu'], (0, 0, ztop + rh + 0.2), bevel=0.01)
+    # çift kanatlı büyük kapı (-y yüzü, sol yüz), her kanat DOOR_H yüksekliğinde
+    fy, du = -d / 2, w * 0.1
+    A('kapı_kasa', bm_box(2 * DOOR_W + 0.45, 0.18, DOOR_H + 0.2), M['ana'], (du, fy - 0.04, zb + (DOOR_H + 0.2) / 2), bevel=0.03)
+    for sg in (-1, 1):
+        cx = du + sg * (DOOR_W / 2 + 0.01)
+        A('kapı', bm_box(DOOR_W, 0.12, DOOR_H), M['door'], (cx, fy - 0.1, zb + DOOR_H / 2), bevel=0.02)
+        for zz in (0.5, 1.5):
+            A('kapı_kuşak', bm_box(DOOR_W, 0.04, 0.1), M['metal'], (cx, fy - 0.17, zb + zz), bevel=0.01)
+        A('kapı_kol', bm_sphere(0.05, 0.05, 0.05, u=10, v=8), M['metal'], (du + sg * 0.14, fy - 0.2, zb + 1.0), smooth=True)
+    A('eşik', bm_box(DOOR_W * 2 + 0.3, 0.5, 0.1), M['stone'], (du, fy - 0.22, zb + 0.04), bevel=0.02)
+    window(M, 'y', -w * 0.31, zb + 1.5, w, d)
+    # yan kanat (S2+) ve halk levhası (+x yüzü)
+    px = w / 2 + 0.04
+    if level >= 2:
+        wx, wh = w / 2 + wing / 2 - 0.05, 1.7
+        A('kanat', bm_rrect(wing, d * 0.78, wh, 0.3 if rd else 0), M['wood_x'], (wx, 0, zb + wh / 2), bevel=0.04)
+        if rd:
+            A('kanat_çatı', bm_sphere(wing * 0.62, d * 0.45, 0.7, hemi=True, u=24, v=10), M['roof'], (wx, 0, zb + wh), smooth=True)
+        else:
+            A('kanat_çatı', bm_pyramid(wing * 0.6, d * 0.45, 1.0), M['roof'], (wx, 0, zb + wh + 0.5), bevel=0.03)
+        px = w / 2 + wing - 0.05 + 0.04
+    pz = zb + 1.2
+    if rd:
+        A('levha', bm_cyl(0.42, 0.08, 28), M['ana'], (px, 0, pz), (0, math.pi / 2, 0), smooth=True, bevel=0.015)
+        for s_ in (-1, 1):
+            A('halka', bm_torus(0.17, 0.035, 32, 8), M['vurgu'], (px + 0.08, s_ * 0.11, pz), (0, math.pi / 2, 0), smooth=True)
+    else:
+        A('levha', bm_box(0.08, 0.8, 0.8), M['vurgu'], (px, 0, pz), bevel=0.02)
+    # sandık yığını sağ uçta (kademe: sandık sayısı), fıçı sol uçta
+    xr = w / 2 - 0.55
+    pos = [(0, 0.5, 0), (-0.25, 1.25, 0), (0, 0.5, 0.66), (0.45, 1.15, 0), (0, 0.5, 1.32), (0.1, 1.2, 0.68)]
+    for i in range(2 * level):
+        p = pos[i]
+        crate(M, (xr + p[0], fy - p[1], KZ + p[2]), 0.62 + 0.04 * (i % 2), 0.12 * i)
+    barrel(M, (-w / 2 + 0.45, fy - 0.45, KZ))
+
+def build_ambar(M, halk, level):
+    """Ambar: bacaklı yuvarlak kule (gorsel-dil.md; Yamalı köşeli). Merdivenli kapı, dik çatı, çıkrık kirişi."""
+    rd = (halk == 'duglumu')
+    kk = (1.0, 1.07, 1.14)[level - 1]
+    r = 1.5 * kk                      # yarıçap (Yamalı: yarı kenar)
+    LH, H = 1.0, 3.0
+    ex = 1.8 if level == 3 else 0.0   # S3: ikinci küçük silo
+    kaide(M, 2 * r + 3.6, 2 * r + 2.4 + ex, (0.7, -ex / 2))
+    zf = KZ + LH + 0.3                # gövde tabanı
+    lx = r * 0.62
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            A('bacak_taş', bm_box(0.55, 0.55, 0.16), M['stone'], (sx * lx, sy * lx, KZ + 0.08), bevel=0.03)
+            A('bacak', bm_box(0.3, 0.3, LH - 0.06), M['wood_z'], (sx * lx, sy * lx, KZ + 0.16 + (LH - 0.06) / 2), bevel=0.03)
+    A('bacak_germe', bm_box(2 * lx, 0.1, 0.1), M['wood_x'], (0, -lx, KZ + 0.55), bevel=0.015)
+    A('bacak_germe', bm_box(0.1, 2 * lx, 0.1), M['wood_y'], (lx, 0, KZ + 0.55), bevel=0.015)
+    if rd:
+        A('taban_levha', bm_cyl(r + 0.14, 0.2, 40), M['wood_x'], (0, 0, KZ + LH + 0.2), smooth=True, bevel=0.02)
+        A('gövde', bm_cyl(r, H, 40), M['plaster'], (0, 0, zf + H / 2), smooth=True, bevel=0.03)
+        if level == 3:
+            A('gövde_taş', bm_cyl(r + 0.07, 1.0, 40), M['stone'], (0, 0, zf + 0.5), smooth=True, bevel=0.03)
+        for z in ((0.25, 0.78) if level >= 2 else (0.25,)):
+            A('kuşak', bm_cyl(r + 0.07, 0.2, 40), M['wood_x'], (0, 0, zf + H * z), smooth=True, bevel=0.02)
+    else:
+        A('taban_levha', bm_box(2 * r + 0.28, 2 * r + 0.28, 0.2), M['wood_x'], (0, 0, KZ + LH + 0.2), bevel=0.02)
+        A('gövde', bm_box(2 * r, 2 * r, H), M['plaster'], (0, 0, zf + H / 2), bevel=0.05)
+        if level == 3:
+            A('gövde_taş', bm_box(2 * r + 0.14, 2 * r + 0.14, 1.0), M['stone'], (0, 0, zf + 0.5), bevel=0.03)
+        for z in ((0.25, 0.78) if level >= 2 else (0.25,)):
+            A('kuşak', bm_box(2 * r + 0.14, 2 * r + 0.14, 0.2), M['wood_x'], (0, 0, zf + H * z), bevel=0.02)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                A('köşe_direği', bm_box(0.2, 0.2, H), M['wood_z'], (sx * r, sy * r, zf + H / 2), bevel=0.03)
+    zt = zf + H
+    if rd:
+        A('kubbe', bm_sphere(r * 1.12, r * 1.12, 2.1, hemi=True, u=40, v=20), M['roof'], (0, 0, zt), smooth=True)
+        A('saçak', bm_torus(r * 1.12 - 0.02, 0.13, 48, 10), M['cati_c'], (0, 0, zt + 0.04), smooth=True)
+        A('alem', bm_sphere(0.18, 0.18, 0.18, u=14, v=10), M['vurgu'], (0, 0, zt + 2.2), smooth=True)
+    else:
+        A('piramit', bm_pyramid(r * 1.15, r * 1.15, 3.2), M['roof'], (0, 0, zt + 1.6), bevel=0.04)
+        A('saçak', bm_box(2 * r + 0.7, 2 * r + 0.7, 0.15), M['cati_c'], (0, 0, zt), bevel=0.03)
+        A('alem', bm_pyramid(0.15, 0.15, 0.4), M['vurgu'], (0, 0, zt + 3.4), bevel=0.01)
+    # kapı (+x), sahanlık ve merdiven
+    door_x(M, rd, r, 0.0, zf)
+    A('sahanlık', bm_box(1.1, 1.5, 0.12), M['wood_x'], (r + 0.5, 0, zf - 0.06), bevel=0.02)
+    xt, xb, zt_, zb_ = r + 1.0, r + 2.3, zf - 0.1, KZ
+    ln = math.hypot(xb - xt, zt_ - zb_) + 0.2
+    ang = math.atan2(-(xb - xt), zt_ - zb_)
+    for sy in (-0.45, 0.45):
+        A('merdiven_yan', bm_box(0.08, 0.08, ln), M['wood_z'], ((xt + xb) / 2, sy, (zt_ + zb_) / 2), (0, ang, 0), bevel=0.01)
+    for i in range(1, 5):
+        t = i / 5
+        A('merdiven_çıta', bm_box(0.07, 0.9, 0.07), M['wood_x'], (xt + (xb - xt) * t, 0, zt_ + (zb_ - zt_) * t), bevel=0.01)
+    window(M, 'y', 0.0, zf + H * 0.5, 2 * r, 2 * r)
+    # çıkrık kirişi, ip ve asılı çuval
+    xe = r + 1.2
+    A('çıkrık_kiriş', bm_box(1.5, 0.1, 0.1), M['wood_z'], (r + 0.45, 0.85, zt - 0.3), bevel=0.015)
+    A('çıkrık_ip', bm_cyl(0.025, 1.0, 8), M['leather'], (xe - 0.1, 0.85, zt - 0.8), smooth=True)
+    sack(M, (xe - 0.1, 0.85, zt - 1.95), 0.3, 1.0)
+    sp = [(0.9, -1.25, 0), (1.6, -1.25, 0), (1.25, -1.25, 0.45), (0.9, -1.9, 0), (1.6, -1.9, 0), (1.25, -1.9, 0.45), (2.3, -1.25, 0)]
+    for i in range(1 + 2 * level):
+        p = sp[i]
+        sack(M, (r + p[0], p[1], KZ + p[2]), 0.3 * i, 1.1)
+    if level == 3:       # ikinci küçük silo
+        sx_, sy_ = -1.0, -(r + 1.5)
+        A('silo_taban', bm_cyl(0.95, 0.3, 28), M['stone'], (sx_, sy_, KZ + 0.15), smooth=True, bevel=0.02)
+        if rd:
+            A('silo', bm_cyl(0.8, 1.9, 28), M['plaster'], (sx_, sy_, KZ + 1.25), smooth=True, bevel=0.02)
+            A('silo_çatı', bm_sphere(0.92, 0.92, 1.1, hemi=True, u=24, v=12), M['roof'], (sx_, sy_, KZ + 2.2), smooth=True)
+        else:
+            A('silo', bm_box(1.5, 1.5, 1.9), M['plaster'], (sx_, sy_, KZ + 1.25), bevel=0.04)
+            A('silo_çatı', bm_pyramid(0.95, 0.95, 1.3), M['roof'], (sx_, sy_, KZ + 2.2 + 0.65), bevel=0.03)
+
 def build_bina(M, halk, level, tur):
+    if tur == 'depo':
+        return build_depo(M, halk, level)
+    if tur == 'ambar':
+        return build_ambar(M, halk, level)
     k = (1.0, 1.12, 1.25)[level - 1]
     H0 = (2.9, 3.2, 3.5)[level - 1]
-    base = {'depo': (4.0, 3.2), 'ambar': (3.4, 3.4), 'ev': (3.2, 3.0), 'sarachane': (3.8, 3.2)}[tur]
+    base = {'ev': (3.2, 3.0), 'sarachane': (3.8, 3.2)}[tur]
     w, d = base[0] * k, base[1] * k
     kaide(M, w + 1.8, d + 1.8)
-    zb, ztop, dy = std_body(M, halk, level, w, d, H0 + (0.5 if tur == 'ambar' else 0.0) - (0.2 if tur == 'depo' else 0.0))
-    roof(M, halk, w, d, ztop, (1.5 if tur == 'ambar' else 1.2) + 0.1 * level)
+    zb, ztop, dy = std_body(M, halk, level, w, d, H0)
+    rh = 1.2 + 0.1 * level
+    roof(M, halk, w, d, ztop, rh)
     fx, fy = w / 2, -d / 2
-    if tur == 'depo':        # sandık yığını (dolum kademesi: sandık sayısı)
-        pos = [(fx + 0.55, fy + 0.35, 0), (fx + 0.55, fy + 0.95, 0), (fx + 0.55, d / 2 - 0.4, 0), (fx + 0.5, fy + 0.5, 0.7),
-               (fx + 0.55, d / 2 - 0.4, 0.7), (fx + 0.5, fy + 0.5, 1.4)]
-        for i in range(2 * level):
-            p = pos[i]
-            crate(M, (p[0], p[1], KZ + p[2]), 0.62 + 0.04 * (i % 2), 0.12 * i)
-    elif tur == 'ambar':     # çuval yığını
-        sp = [(fx + 0.5, fy + 0.4, 0), (fx + 0.5, fy + 0.95, 0), (fx + 0.5, fy + 1.5, 0), (fx + 0.5, fy + 0.68, 0.45),
-              (fx + 0.5, fy + 1.23, 0.45), (fx + 0.5, fy + 0.95, 0.9), (fx + 0.55, d / 2 - 0.5, 0)]
-        for i in range(1 + 2 * level):
-            p = sp[i]
-            sack(M, (p[0], p[1], KZ + p[2]), 0.3 * i, 1.1)
-    elif tur == 'ev':        # çiçek sandığı + fener direği
+    if tur == 'ev':          # çiçek sandığı + fener direği + tuğla baca
+        A('baca', bm_box(0.55, 0.55, rh + 0.2), M['brick'], (-w * 0.15, d * 0.15, ztop + 0.3 + (rh + 0.2) / 2), bevel=0.03)
+        A('baca_bant', bm_box(0.62, 0.62, 0.14), M['ana'], (-w * 0.15, d * 0.15, ztop + rh + 0.2), bevel=0.02)
+        A('baca_ağız', bm_box(0.7, 0.7, 0.1), M['metal'], (-w * 0.15, d * 0.15, ztop + rh + 0.55), bevel=0.01)
         for u in (-w * 0.22, w * 0.2):
             A('çiçeklik', bm_box(1.1, 0.22, 0.2), M['wood_z'], (u, fy - 0.1, zb + H0 * 0.6 - 0.65), bevel=0.02)
             for j in range(5):
@@ -977,6 +1118,80 @@ def build_agil(M, halk, level):
     for i in range(level + 1):
         A('saman', bm_sphere(0.28, 0.25, 0.2, u=10, v=8), M['hide'] if False else M['wheat'], (-0.2 + 0.4 * i, d / 2 - 0.25, KZ + 0.15), smooth=True)
 
+# ----------------------------------------------------------------- köy zemini ve çevresi (giriş ve köy zemini ortak)
+def uv2xy(u, v):
+    """Ekran ekseni (u sağ, v uzak) -> dünya x, y."""
+    return (u - v) / math.sqrt(2), (u + v) / math.sqrt(2)
+
+def cim_mat(name='çayır'):
+    """Çim: büyük ölçekli yumuşak ton değişimi (yama yok) + orta ölçek leke + ince kabartı."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    N = m.node_tree.nodes
+    L = m.node_tree.links.new
+    N.clear()
+    out = N.new('ShaderNodeOutputMaterial'); bs = N.new('ShaderNodeBsdfPrincipled')
+    L(bs.outputs['BSDF'], out.inputs['Surface'])
+    bs.inputs['Roughness'].default_value = 0.95
+    tc = N.new('ShaderNodeTexCoord')
+    def noise(scale, detail):
+        n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail
+        L(tc.outputs['Object'], n.inputs['Vector']); return n.outputs['Fac']
+    def ramp(f, a, b):
+        r = N.new('ShaderNodeValToRGB')
+        r.color_ramp.elements[0].position = a; r.color_ramp.elements[1].position = b
+        L(f, r.inputs['Fac']); return r.outputs['Color']
+    def mix(f, a, b):
+        n = _mix(N); L(f, n.inputs[0])
+        for i, v in ((6, a), (7, b)):
+            if isinstance(v, tuple):
+                n.inputs[i].default_value = v
+            else:
+                L(v, n.inputs[i])
+        return n.outputs[2]
+    c = mix(ramp(noise(0.06, 2), 0.30, 0.70), hexc('#5b7a43'), hexc('#7c9b59'))
+    c = mix(ramp(noise(0.35, 4), 0.38, 0.62), c, hexc('#6c8c49'))
+    c = mix(ramp(noise(2.5, 6), 0.35, 0.65), c, hexc('#587a3f'))
+    L(c, bs.inputs['Base Color'])
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.5; bp.inputs['Distance'].default_value = 0.05
+    L(noise(30, 4), bp.inputs['Height']); L(bp.outputs['Normal'], bs.inputs['Normal'])
+    return m
+
+def yol(M, pts, rng, w=1.6, step=1.9):
+    """Toprak yol: (x, y) noktalarından geçen, hafif dalgalı parçalar ve çakıl. Parça yönü yol yönündedir."""
+    seg = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(x1 - x0, y1 - y0) / step))
+        ang = math.atan2(y1 - y0, x1 - x0) - math.pi / 2
+        for i in range(n):
+            seg.append((x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, ang))
+    for k, (x, y, ang) in enumerate(seg):
+        A('yol', bm_rrect(w + 0.25 * math.sin(k * 1.7), step * 2.1 + 0.6, 0.04, 0.3), M['dirt'], (x, y, 0.015 + 0.0006 * k),
+          (0, 0, ang + 0.1 * math.sin(k * 0.8)), bevel=0.01)
+        if rng.random() < 0.75:
+            s = rng.uniform(0.05, 0.1)
+            o = rng.uniform(-0.75, 0.75) * w / 1.6
+            A('çakıl', bm_sphere(s * 1.4, s, s * 0.6, u=8, v=6), M['stone'],
+              (x + o * math.cos(ang), y + o * math.sin(ang), 0.04 + 0.002 * k), (0, 0, rng.uniform(0, 3)), smooth=True)
+
+def kaya(M, x, y, s, rot=0.0):
+    A('kaya', bm_sphere(s * 1.1, s * 0.95, s * 0.75, u=18, v=12), M['stone'], (x, y, s * 0.4), (0, 0, rot), smooth=True)
+
+def tutamlar(M, rng, n, sampler, ok):
+    """Çim tutamı ve çiçek. sampler() -> (x, y); ok(x, y) -> None (reddet) ya da çiçeğe izin (bool)."""
+    k = 0
+    while k < n:
+        x, y = sampler()
+        fl = ok(x, y)
+        if fl is None:
+            continue
+        h = rng.uniform(0.22, 0.42)
+        A('tutam', bm_cyl(0.07, h, 5, r2=0.0), M['leaf'], (x, y, h / 2), (rng.uniform(-.25, .25), rng.uniform(-.25, .25), 0), smooth=True)
+        if fl and rng.random() < 0.18:
+            c = (M['vurgu'], M['blush'], M['white'])[rng.randrange(3)]
+            A('çiçek', bm_sphere(0.07, 0.07, 0.06, u=8, v=6), c, (x + 0.12, y, h + 0.04), smooth=True)
+        k += 1
+
 # ----------------------------------------------------------------- zemin karosu
 def ground_mat(road):
     m = bpy.data.materials.new('zemin_karo')
@@ -1082,7 +1297,7 @@ def gray(a):
     o[..., 0] = o[..., 1] = o[..., 2] = g
     return o
 
-def save_arr(sc, a, path, fmt='WEBP', q=82):
+def save_arr(sc, a, path, fmt='WEBP', q=82, alpha=True):
     h, w, _ = a.shape
     img = bpy.data.images.new('cikti', w, h, alpha=True)
     img.alpha_mode = 'CHANNEL_PACKED'
@@ -1093,6 +1308,8 @@ def save_arr(sc, a, path, fmt='WEBP', q=82):
     s.color_mode = 'RGBA'
     if fmt == 'WEBP':
         s.quality = q
+    if not alpha:
+        s.color_mode = 'RGB'
     img.save_render(path, scene=sc)
     bpy.data.images.remove(img)
     return os.path.getsize(path)
@@ -1189,6 +1406,18 @@ def probe():
           'compositor_node_group', hasattr(sc, 'compositing_node_group'), 'use_nodes', hasattr(sc, 'use_nodes'))
 
 # ----------------------------------------------------------------- işler
+def build_any(M, halk, level, tur):
+    """Bina türüne göre sahneyi kurar (tek kapı: run_job ve kaon_koy.py kullanır)."""
+    extra = {}
+    if tur == 'demirhane':
+        extra.update(build_demirhane(M, halk, level))
+        recenter((1.0, -1.0, KZ))
+        kaide(M, 7.4, 7.0, (1.8, -0.8))
+    else:
+        {'tarla': build_tarla, 'orman': build_orman, 'ocak': build_ocak, 'agil': build_agil}.get(
+            tur, lambda M_, h_, l_: build_bina(M_, h_, l_, tur))(M, halk, level)
+    return extra
+
 def run_job(job):
     parts = job.split(':')
     kind, halk = parts[0], parts[1] if len(parts) > 1 else 'duglumu'
@@ -1212,13 +1441,7 @@ def run_job(job):
     if kind != 'zemin':
         shadow_catcher(M)
     if kind == 'bina':
-        if tur == 'demirhane':
-            extra.update(build_demirhane(M, halk, level))
-            recenter((1.0, -1.0, KZ))
-            kaide(M, 7.4, 7.0, (1.8, -0.8))
-        else:
-            {'tarla': build_tarla, 'orman': build_orman, 'ocak': build_ocak, 'agil': build_agil}.get(
-                tur, lambda M_, h_, l_: build_bina(M_, h_, l_, tur))(M, halk, level)
+        extra.update(build_any(M, halk, level, tur))
         aim(co, ORTHO, (0, 0, (TABAN_Y3 - res[1] / 2) / (math.sin(math.radians(60)) * res[0] / ORTHO)))
     elif kind == 'zemin':
         build_zemin(halk == 'yol')

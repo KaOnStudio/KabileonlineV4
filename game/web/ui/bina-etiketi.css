@@ -1,0 +1,48 @@
+/* Bina etiketi (KAON-0036): opak krem hap, 24 px, 13 px kalın. İkinci satır yalnız durum varken vardır. */
+.bina-etiketi {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ui-bosluk-1);
+  max-width: 100%;
+  font-family: var(--ui-yazi);
+  font-size: var(--ui-yazi-hap);
+  font-weight: var(--ui-agirlik-kalin);
+  line-height: 1;
+  color: var(--ui-cizgi);
+  white-space: nowrap;
+}
+.bina-etiketi__hap,
+.bina-etiketi__durum {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  background: var(--ui-hap-zemin);
+  border-radius: var(--ui-hap-yukseklik);
+}
+.bina-etiketi__hap {
+  height: var(--ui-hap-yukseklik);
+  padding: 0 var(--ui-bosluk-3);
+}
+.bina-etiketi__durum {
+  position: relative;
+  min-height: var(--ui-hap-yukseklik);
+  padding: 0 var(--ui-bosluk-3);
+  overflow: hidden; /* çubuk hapın alt kenarına oturur */
+}
+.bina-etiketi__cubuk {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--ui-cubuk-ince);
+  background: var(--ui-alan-kilitli);
+}
+.bina-etiketi__cubuk > span {
+  display: block;
+  height: 100%;
+  background: var(--ui-eylem);
+}
+/* Seçili: hap dolu renge döner (yazı kâğıt rengi, ~6:1). */
+.bina-etiketi--secili .bina-etiketi__hap {
+  background: var(--ui-eylem);
+  color: var(--ui-eylem-ustu);
+}

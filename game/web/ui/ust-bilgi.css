@@ -1,0 +1,170 @@
+/* Üst bilgi (KAON-0036). 1366: tek satır <=64 px, yapışık. 390: kaynaklar 2x2, altında gün/hız/hesap; hedefle birlikte <=140 px. */
+.ust-bilgi {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--ui-kagit);
+  border-bottom: 1px solid var(--ui-metal);
+  color: var(--ui-cizgi);
+  font-family: var(--ui-yazi);
+  font-size: var(--ui-yazi-xs);
+  line-height: var(--ui-satir);
+}
+.ust-bilgi *,
+.ust-bilgi *::before,
+.ust-bilgi *::after {
+  box-sizing: border-box;
+}
+.ust-bilgi__serit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-bosluk-1);
+  padding: var(--ui-bosluk-1) var(--ui-bosluk-4) 0; /* 390: 4+54+4+44 + hedef 32 + çizgi 1 = 139 px */
+}
+.ust-bilgi__kaynaklar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px var(--ui-bosluk-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ust-bilgi__kaynak {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ust-bilgi__satir {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-bosluk-2);
+  white-space: nowrap;
+}
+.ust-bilgi__simge {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ust-bilgi__miktar {
+  font-weight: var(--ui-agirlik-kalin);
+}
+.ust-bilgi__gunluk {
+  margin-left: auto;
+  color: var(--ui-metal);
+}
+.ust-bilgi__cubuk {
+  display: block;
+  height: var(--ui-cubuk);
+  background: var(--ui-alan-kilitli);
+  border-radius: var(--ui-cubuk);
+  overflow: hidden;
+}
+.ust-bilgi__cubuk > span {
+  display: block;
+  height: 100%;
+  background: var(--ui-eylem);
+}
+.ust-bilgi__kontrol {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-bosluk-2);
+}
+.ust-bilgi__gun {
+  flex: 1;
+  font-weight: var(--ui-agirlik-kalin);
+  white-space: nowrap;
+}
+.ust-bilgi__dugme {
+  min-height: var(--ui-dokunma);
+  min-width: var(--ui-dokunma);
+  padding: 0 var(--ui-bosluk-3);
+  font: inherit;
+  font-weight: var(--ui-agirlik-kalin);
+  color: var(--ui-cizgi);
+  background: var(--ui-kagit);
+  border: var(--ui-cizgi-kalin) solid var(--ui-cizgi);
+  border-radius: var(--ui-kose);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--ui-sure-hizli);
+}
+.ust-bilgi__dugme[aria-pressed="true"] {
+  color: var(--ui-eylem-ustu);
+  background: var(--ui-eylem);
+}
+/* Hedef: çerçevesiz tek satır; dokunma alanı görünür yüksekliğin altına taşar (satır <=32 px). */
+.ust-bilgi__hedef {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--ui-hedef-yukseklik);
+  min-height: 0; /* stil.css'in genel button{min-height:44px} kuralını ezer; 44 px dokunma alanı ::after ile gelir */
+  min-width: 0;
+  padding: 0 var(--ui-bosluk-4);
+  font: inherit;
+  text-align: left;
+  color: var(--ui-eylem);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.ust-bilgi__hedef::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -12px 0;
+}
+.ust-bilgi :is(button):focus-visible {
+  outline: var(--ui-odak-kalin) solid var(--ui-odak);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .ust-bilgi__serit {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-bosluk-5);
+    height: var(--ui-serit-yukseklik);
+    padding: 0 var(--ui-bosluk-5);
+  }
+  .ust-bilgi__kaynaklar {
+    display: flex;
+    gap: var(--ui-bosluk-5);
+  }
+  .ust-bilgi__kaynak {
+    min-width: 132px;
+  }
+  .ust-bilgi__kontrol {
+    flex: none;
+  }
+  .ust-bilgi__gun {
+    flex: none;
+    margin-right: var(--ui-bosluk-2);
+  }
+  .ust-bilgi__hedef {
+    height: var(--ui-dokunma);
+    padding: 0 var(--ui-bosluk-5);
+  }
+  .ust-bilgi__hedef::after {
+    inset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ust-bilgi__dugme {
+    transition: none;
+  }
+}

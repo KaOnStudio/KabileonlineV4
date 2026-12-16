@@ -1,0 +1,12 @@
+/* Seçim halkası (KAON-0036): bina gövdesinin çevresinde opak çift halka (iç eylem, dış kâğıt). Dolgu yok.
+   Kullanım: bina kabında <span class="secim-halkasi" aria-hidden="true"></span>; konum kabın içinde absolute, kab position: relative. */
+.secim-halkasi {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: var(--ui-odak-kalin) solid var(--ui-eylem);
+  border-radius: var(--ui-kose);
+  box-shadow: 0 0 0 var(--ui-cizgi-kalin) var(--ui-kagit);
+  background: none;
+  pointer-events: none;
+}

@@ -22,42 +22,67 @@ public sealed class GirdiDeposu
 {
     private const string AnMs = "floor(extract(epoch FROM {0}) * 1000)::bigint";
 
-    public async Task<long> SonIslenenAnAsync(NpgsqlDataSource vt, CancellationToken dur)
+    public async Task<long> SonIslenenAnAsync(NpgsqlDataSource vt, CancellationToken dur, short[]? bolumler = null)
     {
         await using var baglanti = await vt.OpenConnectionAsync(dur);
         return await baglanti.ExecuteScalarAsync<long>(new CommandDefinition(
             $"""
             SELECT coalesce(max(m), 0) FROM (
-              SELECT {string.Format(AnMs, "etki_ani")} AS m FROM gelen_kutusu WHERE islendi_ani IS NOT NULL AND etki_ani IS NOT NULL
+              SELECT {string.Format(AnMs, "etki_ani")} AS m FROM gelen_kutusu
+              WHERE bolum = ANY(@Bolumler) AND islendi_ani IS NOT NULL AND etki_ani IS NOT NULL
               UNION ALL
-              SELECT {string.Format(AnMs, "an")} FROM olay WHERE islendi_ani IS NOT NULL AND hata IS NULL
+              SELECT {string.Format(AnMs, "an")} FROM olay WHERE bolum = ANY(@Bolumler) AND islendi_ani IS NOT NULL AND hata IS NULL
             ) x
             """,
+            new { Bolumler = bolumler ?? Bolumler.Hepsi },
             cancellationToken: dur));
     }
 
-    public Task<SiradakiGirdi?> SiradakiAsync(NpgsqlTransaction tx, long simdiMs, CancellationToken dur) =>
+    /// <summary>
+    /// Sıradaki girdi: sıra (an, kok_sira_no, sira_no). Her bölüm için kısmi dizinden tek satır alınır (LATERAL, LIMIT 1),
+    /// sonra en küçüğü seçilir; bu yüzden iş, birikimin boyuna değil bölüm sayısına bağlıdır (PostgreSQL 17'de dizin
+    /// atlaması yok, düz <c>bolum = ANY</c> süzgeci tüm bölümleri toplayıp sıralardı).
+    /// </summary>
+    public const string SiradakiSql = """
+        SELECT kaynak, sira_no AS SiraNo, an_ms AS AnMs, tur, govde, oyuncu, istek_kimligi AS IstekKimligi FROM (
+          SELECT 'komut' AS kaynak, k.sira_no, k.kabul_ani AS an, k.kok_sira_no,
+                 floor(extract(epoch FROM k.kabul_ani) * 1000)::bigint AS an_ms,
+                 k.tur, k.govde::text AS govde, k.oyuncu, k.istek_kimligi
+          FROM unnest(@Bolumler) AS b(id) CROSS JOIN LATERAL (
+            SELECT sira_no, kabul_ani, kok_sira_no, tur, govde, oyuncu, istek_kimligi FROM gelen_kutusu
+            WHERE bolum = b.id AND islendi_ani IS NULL
+            ORDER BY kabul_ani, kok_sira_no, sira_no LIMIT 1
+          ) k
+          UNION ALL
+          SELECT 'olay', o.sira_no, o.an, o.kok_sira_no,
+                 floor(extract(epoch FROM o.an) * 1000)::bigint,
+                 o.tur, o.govde::text, NULL::uuid, NULL::uuid
+          FROM unnest(@Bolumler) AS b(id) CROSS JOIN LATERAL (
+            SELECT sira_no, an, kok_sira_no, tur, govde FROM olay
+            WHERE bolum = b.id AND islendi_ani IS NULL AND an <= @Simdi
+            ORDER BY an, kok_sira_no, sira_no LIMIT 1
+          ) o
+        ) g ORDER BY an, kok_sira_no, sira_no LIMIT 1
+        """;
+
+    public Task<SiradakiGirdi?> SiradakiAsync(NpgsqlTransaction tx, long simdiMs, CancellationToken dur, short[]? bolumler = null) =>
         tx.Connection!.QueryFirstOrDefaultAsync<SiradakiGirdi>(new CommandDefinition(
-            $"""
-            SELECT kaynak, sira_no AS SiraNo, an_ms AS AnMs, tur, govde, oyuncu, istek_kimligi AS IstekKimligi FROM (
-              SELECT 'komut' AS kaynak, sira_no, kabul_ani AS an, {string.Format(AnMs, "kabul_ani")} AS an_ms,
-                     tur, govde::text AS govde, oyuncu, istek_kimligi
-              FROM gelen_kutusu WHERE islendi_ani IS NULL
-              UNION ALL
-              SELECT 'olay', sira_no, an, {string.Format(AnMs, "an")}, tur, govde::text, NULL::uuid, NULL::uuid
-              FROM olay WHERE islendi_ani IS NULL AND {string.Format(AnMs, "an")} <= @SimdiMs
-            ) g ORDER BY an, sira_no LIMIT 1
-            """,
-            new { SimdiMs = simdiMs },
+            SiradakiSql,
+            new { Bolumler = bolumler ?? Bolumler.Hepsi, Simdi = DateTimeOffset.FromUnixTimeMilliseconds(simdiMs) },
             tx,
             cancellationToken: dur));
 
     /// <summary>İşlenmemiş olayların en yakın anı (bekleme süresini kısaltmak için); yoksa null.</summary>
-    public async Task<long?> SonrakiOlayAniAsync(NpgsqlDataSource vt, CancellationToken dur)
+    public async Task<long?> SonrakiOlayAniAsync(NpgsqlDataSource vt, CancellationToken dur, short[]? bolumler = null)
     {
         await using var baglanti = await vt.OpenConnectionAsync(dur);
         return await baglanti.ExecuteScalarAsync<long?>(new CommandDefinition(
-            $"SELECT min({string.Format(AnMs, "an")}) FROM olay WHERE islendi_ani IS NULL",
+            $"""
+            SELECT min({string.Format(AnMs, "o.an")}) FROM unnest(@Bolumler) AS b(id) CROSS JOIN LATERAL (
+              SELECT an FROM olay WHERE bolum = b.id AND islendi_ani IS NULL ORDER BY an LIMIT 1
+            ) o
+            """,
+            new { Bolumler = bolumler ?? Bolumler.Hepsi },
             cancellationToken: dur));
     }
 }

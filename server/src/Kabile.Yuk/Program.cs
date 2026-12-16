@@ -180,7 +180,10 @@ foreach (var g in dockerOrnekleri.GroupBy(o => o.Ad).OrderBy(g => g.Key))
 if (!dockerOrnekleri.Any()) rapor.AppendLine("| ölçülmedi | | | | | 0 |");
 rapor.AppendLine();
 Directory.CreateDirectory("server/yuk-sonuclari");
-var dosya = $"server/yuk-sonuclari/{DateTime.Now:yyyy-MM-dd}.md";
+var raporYolu = Array.IndexOf(args, "--rapor-dosya");
+var dosya = raporYolu >= 0 && raporYolu + 1 < args.Length
+    ? args[raporYolu + 1]
+    : $"server/yuk-sonuclari/{DateTime.Now:yyyy-MM-dd}.md";
 File.AppendAllText(dosya, rapor.ToString() + Environment.NewLine, Encoding.UTF8);
 Console.WriteLine(rapor.ToString());
 Console.WriteLine($"Rapor eklendi: {dosya}");

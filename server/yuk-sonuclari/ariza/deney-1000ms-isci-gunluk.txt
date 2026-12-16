@@ -1,0 +1,54 @@
+isci-2  | 2026-12-16T08:02:29.299370925Z Cannot load library libgssapi_krb5.so.2 
+isci-3  | 2026-12-16T08:02:29.484273549Z Cannot load library libgssapi_krb5.so.2 
+isci-3  | 2026-12-16T08:02:29.484310738Z Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+isci-3  | 2026-12-16T08:02:29.570444515Z warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+isci-3  | 2026-12-16T08:02:29.570461886Z       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
+isci-3  | 2026-12-16T08:02:29.588470827Z info: Microsoft.Hosting.Lifetime[14]
+isci-3  | 2026-12-16T08:02:29.588491494Z       Now listening on: http://[::]:8080
+isci-3  | 2026-12-16T08:02:29.589140013Z info: Microsoft.Hosting.Lifetime[0]
+isci-1  | 2026-12-16T08:02:28.917304813Z Cannot load library libgssapi_krb5.so.2 
+isci-2  | 2026-12-16T08:02:29.299398981Z Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+isci-2  | 2026-12-16T08:02:29.384320216Z warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+isci-2  | 2026-12-16T08:02:29.384334227Z       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
+isci-2  | 2026-12-16T08:02:29.403032272Z info: Microsoft.Hosting.Lifetime[14]
+isci-2  | 2026-12-16T08:02:29.403052358Z       Now listening on: http://[::]:8080
+isci-2  | 2026-12-16T08:02:29.404296974Z info: Microsoft.Hosting.Lifetime[0]
+isci-2  | 2026-12-16T08:02:29.404307475Z       Application started. Press Ctrl+C to shut down.
+isci-1  | 2026-12-16T08:02:28.917358835Z Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+isci-1  | 2026-12-16T08:02:29.002790497Z warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+isci-2  | 2026-12-16T08:02:29.404309920Z info: Microsoft.Hosting.Lifetime[0]
+isci-2  | 2026-12-16T08:02:29.404311470Z       Hosting environment: Production
+isci-2  | 2026-12-16T08:02:29.404312870Z info: Microsoft.Hosting.Lifetime[0]
+isci-1  | 2026-12-16T08:02:29.002801073Z       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
+isci-1  | 2026-12-16T08:02:29.021085258Z info: Microsoft.Hosting.Lifetime[14]
+isci-1  | 2026-12-16T08:02:29.021096803Z       Now listening on: http://[::]:8080
+isci-3  | 2026-12-16T08:02:29.589144483Z       Application started. Press Ctrl+C to shut down.
+isci-3  | 2026-12-16T08:02:29.589147229Z info: Microsoft.Hosting.Lifetime[0]
+isci-3  | 2026-12-16T08:02:29.589148705Z       Hosting environment: Production
+isci-3  | 2026-12-16T08:02:29.589150191Z info: Microsoft.Hosting.Lifetime[0]
+isci-3  | 2026-12-16T08:02:29.589151742Z       Content root path: /uygulama
+isci-3  | 2026-12-16T08:02:30.678225137Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T08:02:29.021748182Z info: Microsoft.Hosting.Lifetime[0]
+isci-1  | 2026-12-16T08:02:29.021752899Z       Application started. Press Ctrl+C to shut down.
+isci-2  | 2026-12-16T08:02:29.404314335Z       Content root path: /uygulama
+isci-2  | 2026-12-16T08:02:30.494143768Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T08:02:30.494239944Z       Bölüm sahipliği: +64 -0 (toplam 64); son işlenen an okuması 8 ms
+isci-3  | 2026-12-16T08:02:30.678245686Z       Bölüm sahipliği: +64 -0 (toplam 64); son işlenen an okuması 8 ms
+isci-3  | 2026-12-16T08:03:25.278012385Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T08:02:29.021755021Z info: Microsoft.Hosting.Lifetime[0]
+isci-1  | 2026-12-16T08:02:29.021756475Z       Hosting environment: Production
+isci-1  | 2026-12-16T08:02:29.021757885Z info: Microsoft.Hosting.Lifetime[0]
+isci-1  | 2026-12-16T08:02:29.021759361Z       Content root path: /uygulama
+isci-3  | 2026-12-16T08:03:25.278029963Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 18353 yapi-bitti an=1797408206208 sonAn=1797408207052
+isci-1  | 2026-12-16T08:02:29.101679513Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T08:03:41.633496341Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T08:03:41.633518837Z       Bölüm sahipliği: +22 -0 (toplam 86); son işlenen an okuması 7 ms
+isci-3  | 2026-12-16T08:03:25.282563048Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T08:02:29.101691543Z       Bölüm sahipliği: +256 -0 (toplam 256); son işlenen an okuması 9 ms
+isci-1  | 2026-12-16T08:02:30.124870157Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T08:02:30.124886053Z       Bölüm sahipliği: +0 -192 (toplam 64); son işlenen an okuması 0 ms
+isci-1  | 2026-12-16T08:03:41.213416139Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-3  | 2026-12-16T08:03:25.282573582Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 19452 bekleyen-kontrol an=1797408206208 sonAn=1797408207052
+isci-3  | 2026-12-16T08:03:41.786956421Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-3  | 2026-12-16T08:03:41.786979213Z       Bölüm sahipliği: +20 -0 (toplam 84); son işlenen an okuması 7 ms
+isci-1  | 2026-12-16T08:03:41.213440185Z       Bölüm sahipliği: +22 -0 (toplam 86); son işlenen an okuması 8 ms

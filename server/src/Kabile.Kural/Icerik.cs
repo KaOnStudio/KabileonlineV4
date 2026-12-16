@@ -12,6 +12,9 @@ public sealed record YapiTanimi(
 
 public sealed record BirlikTanimi(long KoyBasinaBaslangic, long Tasima);
 
+/// <summary>Bekleyen komut politikası (docs/bekleyen-komut.md, öneri sayıları): başlamış işin iadesi ve liste sınırı.</summary>
+public sealed record BekleyenPolitika(long IadeYuzde, int ListeSiniri);
+
 /// <summary>
 /// Denge ve içerik sayıları. Koda gömülmez: sunucu JSON dosyasını okuyup metni buraya verir,
 /// çekirdek yalnızca nesneyi görür (dosya okumak G/Ç olurdu). Miktarlar buraya binde bir birimde girer.
@@ -23,7 +26,8 @@ public sealed record Icerik(
     ImmutableSortedDictionary<string, YapiTanimi> Yapilar,
     ImmutableSortedDictionary<string, BirlikTanimi> Birlikler,
     int YapimKuyruguKapasitesi,
-    long YuruyusMs)
+    long YuruyusMs,
+    BekleyenPolitika Bekleyen)
 {
     public static Icerik JsondanOku(string json)
     {
@@ -54,7 +58,10 @@ public sealed record Icerik(
             yapilar,
             birlikler,
             kok.GetProperty("yapimKuyruguKapasitesi").GetInt32(),
-            kok.GetProperty("yuruyusSuresiSaniye").GetInt64() * 1000);
+            kok.GetProperty("yuruyusSuresiSaniye").GetInt64() * 1000,
+            new BekleyenPolitika(
+                kok.GetProperty("bekleyenKomut").GetProperty("iadeYuzde").GetInt64(),
+                kok.GetProperty("bekleyenKomut").GetProperty("listeSiniri").GetInt32()));
     }
 
     private static ImmutableSortedDictionary<string, long> Miktarlar(JsonElement nesne) =>

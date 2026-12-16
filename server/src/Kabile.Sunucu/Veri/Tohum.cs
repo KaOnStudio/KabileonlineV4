@@ -8,9 +8,11 @@ namespace Kabile.Sunucu.Veri;
 /// <summary>Belirlenimli kimlikler: Kabile.Yuk aynı formülü kullanır (tarif bölüm 5).</summary>
 public static class Kimlikler
 {
-    public static Guid Oyuncu(int i) => Guid.Parse($"00000000-0000-0000-0000-{i:D12}");
+    // On altılık biçim: son bayt (bölüm) i % 256 olur, tohumlanan oyuncular 256 bölüme eşit yayılır.
+    // Onluk biçim son bayta yalnız 00-99 basamaklarını verirdi (en çok 100 bölüm, ADR-0012 K10 ölçümünde görüldü).
+    public static Guid Oyuncu(int i) => Guid.Parse($"00000000-0000-0000-0000-{i:X12}");
 
-    public static Guid Koy(int i) => Guid.Parse($"00000000-0000-0000-0001-{i:D12}");
+    public static Guid Koy(int i) => Guid.Parse($"00000000-0000-0000-0001-{i:X12}");
 }
 
 /// <summary>
@@ -19,7 +21,7 @@ public static class Kimlikler
 /// </summary>
 public static class Tohum
 {
-    private const short DurumSemasi = 1;
+    private const short DurumSemasi = 2;
 
     public static async Task<int> YazAsync(NpgsqlDataSource kaynak, Icerik icerik, int n, An an, CancellationToken dur)
     {

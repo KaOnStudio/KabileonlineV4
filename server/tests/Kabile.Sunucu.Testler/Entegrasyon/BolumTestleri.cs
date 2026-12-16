@@ -149,14 +149,14 @@ public class TasimaBolumTestleri(Ortam ortam) : IClassFixture<Ortam>
             new { Oyuncu = oyuncu, Istek = Guid.NewGuid() });
 
         var tasiyici = new Tasiyici(ortam.Kaynak, TasimaKaynaklari.Yukle(typeof(Tasiyici).Assembly));
-        var geri = await tasiyici.GeriAlAsync(1, CancellationToken.None);
-        Assert.Equal([2], geri.Select(t => t.Surum));
+        var geri = await tasiyici.GeriAlAsync(1, CancellationToken.None);   // 1 sürümüne iner: 0003 ve 0002 geri alınır
+        Assert.Equal([3, 2], geri.Select(t => t.Surum));
         Assert.Equal(0, await ortam.Skaler<int>(
             "SELECT count(*) FROM information_schema.columns WHERE column_name IN ('bolum','kok_sira_no') AND table_name IN ('koy','gelen_kutusu','olay')"));
         Assert.Equal(1, await ortam.Skaler<int>("SELECT count(*) FROM gelen_kutusu WHERE sira_no = @S", new { S = sira }));
 
         var ileri = await tasiyici.TasiAsync(CancellationToken.None);
-        Assert.Equal([2], ileri.Select(t => t.Surum));
+        Assert.Equal([2, 3], ileri.Select(t => t.Surum));
         Assert.Equal((short)Bolumler.Hesapla(oyuncu), await ortam.Skaler<short>("SELECT bolum FROM gelen_kutusu WHERE sira_no = @S", new { S = sira }));
         Assert.Equal(sira, await ortam.Skaler<long>("SELECT kok_sira_no FROM gelen_kutusu WHERE sira_no = @S", new { S = sira }));
     }

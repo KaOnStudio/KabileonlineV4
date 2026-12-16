@@ -133,7 +133,7 @@ public class KomutVeRetTesti
     private static readonly Icerik Ic = TestKit.IcerikYukle();
 
     [Fact]
-    public void Kuyruk_doluyken_ikinci_yapi_ekle_gerekceli_ret()
+    public void Kuyruk_doluyken_ikinci_yapi_ekle_reddedilmez_bekler_ve_hat_bosalinca_baslar()
     {
         var c = new Calistirici(Ic, TestKit.UcKoy(Ic));
         c.Ekle(new YapiEkle(new An(0), 1, TestKit.Oyuncu1, TestKit.KoyA, "yapi-a"));
@@ -141,8 +141,13 @@ public class KomutVeRetTesti
         c.HazirOlanlariIsle(new An(2));
 
         Assert.True(c.Sonuclar[0].Kabul);
-        Assert.Equal(new KomutSonucu(false, "kuyruk-dolu"), c.Sonuclar[1]);
-        // Ret durumu değiştirmez: tek bedel düştü (1000 - 100 + 2 sn × 1)
+        // Belge bekleyen-komut.md: komut reddedilmez, hak sırasına girer; beklerken kaynak ayrılmaz.
+        Assert.Equal(new KomutSonucu(true, "hat", "bekliyor", 5000), c.Sonuclar[1]);
+        Assert.Single(c.Dunya.Koyler[TestKit.KoyA].YapimKuyrugu);
+        Assert.Single(c.Dunya.Koyler[TestKit.KoyA].Bekleyenler);
+
+        c.HazirOlanlariIsle(new An(5000));
+        Assert.Empty(c.Dunya.Koyler[TestKit.KoyA].Bekleyenler);
         Assert.Single(c.Dunya.Koyler[TestKit.KoyA].YapimKuyrugu);
     }
 
@@ -158,16 +163,17 @@ public class KomutVeRetTesti
     }
 
     [Fact]
-    public void Yetersiz_kaynak_ve_yetersiz_birlik_ret()
+    public void Yetersiz_kaynak_bekler_yetersiz_birlik_reddedilir()
     {
         var dunya = TestKit.UcKoy(Ic);
         var fakir = dunya.Koyler[TestKit.KoyA] with
         {
             Kaynaklar = dunya.Koyler[TestKit.KoyA].Kaynaklar.SetItem("kaynak-a", new AkanKaynak(50_000, 0, 10_000_000, new An(0))),
         };
-        Assert.Equal("yetersiz-kaynak",
+        // Üretim oranı 0: hiç yetmeyecek, tahmini başlama yok; yine de komut reddedilmez, listede bekler.
+        Assert.Equal(new KomutSonucu(true, "kaynak", "bekliyor", null),
             Kural.Uygula(dunya.Uygula(new Sonuc([fakir], [], [], [], KomutSonucu.Tamam)),
-                new YapiEkle(new An(0), 1, TestKit.Oyuncu1, TestKit.KoyA, "yapi-a"), Ic).KomutSonucu.Gerekce);
+                new YapiEkle(new An(0), 1, TestKit.Oyuncu1, TestKit.KoyA, "yapi-a"), Ic).KomutSonucu);
         Assert.Equal("yetersiz-birlik",
             Kural.Uygula(dunya, new OrduGonder(new An(0), 1, TestKit.Oyuncu1, TestKit.KoyA, TestKit.KoyB, "birlik-a", 101), Ic)
                 .KomutSonucu.Gerekce);
@@ -253,6 +259,8 @@ public class TumGirdiTurleriTesti
         [typeof(YapiBitti)] = new YapiBitti(new An(0), 1, TestKit.KoyA, "yapi-a"),
         [typeof(OrduVardi)] = new OrduVardi(new An(0), 1, TestKit.KoyA, TestKit.KoyB, "birlik-a", 1),
         [typeof(OrduDondu)] = new OrduDondu(new An(0), 1, TestKit.KoyA, "birlik-a", 1, Sirali.Bos<long>()),
+        [typeof(BekleyeniIptal)] = new BekleyeniIptal(new An(0), 1, TestKit.Oyuncu1, TestKit.KoyA, Guid.Empty),
+        [typeof(BekleyenKontrol)] = new BekleyenKontrol(new An(0), 1, TestKit.KoyA, 0),
     };
 
     [Fact]

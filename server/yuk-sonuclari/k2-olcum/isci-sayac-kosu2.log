@@ -1,0 +1,170 @@
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://[::]:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /uygulama
+OLCUM pencere t=11s begin=0.02/0.94 sorgu=1.49/8.40 koyoku=35.96/35.96 kural=1.81/1.81 yaz=15.36/15.36 commit=1.73/1.73 toplam=68.30/68.30 n=1
+OLCUM toplam  t=11s begin=0.02/0.94 sorgu=1.49/8.40 koyoku=35.96/35.96 kural=1.81/1.81 yaz=15.36/15.36 commit=1.73/1.73 toplam=68.30/68.30 n=1
+OLCUM pencere t=21s begin=0.00/0.00 sorgu=1.08/1.39 koyoku=0.45/0.78 kural=0.00/0.02 yaz=1.15/1.44 commit=0.92/1.09 toplam=3.73/4.51 n=1216
+OLCUM toplam  t=21s begin=0.00/0.00 sorgu=1.08/1.40 koyoku=0.45/0.79 kural=0.00/0.02 yaz=1.15/1.44 commit=0.92/1.10 toplam=3.73/4.52 n=1217
+OLCUM pencere t=31s begin=0.00/0.00 sorgu=1.09/1.39 koyoku=0.40/0.73 kural=0.00/0.00 yaz=1.09/1.37 commit=0.89/1.07 toplam=3.58/4.28 n=1843
+OLCUM toplam  t=31s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.42/0.76 kural=0.00/0.01 yaz=1.11/1.40 commit=0.90/1.08 toplam=3.64/4.37 n=3060
+OLCUM pencere t=41s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.00 yaz=1.12/1.41 commit=0.91/1.11 toplam=3.65/4.38 n=1667
+OLCUM toplam  t=41s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.75 kural=0.00/0.01 yaz=1.11/1.40 commit=0.91/1.09 toplam=3.65/4.37 n=4727
+OLCUM pencere t=51s begin=0.00/0.00 sorgu=1.08/1.39 koyoku=0.40/0.72 kural=0.00/0.00 yaz=1.10/1.38 commit=0.90/1.08 toplam=3.60/4.29 n=1573
+OLCUM toplam  t=51s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.11/1.40 commit=0.91/1.09 toplam=3.64/4.36 n=6300
+OLCUM pencere t=61s begin=0.00/0.00 sorgu=1.09/1.39 koyoku=0.40/0.73 kural=0.00/0.00 yaz=1.08/1.37 commit=0.90/1.11 toplam=3.59/4.31 n=1764
+OLCUM toplam  t=61s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.11/1.39 commit=0.90/1.09 toplam=3.62/4.35 n=8064
+OLCUM pencere t=71s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.73 kural=0.00/0.00 yaz=1.11/1.41 commit=0.92/1.14 toplam=3.64/4.38 n=1676
+OLCUM toplam  t=71s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.11/1.39 commit=0.91/1.10 toplam=3.63/4.36 n=9740
+OLCUM pencere t=81s begin=0.00/0.00 sorgu=1.09/1.41 koyoku=0.41/0.73 kural=0.00/0.00 yaz=1.10/1.39 commit=0.91/1.09 toplam=3.61/4.36 n=1652
+OLCUM toplam  t=81s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.11/1.39 commit=0.91/1.10 toplam=3.62/4.36 n=11392
+OLCUM pencere t=91s begin=0.00/0.00 sorgu=1.09/1.41 koyoku=0.40/0.72 kural=0.00/0.00 yaz=1.10/1.37 commit=0.90/1.17 toplam=3.60/4.34 n=1677
+OLCUM toplam  t=91s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.10/1.39 commit=0.91/1.11 toplam=3.62/4.36 n=13069
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12645 yapi-bitti an=1797403249535 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12648 yapi-bitti an=1797403249561 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12978 ordu-vardi an=1797403249563 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12980 ordu-vardi an=1797403249580 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12984 ordu-vardi an=1797403249596 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12657 yapi-bitti an=1797403249610 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12662 yapi-bitti an=1797403249659 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12993 ordu-vardi an=1797403249662 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12994 ordu-vardi an=1797403249662 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12996 ordu-vardi an=1797403249678 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12999 ordu-vardi an=1797403249694 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13000 ordu-vardi an=1797403249694 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13002 ordu-vardi an=1797403249711 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12671 yapi-bitti an=1797403249725 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12676 yapi-bitti an=1797403249742 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13008 ordu-vardi an=1797403249755 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12680 yapi-bitti an=1797403249776 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12681 yapi-bitti an=1797403249776 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12684 yapi-bitti an=1797403249793 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12687 yapi-bitti an=1797403249809 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12688 yapi-bitti an=1797403249815 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12690 yapi-bitti an=1797403249826 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12695 yapi-bitti an=1797403249859 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13029 ordu-vardi an=1797403249878 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13034 ordu-vardi an=1797403249910 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12703 yapi-bitti an=1797403249926 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12712 yapi-bitti an=1797403249981 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12714 yapi-bitti an=1797403249992 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13048 ordu-vardi an=1797403249993 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12719 yapi-bitti an=1797403250025 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13057 ordu-vardi an=1797403250042 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12725 yapi-bitti an=1797403250059 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13063 ordu-vardi an=1797403250075 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12731 yapi-bitti an=1797403250092 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13065 ordu-vardi an=1797403250092 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13068 ordu-vardi an=1797403250108 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12738 yapi-bitti an=1797403250125 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13071 ordu-vardi an=1797403250125 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12740 yapi-bitti an=1797403250131 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13075 ordu-vardi an=1797403250158 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13076 ordu-vardi an=1797403250158 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12743 yapi-bitti an=1797403250159 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13081 ordu-vardi an=1797403250191 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12750 yapi-bitti an=1797403250209 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12753 yapi-bitti an=1797403250226 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13126 ordu-vardi an=1797403250242 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12785 yapi-bitti an=1797403250258 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12788 yapi-bitti an=1797403250258 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13127 ordu-vardi an=1797403250258 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13128 ordu-vardi an=1797403250258 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13130 ordu-vardi an=1797403250266 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12789 yapi-bitti an=1797403250275 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12791 yapi-bitti an=1797403250291 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12795 yapi-bitti an=1797403250307 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12796 yapi-bitti an=1797403250320 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13140 ordu-vardi an=1797403250341 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13141 ordu-vardi an=1797403250341 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12802 yapi-bitti an=1797403250357 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12804 yapi-bitti an=1797403250374 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13144 ordu-vardi an=1797403250374 sonAn=1797403250379
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 13149 ordu-vardi an=1797403250407 sonAn=1797403250412
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12813 yapi-bitti an=1797403250423 sonAn=1797403250429
+warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+      Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 12812 yapi-bitti an=1797403250423 sonAn=1797403250429
+OLCUM pencere t=101s begin=0.00/0.00 sorgu=1.10/1.41 koyoku=0.41/0.76 kural=0.00/0.00 yaz=1.10/1.40 commit=0.91/1.18 toplam=3.63/4.41 n=1666
+OLCUM toplam  t=101s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.10/1.39 commit=0.91/1.11 toplam=3.62/4.36 n=14735
+OLCUM pencere t=111s begin=0.00/0.00 sorgu=1.10/1.43 koyoku=0.42/0.75 kural=0.00/0.00 yaz=1.13/1.39 commit=0.92/1.10 toplam=3.69/4.40 n=1680
+OLCUM toplam  t=111s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.11/1.39 commit=0.91/1.11 toplam=3.63/4.36 n=16415
+OLCUM pencere t=121s begin=0.00/0.00 sorgu=1.08/1.40 koyoku=0.40/0.73 kural=0.00/0.00 yaz=1.10/1.37 commit=0.90/1.06 toplam=3.60/4.28 n=1671
+OLCUM toplam  t=121s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.10/1.39 commit=0.91/1.11 toplam=3.63/4.36 n=18086
+OLCUM pencere t=132s begin=0.00/0.00 sorgu=1.08/1.39 koyoku=0.41/0.74 kural=0.00/0.00 yaz=1.10/1.39 commit=0.91/1.14 toplam=3.60/4.35 n=1576
+OLCUM toplam  t=132s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.10/1.39 commit=0.91/1.11 toplam=3.62/4.36 n=19662
+OLCUM pencere t=142s begin=0.00/0.00 sorgu=1.10/1.40 koyoku=0.41/0.73 kural=0.00/0.00 yaz=1.10/1.40 commit=0.90/1.12 toplam=3.62/4.35 n=1770
+OLCUM toplam  t=142s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.10/1.39 commit=0.91/1.11 toplam=3.62/4.36 n=21432
+OLCUM pencere t=152s begin=0.00/0.00 sorgu=1.09/1.42 koyoku=0.41/0.74 kural=0.00/0.00 yaz=1.12/1.41 commit=0.91/1.14 toplam=3.67/4.42 n=1693
+OLCUM toplam  t=152s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.11/1.39 commit=0.91/1.11 toplam=3.63/4.36 n=23125
+OLCUM pencere t=162s begin=0.00/0.00 sorgu=1.07/1.38 koyoku=0.40/0.72 kural=0.00/0.00 yaz=1.09/1.39 commit=0.90/1.17 toplam=3.56/4.31 n=1492
+OLCUM toplam  t=162s begin=0.00/0.00 sorgu=1.09/1.40 koyoku=0.41/0.74 kural=0.00/0.01 yaz=1.10/1.39 commit=0.91/1.11 toplam=3.62/4.36 n=24617

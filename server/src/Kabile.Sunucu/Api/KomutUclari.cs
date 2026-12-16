@@ -48,14 +48,18 @@ public static class KomutUclari
         {
             await using (var baglanti = await vt.OpenConnectionAsync(dur))
             {
+                // Bölüm köyden okunur (ADR-0012 K7): komutun köyü oyuncunun değilse alt sorgu boş döner, bölüm boş kalır ve
+                // tetikleyici oyuncunun kendi bölümünü yazar; komut yine kaydedilir, kural "yetki-yok" ile reddeder.
+                // Kök sıra no kendi sıra numarasıdır (tetikleyici); nedensiz bir girdinin kökü kendisidir.
                 var yeniSira = await baglanti.ExecuteScalarAsync<long?>(new CommandDefinition(
                     """
-                    INSERT INTO gelen_kutusu (oyuncu, istek_kimligi, tur, govde, govde_ozeti)
-                    VALUES (@Oyuncu, @Istek, @Tur, @Govde::jsonb, @Ozet)
+                    INSERT INTO gelen_kutusu (oyuncu, istek_kimligi, tur, govde, govde_ozeti, bolum)
+                    VALUES (@Oyuncu, @Istek, @Tur, @Govde::jsonb, @Ozet,
+                            (SELECT bolum FROM koy WHERE id = @Koy AND sahip = @Oyuncu))
                     ON CONFLICT (oyuncu, istek_kimligi) DO NOTHING
                     RETURNING sira_no
                     """,
-                    new { Oyuncu = oyuncu, Istek = istek.IstekKimligi, istek.Tur, Govde = govde, Ozet = ozet },
+                    new { Oyuncu = oyuncu, Istek = istek.IstekKimligi, istek.Tur, Govde = govde, Ozet = ozet, Koy = KomutKoyu(istek.Govde) },
                     cancellationToken: dur));
 
                 GelenOzeti? satir;
@@ -96,6 +100,10 @@ public static class KomutUclari
         }
     }
 
+    /// <summary>Komutun köyü (biçim denetiminden geçmiş gövdede <c>koy</c>); yoksa null.</summary>
+    private static Guid? KomutKoyu(JsonElement govde) =>
+        govde.ValueKind == JsonValueKind.Object && govde.TryGetProperty("koy", out var k) && k.TryGetGuid(out var id) ? id : null;
+
     private static async Task<IResult> KomutOkuAsync(HttpContext http, Guid istekKimligi, NpgsqlDataSource vt)
     {
         if (Oyuncu.Oku(http) is not { } oyuncu) return Hata(401, "oyuncu-yok");
@@ -123,7 +131,9 @@ public static class KomutUclari
         var kok = sonuc.RootElement;
         var kabul = kok.TryGetProperty("kabul", out var k) && k.GetBoolean();
         var gerekce = kok.TryGetProperty("gerekce", out var g) && g.ValueKind == JsonValueKind.String ? g.GetString() : null;
-        return Results.Ok(new { istekKimligi, durum = "islendi", kabul, gerekce });
+        var komutDurumu = kok.TryGetProperty("komutDurumu", out var d) && d.ValueKind == JsonValueKind.String ? d.GetString() : null;
+        long? tahmin = kok.TryGetProperty("tahminiBaslamaMs", out var t) && t.ValueKind == JsonValueKind.Number ? t.GetInt64() : null;
+        return Results.Ok(new { istekKimligi, durum = "islendi", kabul, gerekce, komutDurumu, tahminiBaslamaMs = tahmin });
     }
 
     private static IResult Hata(int kod, string hata) => Results.Json(new { hata }, statusCode: kod);

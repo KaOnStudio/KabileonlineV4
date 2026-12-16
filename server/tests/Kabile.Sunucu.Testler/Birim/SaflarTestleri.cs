@@ -33,7 +33,7 @@ public class TasimaKaynaklariTesti
     {
         var tasimalar = TasimaKaynaklari.Yukle(typeof(Tasiyici).Assembly);
 
-        Assert.Equal([1, 2], tasimalar.Select(t => t.Surum));   // 0002: bölüm (KAON-0034 K1)
+        Assert.Equal([1, 2, 3], tasimalar.Select(t => t.Surum));   // 0002: bölüm (K1), 0003: bekleyen komut (K8)
         var ilk = tasimalar[0];
         Assert.Equal(1, ilk.Surum);
         Assert.Equal("baslangic", ilk.Ad);

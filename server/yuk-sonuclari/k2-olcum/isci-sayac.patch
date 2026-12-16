@@ -1,0 +1,58 @@
+diff --git a/companies/kaon/server/docker-compose.yml b/companies/kaon/server/docker-compose.yml
+index bb467ec..709f67b 100644
+--- a/companies/kaon/server/docker-compose.yml
++++ b/companies/kaon/server/docker-compose.yml
+@@ -92,6 +92,7 @@ services:
+     environment:
+       <<: *sunucu-ortam
+       Rol: isci
++      KABILE_OLCUM: ${KABILE_OLCUM:-1}   # KAON-0034 K2 geçici ölçüm sayacı
+     depends_on: *rol-bagimliliklari
+ 
+   gecit:
+diff --git a/companies/kaon/server/src/Kabile.Sunucu/Isci/ZamanliOlayDongusu.cs b/companies/kaon/server/src/Kabile.Sunucu/Isci/ZamanliOlayDongusu.cs
+index a50c06c..f389961 100644
+--- a/companies/kaon/server/src/Kabile.Sunucu/Isci/ZamanliOlayDongusu.cs
++++ b/companies/kaon/server/src/Kabile.Sunucu/Isci/ZamanliOlayDongusu.cs
+@@ -78,8 +78,13 @@ public sealed class ZamanliOlayDongusu(
+         var simdi = simdiSaat < sonAn ? sonAn : simdiSaat;             // saat geri giderse an geri akmaz
+ 
+         // İşlem, yazıcı kilidini tutan bağlantıda açılır (çit): kilit düşerse bağlantı ve işlem de düşer, eski işçi yazamaz.
++        var tToplam = AdimSayaci.Simdi();
++        var t0 = tToplam;
+         await using var tx = await kilit.Baglanti.BeginTransactionAsync(dur);
++        AdimSayaci.Ekle(0, t0);
++        t0 = AdimSayaci.Simdi();
+         var girdi = await girdiler.SiradakiAsync(tx, simdi.Ms, dur);   // komut ya da vakti gelen olay; (an, sira_no) en küçüğü
++        AdimSayaci.Ekle(1, t0);
+         if (girdi is null)
+         {
+             await tx.RollbackAsync(dur);
+@@ -101,8 +106,12 @@ public sealed class ZamanliOlayDongusu(
+         try
+         {
+             cozulen = girdi.Coz(an);
++            var tK = AdimSayaci.Simdi();
+             dunya = await koyler.OkuAsync(tx, cozulen.IlgiliKoyler, dur);
++            AdimSayaci.Ekle(2, tK);
++            tK = AdimSayaci.Simdi();
+             sonuc = Kabile.Kural.Kural.Uygula(dunya, cozulen, icerik);
++            AdimSayaci.Ekle(3, tK);
+         }
+         catch (Exception e) when (e is not OperationCanceledException and not NpgsqlException)
+         {
+@@ -112,8 +121,14 @@ public sealed class ZamanliOlayDongusu(
+             return sonAn;
+         }
+ 
++        t0 = AdimSayaci.Simdi();
+         await depo.YazAsync(tx, girdi, an, dunya, sonuc, icerik.Surum, simdi, dur);   // köyler (sürüm+1), olaylar, raporlar, "işlendi", giden kutusu
++        AdimSayaci.Ekle(4, t0);
++        t0 = AdimSayaci.Simdi();
+         await tx.CommitAsync(dur);                                                    // hepsi ya da hiçbiri
++        AdimSayaci.Ekle(5, t0);
++        AdimSayaci.Ekle(6, tToplam);
++        AdimSayaci.YazGerekirse();
+         return an < sonAn ? sonAn : an;                                               // son işlenen an geri gitmez
+     }
+ }

@@ -7,6 +7,9 @@ public sealed record YapiEkleGovde(Guid Koy, string? Yapi);
 
 public sealed record OrduGonderGovde(Guid Koy, Guid HedefKoy, string? Birlik, long Sayi);
 
+/// <summary>Bekleyen (ya da başlamış) komutun iptali; hedef, o komutun istek kimliğidir.</summary>
+public sealed record BekleyeniIptalGovde(Guid Koy, Guid HedefIstek);
+
 /// <summary>
 /// Kural girdilerinin veritabanındaki ve istekteki yazılışı. Komutun biçimi burada denetlenir (kural değil, biçim);
 /// "yetki var mı, kaynak yeter mi" kuralın işidir. Köy durumu varsayılan (Pascal) seçenekle, bunlar web seçeneğiyle yazılır.
@@ -15,6 +18,7 @@ public static class GirdiKodu
 {
     public const string YapiEkleTuru = "yapi-ekle";
     public const string OrduGonderTuru = "ordu-gonder";
+    public const string BekleyeniIptalTuru = "bekleyeni-iptal";
 
     public static readonly JsonSerializerOptions Secenek = new(JsonSerializerDefaults.Web);
 
@@ -56,6 +60,17 @@ public static class GirdiKodu
                     kanonik = JsonSerializer.Serialize(o, Secenek);
                     return true;
 
+                case BekleyeniIptalTuru:
+                    var b = govde.Deserialize<BekleyeniIptalGovde>(Secenek);
+                    if (b is null || b.Koy == Guid.Empty || b.HedefIstek == Guid.Empty)
+                    {
+                        hata = "govde-eksik";
+                        return false;
+                    }
+
+                    kanonik = JsonSerializer.Serialize(b, Secenek);
+                    return true;
+
                 default:
                     hata = "bilinmeyen-tur";
                     return false;
@@ -69,7 +84,7 @@ public static class GirdiKodu
     }
 
     /// <summary>Gelen kutusu satırından kural komutu. Biçim bozuksa istisna atar (işçide zehirli girdi sayılır).</summary>
-    public static Girdi KomutuCoz(string tur, string govde, Guid oyuncu, An an, long siraNo)
+    public static Girdi KomutuCoz(string tur, string govde, Guid oyuncu, An an, long siraNo, Guid istekKimligi = default)
     {
         using var belge = JsonDocument.Parse(govde);
         if (!KomutuBicimle(tur, belge.RootElement.Clone(), out _, out var hata))
@@ -80,7 +95,13 @@ public static class GirdiKodu
         if (tur == YapiEkleTuru)
         {
             var y = Coz<YapiEkleGovde>(govde);
-            return new YapiEkle(an, siraNo, oyuncu, y.Koy, y.Yapi!);
+            return new YapiEkle(an, siraNo, oyuncu, y.Koy, y.Yapi!, istekKimligi);
+        }
+
+        if (tur == BekleyeniIptalTuru)
+        {
+            var b = Coz<BekleyeniIptalGovde>(govde);
+            return new BekleyeniIptal(an, siraNo, oyuncu, b.Koy, b.HedefIstek);
         }
 
         var o = Coz<OrduGonderGovde>(govde);
@@ -92,6 +113,7 @@ public static class GirdiKodu
         YapiBitti g => ("yapi-bitti", JsonSerializer.Serialize(g, Secenek)),
         OrduVardi g => ("ordu-vardi", JsonSerializer.Serialize(g, Secenek)),
         OrduDondu g => ("ordu-dondu", JsonSerializer.Serialize(g, Secenek)),
+        BekleyenKontrol g => ("bekleyen-kontrol", JsonSerializer.Serialize(g, Secenek)),
         _ => throw new InvalidOperationException($"Olay olarak yazılamayan girdi: {olay.GetType().Name}"),
     };
 
@@ -100,6 +122,7 @@ public static class GirdiKodu
         "yapi-bitti" => Coz<YapiBitti>(govde) with { An = an, SiraNo = siraNo },
         "ordu-vardi" => Coz<OrduVardi>(govde) with { An = an, SiraNo = siraNo },
         "ordu-dondu" => Dondu(Coz<OrduDondu>(govde)) with { An = an, SiraNo = siraNo },
+        "bekleyen-kontrol" => Coz<BekleyenKontrol>(govde) with { An = an, SiraNo = siraNo },
         _ => throw new InvalidOperationException($"Bilinmeyen olay türü: {tur}"),
     };
 
@@ -124,6 +147,7 @@ public static class KoyKodu
             Kaynaklar = Sirali.Olustur(koy.Kaynaklar),
             YapiSeviyeleri = Sirali.Olustur(koy.YapiSeviyeleri),
             Birlikler = Sirali.Olustur(koy.Birlikler),
+            Bekleyenler = koy.Bekleyenler ?? [],   // taşıma 0003 öncesi yazılmış durumlar bu alanı taşımaz
         };
     }
 }

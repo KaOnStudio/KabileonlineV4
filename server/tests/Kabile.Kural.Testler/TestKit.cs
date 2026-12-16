@@ -41,6 +41,7 @@ public sealed class Calistirici(Icerik icerik, Dunya dunya)
     public Dunya Dunya { get; private set; } = dunya;
     public List<Rapor> Raporlar { get; } = [];
     public List<KomutSonucu> Sonuclar { get; } = [];
+    public List<GidenOlay> Giden { get; } = [];
     public List<An> IslenenAnlar { get; } = [];
 
     public void Ekle(Girdi girdi) => _bekleyen.Add(girdi);
@@ -55,6 +56,7 @@ public sealed class Calistirici(Icerik icerik, Dunya dunya)
             Dunya = Dunya.Uygula(sonuc);
             Raporlar.AddRange(sonuc.YeniRaporlar);
             Sonuclar.Add(sonuc.KomutSonucu);
+            Giden.AddRange(sonuc.GidenOlaylar);
             IslenenAnlar.Add(an);
             foreach (var olay in sonuc.YeniOlaylar)
             {

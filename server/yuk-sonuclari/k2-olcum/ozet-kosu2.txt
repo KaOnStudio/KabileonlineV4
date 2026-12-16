@@ -1,0 +1,40 @@
+        durum        |  tur   |  bekleme   |  n  | yuzde 
+---------------------+--------+------------+-----+-------
+ active              | -      | -          | 301 |  50.0
+ active              | IO     | WalSync    | 133 |  22.1
+ idle in transaction | Client | ClientRead | 102 |  16.9
+ active              | LWLock | WALWrite   |  26 |   4.3
+ idle in transaction | -      | -          |  22 |   3.7
+ active              | Client | ClientRead |  13 |   2.2
+ active              | Lock   | object     |   3 |   0.5
+ idle in transaction | IO     | WalSync    |   2 |   0.3
+(8 rows)
+
+ sn  | komut_max | olay_vakti_max | gelen_toplam 
+-----+-----------+----------------+--------------
+   0 |         8 |              0 |          196
+  10 |        15 |             80 |         1307
+  20 |         2 |              1 |         2224
+  30 |         2 |              2 |         3145
+  40 |         2 |              2 |         4344
+  50 |         2 |              3 |         5266
+  60 |         1 |              1 |         6182
+  70 |        21 |             14 |         7291
+  80 |         2 |              2 |         8307
+  90 |         2 |              2 |         9217
+ 100 |         2 |              3 |        10413
+ 110 |        28 |             20 |        11354
+ 120 |         2 |              2 |        12266
+ 130 |         2 |              3 |        13181
+ 140 |         7 |             17 |        13997
+ 150 |         0 |              0 |        13997
+ 160 |         0 |              0 |        13997
+ 170 |         0 |              0 |        13997
+(18 rows)
+
+   relname    |       last_autoanalyze        | last_analyze | n_live_tup 
+--------------+-------------------------------+--------------+------------
+ gelen_kutusu | 2026-12-16 06:41:49.240479+00 |              |      14072
+ olay         | 2026-12-16 06:41:49.299718+00 |              |      11466
+(2 rows)
+

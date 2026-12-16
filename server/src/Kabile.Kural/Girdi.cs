@@ -12,7 +12,14 @@ public abstract record Girdi(An An, long SiraNo)
 }
 
 // Komutlar (oyuncudan gelir, kural ret edebilir)
-public sealed record YapiEkle(An An, long SiraNo, Guid Oyuncu, Guid Koy, string Yapi) : Girdi(An, SiraNo)
+/// <summary>IstekKimligi komutun istek kimliğidir: bekleyen komut ve iptal bu kimlikle anılır.</summary>
+public sealed record YapiEkle(An An, long SiraNo, Guid Oyuncu, Guid Koy, string Yapi, Guid IstekKimligi = default) : Girdi(An, SiraNo)
+{
+    public override IReadOnlyList<Guid> IlgiliKoyler => [Koy];
+}
+
+/// <summary>Oyuncunun bekleyen ya da başlamış komutu iptali; hedef, komutun istek kimliğidir.</summary>
+public sealed record BekleyeniIptal(An An, long SiraNo, Guid Oyuncu, Guid Koy, Guid HedefIstek) : Girdi(An, SiraNo)
 {
     public override IReadOnlyList<Guid> IlgiliKoyler => [Koy];
 }
@@ -25,6 +32,12 @@ public sealed record OrduGonder(An An, long SiraNo, Guid Oyuncu, Guid Koy, Guid 
 
 // Olaylar (kuralın kendi kurduğu zamanlı olaylar)
 public sealed record YapiBitti(An An, long SiraNo, Guid Koy, string Yapi) : Girdi(An, SiraNo)
+{
+    public override IReadOnlyList<Guid> IlgiliKoyler => [Koy];
+}
+
+/// <summary>Bekleyen komutların tahmini başlama anı. PlanNo köy durumundakinden farklıysa plan eskimiştir, olay etkisizdir.</summary>
+public sealed record BekleyenKontrol(An An, long SiraNo, Guid Koy, long PlanNo) : Girdi(An, SiraNo)
 {
     public override IReadOnlyList<Guid> IlgiliKoyler => [Koy];
 }
@@ -42,13 +55,20 @@ public sealed record OrduDondu(
     public override IReadOnlyList<Guid> IlgiliKoyler => [Koy];
 }
 
-public sealed record KomutSonucu(bool Kabul, string? Gerekce)
+/// <summary>
+/// Komutun sonucu. Durum yalnızca bekleyen komut kalıbında dolar: "bekliyor" (Gerekce neden: hat, kaynak),
+/// "basladi", "iptal" ya da "yok". Tahmini başlama bekleyen komutta, hesaplanabiliyorsa verilir.
+/// </summary>
+public sealed record KomutSonucu(bool Kabul, string? Gerekce, string? Durum = null, long? TahminiBaslamaMs = null)
 {
     public static KomutSonucu Tamam { get; } = new(true, null);
 }
 
-/// <summary>İstemciye giden ince bildirimin kaynağı. Oyuncu listesi yalnızca yönlendirme içindir.</summary>
-public sealed record GidenOlay(string Tur, An An, Guid KoyId, ImmutableList<Guid> IlgiliOyuncular);
+/// <summary>
+/// İstemciye giden ince bildirimin kaynağı. Oyuncu listesi yalnızca yönlendirme içindir; Ayrinti, giden kutusu
+/// gövdesine "ayrinti" olarak yazılan tür başına sabit bir kayıttır (yoksa null).
+/// </summary>
+public sealed record GidenOlay(string Tur, An An, Guid KoyId, ImmutableList<Guid> IlgiliOyuncular, object? Ayrinti = null);
 
 public sealed record Rapor(
     An An,

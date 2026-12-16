@@ -1,0 +1,100 @@
+isci-1  | 2026-12-16T07:51:49.051797501Z Cannot load library libgssapi_krb5.so.2 
+isci-2  | 2026-12-16T07:51:49.477171270Z Cannot load library libgssapi_krb5.so.2 
+isci-3  | 2026-12-16T07:51:49.699380949Z Cannot load library libgssapi_krb5.so.2 
+isci-3  | 2026-12-16T07:51:49.699410780Z Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+isci-3  | 2026-12-16T07:51:49.787422082Z warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+isci-3  | 2026-12-16T07:51:49.787450535Z       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
+isci-3  | 2026-12-16T07:51:49.806399512Z info: Microsoft.Hosting.Lifetime[14]
+isci-3  | 2026-12-16T07:51:49.806417516Z       Now listening on: http://[::]:8080
+isci-3  | 2026-12-16T07:51:49.807094335Z info: Microsoft.Hosting.Lifetime[0]
+isci-3  | 2026-12-16T07:51:49.807102193Z       Application started. Press Ctrl+C to shut down.
+isci-1  | 2026-12-16T07:51:49.051818909Z Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+isci-1  | 2026-12-16T07:51:49.141013396Z warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+isci-2  | 2026-12-16T07:51:49.477213913Z Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+isci-2  | 2026-12-16T07:51:49.565408574Z warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+isci-3  | 2026-12-16T07:51:49.807104925Z info: Microsoft.Hosting.Lifetime[0]
+isci-3  | 2026-12-16T07:51:49.807106464Z       Hosting environment: Production
+isci-3  | 2026-12-16T07:51:49.807107895Z info: Microsoft.Hosting.Lifetime[0]
+isci-2  | 2026-12-16T07:51:49.565424356Z       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
+isci-2  | 2026-12-16T07:51:49.585548130Z info: Microsoft.Hosting.Lifetime[14]
+isci-1  | 2026-12-16T07:51:49.141036289Z       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
+isci-1  | 2026-12-16T07:51:49.159974870Z info: Microsoft.Hosting.Lifetime[14]
+isci-1  | 2026-12-16T07:51:49.159987368Z       Now listening on: http://[::]:8080
+isci-1  | 2026-12-16T07:51:49.160746550Z info: Microsoft.Hosting.Lifetime[0]
+isci-2  | 2026-12-16T07:51:49.585566915Z       Now listening on: http://[::]:8080
+isci-2  | 2026-12-16T07:51:49.586246264Z info: Microsoft.Hosting.Lifetime[0]
+isci-2  | 2026-12-16T07:51:49.586251868Z       Application started. Press Ctrl+C to shut down.
+isci-2  | 2026-12-16T07:51:49.586254491Z info: Microsoft.Hosting.Lifetime[0]
+isci-2  | 2026-12-16T07:51:49.586256474Z       Hosting environment: Production
+isci-2  | 2026-12-16T07:51:49.586258458Z info: Microsoft.Hosting.Lifetime[0]
+isci-2  | 2026-12-16T07:51:49.586260398Z       Content root path: /uygulama
+isci-3  | 2026-12-16T07:51:49.807109640Z       Content root path: /uygulama
+isci-3  | 2026-12-16T07:51:54.925935185Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:51:49.160751731Z       Application started. Press Ctrl+C to shut down.
+isci-1  | 2026-12-16T07:51:49.160753508Z info: Microsoft.Hosting.Lifetime[0]
+isci-3  | 2026-12-16T07:51:54.925958671Z       Bölüm sahipliği: +64 -0 (toplam 64); son işlenen an okuması 9 ms
+isci-3  | 2026-12-16T07:52:44.637491442Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T07:51:54.709223563Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T07:51:54.709246928Z       Bölüm sahipliği: +64 -0 (toplam 64); son işlenen an okuması 8 ms
+isci-1  | 2026-12-16T07:51:49.160754993Z       Hosting environment: Production
+isci-1  | 2026-12-16T07:51:49.160756457Z info: Microsoft.Hosting.Lifetime[0]
+isci-1  | 2026-12-16T07:51:49.160757942Z       Content root path: /uygulama
+isci-1  | 2026-12-16T07:51:49.248534700Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:51:49.248547642Z       Bölüm sahipliği: +256 -0 (toplam 256); son işlenen an okuması 9 ms
+isci-2  | 2026-12-16T07:52:44.376116762Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:51:54.288910922Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:51:54.288932978Z       Bölüm sahipliği: +0 -192 (toplam 64); son işlenen an okuması 0 ms
+isci-2  | 2026-12-16T07:52:44.376138139Z       Bölüm sahipliği: +22 -0 (toplam 86); son işlenen an okuması 6 ms
+isci-2  | 2026-12-16T07:52:44.827520519Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T07:52:44.827535085Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 18597 ordu-vardi an=1797407562991 sonAn=1797407563918
+isci-2  | 2026-12-16T07:52:44.887845390Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T07:52:44.887862923Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 18465 ordu-vardi an=1797407563207 sonAn=1797407563890
+isci-2  | 2026-12-16T07:52:44.951814022Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T07:52:44.951827537Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 18480 ordu-vardi an=1797407563586 sonAn=1797407563836
+isci-3  | 2026-12-16T07:52:44.637510480Z       Bölüm sahipliği: +20 -0 (toplam 84); son işlenen an okuması 6 ms
+isci-3  | 2026-12-16T07:54:16.155612422Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-3  | 2026-12-16T07:54:16.155639451Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 65019 yapi-bitti an=1797407656958 sonAn=1797407657713
+isci-3  | 2026-12-16T07:54:16.181997964Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-3  | 2026-12-16T07:54:16.182014966Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 65020 bekleyen-kontrol an=1797407656958 sonAn=1797407657713
+isci-3  | 2026-12-16T07:56:37.325738441Z info: Microsoft.Hosting.Lifetime[0]
+isci-2  | 2026-12-16T07:54:16.301756137Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T07:54:16.301777192Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 64600 bekleyen-kontrol an=1797407656789 sonAn=1797407657697
+isci-2  | 2026-12-16T07:54:16.945285955Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T07:54:16.945313515Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 66598 ordu-vardi an=1797407657459 sonAn=1797407657697
+isci-2  | 2026-12-16T07:54:17.055055817Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-2  | 2026-12-16T07:54:17.055073365Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 65024 bekleyen-kontrol an=1797407657558 sonAn=1797407657697
+isci-2  | 2026-12-16T07:54:17.085066455Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:52:43.940521002Z info: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:52:43.940540582Z       Bölüm sahipliği: +22 -0 (toplam 86); son işlenen an okuması 6 ms
+isci-3  | 2026-12-16T07:56:37.325752829Z       Application is shutting down...
+isci-2  | 2026-12-16T07:54:17.085080897Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 66716 ordu-vardi an=1797407657574 sonAn=1797407657697
+isci-1  | 2026-12-16T07:52:44.447928135Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:52:44.447944694Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 18484 ordu-vardi an=1797407563717 sonAn=1797407563838
+isci-1  | 2026-12-16T07:52:44.461164055Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:52:44.461177126Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 18490 ordu-vardi an=1797407563770 sonAn=1797407563822
+isci-1  | 2026-12-16T07:52:44.491999566Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:52:44.492016872Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 18463 ordu-vardi an=1797407563861 sonAn=1797407563868
+isci-2  | 2026-12-16T07:56:37.318126523Z info: Microsoft.Hosting.Lifetime[0]
+isci-2  | 2026-12-16T07:56:37.318306003Z       Application is shutting down...
+isci-1  | 2026-12-16T07:52:44.671141311Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:52:44.671157166Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 18612 ordu-vardi an=1797407563846 sonAn=1797407563861
+isci-1  | 2026-12-16T07:52:44.681746606Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:52:44.681767344Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 18622 ordu-vardi an=1797407563454 sonAn=1797407563772
+isci-1  | 2026-12-16T07:52:44.695608796Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:52:44.695619095Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 18630 ordu-vardi an=1797407563765 sonAn=1797407563788
+isci-1  | 2026-12-16T07:54:16.123291841Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:54:16.123312015Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 65880 ordu-vardi an=1797407656314 sonAn=1797407656321
+isci-1  | 2026-12-16T07:54:16.811325131Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:54:16.811342177Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 65101 yapi-bitti an=1797407657090 sonAn=1797407657697
+isci-1  | 2026-12-16T07:54:16.816819508Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:54:16.816837686Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 65102 bekleyen-kontrol an=1797407657090 sonAn=1797407657697
+isci-1  | 2026-12-16T07:54:17.031366213Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:54:17.031380330Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 65297 yapi-bitti an=1797407657302 sonAn=1797407657697
+isci-1  | 2026-12-16T07:54:17.036875343Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:54:17.036898711Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 65298 bekleyen-kontrol an=1797407657302 sonAn=1797407657697
+isci-1  | 2026-12-16T07:54:17.058093949Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:54:17.058105677Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 65330 yapi-bitti an=1797407657370 sonAn=1797407657697
+isci-1  | 2026-12-16T07:54:17.064419903Z warn: Kabile.Sunucu.Isci.ZamanliOlayDongusu[0]
+isci-1  | 2026-12-16T07:54:17.064433249Z       Olay son işlenen andan eski göründü, kendi anıyla işleniyor: 65331 bekleyen-kontrol an=1797407657370 sonAn=1797407657697
+isci-1  | 2026-12-16T07:56:37.302846583Z info: Microsoft.Hosting.Lifetime[0]
+isci-1  | 2026-12-16T07:56:37.302866626Z       Application is shutting down...

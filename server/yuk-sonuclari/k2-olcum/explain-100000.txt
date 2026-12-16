@@ -1,0 +1,81 @@
+NOTICE:  schema "olcum" does not exist, skipping
+=== n = 100000 ; ISINMA (sonuc atilir)
+=== YENI (LATERAL), n = 100000 (tek EXPLAIN ANALYZE, yükleme+VACUUM ANALYZE hemen sonrası)
+                                                                                                  QUERY PLAN                                                                                                   
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=88.00..88.00 rows=1 width=134) (actual time=2.259..2.261 rows=1 loops=1)
+   Buffers: shared hit=2048
+   ->  Sort  (cost=88.00..88.05 rows=20 width=134) (actual time=2.259..2.260 rows=1 loops=1)
+         Sort Key: "*SELECT* 1".an, "*SELECT* 1".kok_sira_no, "*SELECT* 1".sira_no
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=2048
+         ->  Append  (cost=1.75..87.90 rows=20 width=134) (actual time=0.130..2.146 rows=512 loops=1)
+               Buffers: shared hit=2048
+               ->  Subquery Scan on "*SELECT* 1"  (cost=1.75..44.18 rows=10 width=134) (actual time=0.129..1.039 rows=256 loops=1)
+                     Buffers: shared hit=1024
+                     ->  Nested Loop  (cost=1.75..44.08 rows=10 width=134) (actual time=0.128..1.020 rows=256 loops=1)
+                           Buffers: shared hit=1024
+                           InitPlan 1
+                             ->  ProjectSet  (cost=0.00..1.30 rows=256 width=4) (actual time=0.004..0.013 rows=256 loops=1)
+                                   ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.000..0.000 rows=1 loops=1)
+                           ->  Function Scan on unnest b  (cost=0.03..0.13 rows=10 width=2) (actual time=0.054..0.065 rows=256 loops=1)
+                           ->  Limit  (cost=0.42..4.24 rows=1 width=67) (actual time=0.003..0.003 rows=1 loops=256)
+                                 Buffers: shared hit=1024
+                                 ->  Index Scan using gelen_kutusu_bolum_kabul_ani_kok_sira_no_sira_no_idx on gelen_kutusu  (cost=0.42..1495.25 rows=391 width=67) (actual time=0.003..0.003 rows=1 loops=256)
+                                       Index Cond: (bolum = b.id)
+                                       Buffers: shared hit=1024
+               ->  Subquery Scan on "*SELECT* 2"  (cost=1.75..43.61 rows=10 width=134) (actual time=0.064..1.075 rows=256 loops=1)
+                     Buffers: shared hit=1024
+                     ->  Nested Loop  (cost=1.75..43.51 rows=10 width=134) (actual time=0.063..1.056 rows=256 loops=1)
+                           Buffers: shared hit=1024
+                           InitPlan 2
+                             ->  ProjectSet  (cost=0.00..1.30 rows=256 width=4) (actual time=0.001..0.010 rows=256 loops=1)
+                                   ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.000..0.000 rows=1 loops=1)
+                           ->  Function Scan on unnest b_1  (cost=0.03..0.13 rows=10 width=2) (actual time=0.043..0.054 rows=256 loops=1)
+                           ->  Limit  (cost=0.42..4.18 rows=1 width=35) (actual time=0.003..0.003 rows=1 loops=256)
+                                 Buffers: shared hit=1024
+                                 ->  Index Scan using olay_bolum_an_kok_sira_no_sira_no_idx on olay  (cost=0.42..1468.17 rows=390 width=35) (actual time=0.003..0.003 rows=1 loops=256)
+                                       Index Cond: ((bolum = b_1.id) AND (an <= now()))
+                                       Buffers: shared hit=1024
+ Planning:
+   Buffers: shared hit=149
+ Planning Time: 1.184 ms
+ Execution Time: 2.456 ms
+(38 rows)
+
+=== ESKI (UNION ALL, git 7e3d839), n = 100000
+                                                                                             QUERY PLAN                                                                                              
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=14250.52..14250.64 rows=1 width=126) (actual time=77.589..81.252 rows=1 loops=1)
+   Buffers: shared hit=5529
+   ->  Gather Merge  (cost=14250.52..27219.63 rows=111156 width=126) (actual time=77.588..81.250 rows=1 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=5529
+         ->  Sort  (cost=13250.50..13389.44 rows=55578 width=126) (actual time=73.861..73.862 rows=1 loops=3)
+               Sort Key: "*SELECT* 2".an, "*SELECT* 2".sira_no
+               Sort Method: top-N heapsort  Memory: 25kB
+               Buffers: shared hit=5529
+               Worker 0:  Sort Method: top-N heapsort  Memory: 25kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 25kB
+               ->  Parallel Append  (cost=0.00..12972.61 rows=55578 width=126) (actual time=3.445..63.280 rows=66667 loops=3)
+                     Buffers: shared hit=5439
+                     ->  Subquery Scan on "*SELECT* 2"  (cost=0.00..6977.80 rows=19566 width=126) (actual time=1.708..40.812 rows=33333 loops=3)
+                           Buffers: shared hit=2371
+                           ->  Parallel Seq Scan on olay  (cost=0.00..6782.14 rows=19566 width=126) (actual time=1.708..38.167 rows=33333 loops=3)
+                                 Filter: ((islendi_ani IS NULL) AND ((floor((EXTRACT(epoch FROM an) * '1000'::numeric)))::bigint <= (floor((EXTRACT(epoch FROM now()) * '1000'::numeric)))::bigint))
+                                 Rows Removed by Filter: 33333
+                                 Buffers: shared hit=2371
+                     ->  Subquery Scan on "*SELECT* 1"  (cost=0.00..5716.92 rows=58898 width=126) (actual time=2.620..28.358 rows=50000 loops=2)
+                           Buffers: shared hit=3068
+                           ->  Parallel Seq Scan on gelen_kutusu  (cost=0.00..5127.94 rows=58898 width=126) (actual time=2.619..25.152 rows=50000 loops=2)
+                                 Filter: (islendi_ani IS NULL)
+                                 Rows Removed by Filter: 50000
+                                 Buffers: shared hit=3068
+ Planning Time: 0.076 ms
+ Execution Time: 81.342 ms
+(28 rows)
+
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table gelen_kutusu
+drop cascades to table olay

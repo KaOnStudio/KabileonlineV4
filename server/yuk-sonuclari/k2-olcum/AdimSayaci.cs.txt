@@ -1,0 +1,50 @@
+using System.Diagnostics;
+
+namespace Kabile.Sunucu.Isci;
+
+// KAON-0034 K2: GEÇİCİ ölçüm sayacı. KABILE_OLCUM=1 değilse hiçbir şey yapmaz. Ölçümden sonra kaldırılır.
+// Her adımın bölümlerini (ms) toplar; 10 sn'de bir stderr'e pencere ve kümülatif p50/p95 yazar.
+public static class AdimSayaci
+{
+    private static readonly bool Acik = Environment.GetEnvironmentVariable("KABILE_OLCUM") == "1";
+    private static readonly string[] Adlar = ["begin", "sorgu", "koyoku", "kural", "yaz", "commit", "toplam"];
+    private static readonly object Kilit = new();
+    private static readonly List<double>[] Pencere = [.. Adlar.Select(_ => new List<double>())];
+    private static readonly List<double>[] Hepsi = [.. Adlar.Select(_ => new List<double>())];
+    private static long sonYazim = Stopwatch.GetTimestamp();
+    private static readonly long Baslangic = Stopwatch.GetTimestamp();
+
+    public static long Simdi() => Acik ? Stopwatch.GetTimestamp() : 0;
+
+    public static void Ekle(int bolum, long baslangic)
+    {
+        if (!Acik) return;
+        var ms = Stopwatch.GetElapsedTime(baslangic).TotalMilliseconds;
+        lock (Kilit)
+        {
+            Pencere[bolum].Add(ms);
+            Hepsi[bolum].Add(ms);
+        }
+    }
+
+    public static void YazGerekirse()
+    {
+        if (!Acik || Stopwatch.GetElapsedTime(sonYazim).TotalSeconds < 10) return;
+        lock (Kilit)
+        {
+            sonYazim = Stopwatch.GetTimestamp();
+            var t = (int)Stopwatch.GetElapsedTime(Baslangic).TotalSeconds;
+            Console.Error.WriteLine($"OLCUM pencere t={t}s {Ozet(Pencere)}");
+            Console.Error.WriteLine($"OLCUM toplam  t={t}s {Ozet(Hepsi)}");
+            foreach (var p in Pencere) p.Clear();
+        }
+    }
+
+    private static string Ozet(List<double>[] listeler) => string.Join(" ", Adlar.Select((ad, i) =>
+    {
+        var s = listeler[i].Order().ToArray();
+        return s.Length == 0
+            ? $"{ad}=-"
+            : FormattableString.Invariant($"{ad}={s[s.Length / 2]:F2}/{s[(int)(s.Length * 0.95)]:F2}");
+    })) + $" n={listeler[^1].Count}";
+}

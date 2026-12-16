@@ -11,9 +11,7 @@ using System.Text.Json;
 
 if (args.Contains("--makine"))
 {
-    var gc = GC.GetGCMemoryInfo();
-    var bilgi = $"## Makine\n\nAna makine: {Environment.ProcessorCount} mantıksal çekirdek, {gc.TotalAvailableMemoryBytes / (1024.0 * 1024 * 1024):F1} GiB bellek (.NET'in gördüğü); işletim sistemi {System.Runtime.InteropServices.RuntimeInformation.OSDescription}.\n"
-        + $"Docker (kapsayıcıların koştuğu sanal makine): {await Calistir("docker", "info", "--format", "{{.NCPU}} çekirdek, {{.MemTotal}} bayt bellek")}.\nYuk, API, işçi, geçit, PostgreSQL ve RabbitMQ aynı makinede koştu.\n";
+    var bilgi = $"## Makine\n\n{await MakineBilgisi()}";
     Directory.CreateDirectory("server/yuk-sonuclari");
     File.AppendAllText($"server/yuk-sonuclari/{DateTime.Now:yyyy-MM-dd}.md", bilgi + Environment.NewLine, Encoding.UTF8);
     Console.WriteLine(bilgi);
@@ -33,7 +31,9 @@ var tepe = new KomutOlcumu();
 var ayniAn = new KomutOlcumu();
 var sayac = new Sayac();
 var bitti = new CancellationTokenSource();
-var dockerOrnekleri = new ConcurrentBag<(string Ad, double Cpu, double BellekMiB)>();
+var genel = Stopwatch.StartNew();
+var dockerOrnekleri = new ConcurrentBag<(string Ad, double Cpu, double BellekMiB, double T)>();
+var beklemeOrnekleri = new ConcurrentBag<(double T, string Anahtar, long Sayi)>();
 var bekleyenSeri = new ConcurrentQueue<(double T, long Bekleyen)>();
 long skewMs = 0;
 var rnd = new Random(20261216);
@@ -90,6 +90,7 @@ if (ayar.Yakalama) _ = BekleyenIzle();
 Console.WriteLine($"Isınma {ayar.Isinma} sn");
 await Gonderim(ayar.KomutHizi, ayar.Isinma, null);
 kaydet = true;
+if (ayar.Rampa is not null) return await RampaKos();
 var baslangicPg = (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + skewMs) / 1000.0;
 var ana = Stopwatch.StartNew();
 Console.WriteLine($"Sürekli aşama {ayar.Sure} sn @ {ayar.KomutHizi}/sn");
@@ -113,7 +114,8 @@ if (!ayar.Yakalama && ayar.AyniAn > 0)
     {
         await kapi.Task;
         baslangiclar.Add(Stopwatch.GetTimestamp());
-        var h = (p % 50) + 1;
+        var h = ayar.HedefKoy > 0 ? ayar.HedefKoy : (p % 50) + 1;
+        if (h == p) h = h % 50 + 1;   // kendine saldırı olmaz; tek köy hedefiyse yalnız o oyuncu başka köye gider
         await KomutGonder(p, "ordu-gonder", new { koy = KoyKimligi(p), hedefKoy = KoyKimligi(h), birlik = "birlik-a", sayi = 1 }, ayniAn);
     })).ToArray();
     await Task.Delay(500);
@@ -146,7 +148,7 @@ var isciPayi = await Psql(
 var olaySayisi = await Psql($"SELECT count(*) FROM olay WHERE islendi_ani IS NOT NULL AND an >= to_timestamp({baslangicPg.ToString("F3", inv)})");
 
 // 7) Rapor
-var ad = ayar.Yakalama ? "Yakalama ölçümü (işçi 2 dk kapalı)" : $"Ana koşu ({ayar.Oyuncu} bağlantı)";
+var ad = (ayar.Yakalama ? "Yakalama ölçümü (işçi 2 dk kapalı)" : $"Ana koşu ({ayar.Oyuncu} bağlantı)") + (ayar.Isci is null ? "" : $", {ayar.Isci} işçi");
 rapor.AppendLine($"## {ad}");
 rapor.AppendLine();
 rapor.AppendLine($"Komut: `dotnet run --project server/src/Kabile.Yuk -c Release -- {string.Join(' ', args)}`");
@@ -197,9 +199,129 @@ return 0;
 
 // ---------------- yerel işlevler ----------------
 
-static string OyuncuKimligi(int i) => $"00000000-0000-0000-0000-{i:D12}";
+// Rampa profili (tarif K10): adım adım artan komut hızı. Her adımın sonucu koşudan sonra PostgreSQL'den okunur
+// (tek saat: `islendi_ani - kabul_ani`); adım sınırları PostgreSQL saatine bir kez bağlanan yerel kronometreyle çizilir.
+async Task<int> RampaKos()
+{
+    _ = BeklemeIzle();
+    var s0 = genel.Elapsed.TotalSeconds;
+    var pgS = double.Parse(await Psql("SELECT extract(epoch FROM clock_timestamp())"), inv);
+    var s1 = genel.Elapsed.TotalSeconds;
+    double PgAni(double t) => pgS + (t - (s0 + s1) / 2);
 
-static string KoyKimligi(int i) => $"00000000-0000-0000-0001-{i:D12}";
+    var adimlar = new List<(double Hiz, double T0, double T1, KomutOlcumu Olcum, (long Toplam, long Bolum, long EnBuyuk) Birikim, bool Buyudu)>();
+    var onceki = await BirikimOku();
+    var ardisik = 0;
+    var erken = false;
+    foreach (var hiz in ayar.Rampa!)
+    {
+        var olcum = new KomutOlcumu();
+        var t0 = genel.Elapsed.TotalSeconds;
+        Console.WriteLine($"Rampa adımı {hiz}/sn, {ayar.AdimSure} sn");
+        await Gonderim(hiz, ayar.AdimSure, olcum, bekle: false);
+        var t1 = genel.Elapsed.TotalSeconds;
+        var birikim = await BirikimOku();
+        var buyudu = birikim.Toplam - onceki.Toplam > hiz;   // adımda bir saniyelik girdiden fazla büyüdü
+        ardisik = buyudu ? ardisik + 1 : 0;
+        adimlar.Add((hiz, t0, t1, olcum, birikim, buyudu));
+        onceki = birikim;
+        if (ardisik >= 3)
+        {
+            erken = true;
+            break;
+        }
+    }
+
+    var yukBitis = genel.Elapsed.TotalSeconds;
+    await SusmayiBekle(20);
+    await Task.Delay(1500);
+    var kalan = await Psql("SELECT (SELECT count(*) FROM gelen_kutusu WHERE islendi_ani IS NULL) + (SELECT count(*) FROM olay WHERE islendi_ani IS NULL)");
+    bitti.Cancel();
+
+    var calisan = (await Calistir("docker", "compose", "-f", "server/docker-compose.yml", "ps", "--status", "running", "-q", "isci"))
+        .Split('\n', StringSplitOptions.RemoveEmptyEntries).Length;
+    var r = new StringBuilder();
+    r.AppendLine($"## Rampa koşusu, {ayar.Isci ?? "?"} işçi etiketi ({calisan} işçi kapsayıcısı çalışıyor{(ayar.Isci is { } e && e != calisan.ToString(inv) ? "; ETİKET UYUŞMUYOR" : "")})");
+    r.AppendLine();
+    r.AppendLine($"Komut: `dotnet run --project server/src/Kabile.Yuk -c Release -- {string.Join(' ', args)}`");
+    r.AppendLine($"Bitiş: {DateTime.Now:yyyy-MM-dd HH:mm:ss}; yük süresi {yukBitis - s0:F0} sn (ısınma {ayar.Isinma} sn dahil değil; bağlanan WebSocket {baglananlar}/{ayar.Oyuncu}); adım {ayar.AdimSure} sn; {(erken ? "birikim üç adım üst üste büyüdüğü için koşu erken bitti" : "bütün adımlar koşuldu")}; yük bitiminden sonra boşalma beklemesi sonunda işlenmemiş girdi: {kalan.Trim()}. Bildirim sonrası okuma {(ayar.OkumaYok ? "yapılmadı (--okuma-yok)" : "yapıldı")}.");
+    r.AppendLine();
+    r.AppendLine("Adım ölçüleri (kabulden uygulamaya = `gelen_kutusu.islendi_ani − kabul_ani`, adımda kabul edilen komutlar; işlenmemiş kalan komut ölçüm anındaki yaşıyla sayılır, yani alt sınırdır). \"İşlenen girdi/sn\" adım penceresinde işlenen komut + olay sayısıdır. Birikim = işlenmemiş komut + vakti gelmiş olay (adım başı → sonu). Büyüdü = adım içinde birikim, o adımın komut hızından (bir sn'lik komut) fazla arttı.");
+    r.AppendLine();
+    r.AppendLine("| Komut/sn | İşlenen girdi/sn | Birikim (başı→sonu) | Büyüdü | Kabulden uygulamaya p50 / p95 / p99 (sn) | Adımda kabul edilen komut | Hâlâ işlenmemiş | 202 oranı (istemci) | 5xx / zaman aşımı / diğer |");
+    r.AppendLine("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+    var oncekiBirikim = 0L;
+    var kapasite = new List<(double Hiz, double Islenen)>();
+    var kaynakSatirlari = new List<string>();
+    var ilkBirikim = true;
+    foreach (var a in adimlar)
+    {
+        var p = $"to_timestamp({PgAni(a.T0).ToString("F3", inv)})";
+        var q = $"to_timestamp({PgAni(a.T1).ToString("F3", inv)})";
+        const string Sure = "extract(epoch FROM coalesce(islendi_ani, clock_timestamp()) - kabul_ani)";
+        var s = await Psql(
+            $"SELECT ((SELECT count(*) FROM gelen_kutusu WHERE islendi_ani >= {p} AND islendi_ani < {q}) + (SELECT count(*) FROM olay WHERE islendi_ani >= {p} AND islendi_ani < {q})) || '|' || count(*) || '|' || count(*) FILTER (WHERE islendi_ani IS NULL) || '|' || coalesce(percentile_cont(0.5) WITHIN GROUP (ORDER BY {Sure}),-1) || '|' || coalesce(percentile_cont(0.95) WITHIN GROUP (ORDER BY {Sure}),-1) || '|' || coalesce(percentile_cont(0.99) WITHIN GROUP (ORDER BY {Sure}),-1) FROM gelen_kutusu WHERE kabul_ani >= {p} AND kabul_ani < {q}");
+        var b = s.Trim().Split('|');
+        var sn = a.T1 - a.T0;
+        var islenen = double.Parse(b[0], inv) / sn;
+        var p95 = double.Parse(b[4], inv);
+        var basi = ilkBirikim ? 0 : oncekiBirikim;
+        ilkBirikim = false;
+        oncekiBirikim = a.Birikim.Toplam;
+        r.AppendLine($"| {a.Hiz:F0} | {islenen:F0} | {basi} → {a.Birikim.Toplam} | {(a.Buyudu ? "evet" : "hayır")} | {Cift(b[3])} / {Cift(b[4])} / {Cift(b[5])} | {b[1]} | {b[2]} | {a.Olcum.Oran202()} | {a.Olcum.Hata5xx} / {a.Olcum.ZamanAsimi} / {a.Olcum.DigerHata} |");
+        if (!a.Buyudu && p95 >= 0 && p95 < 2) kapasite.Add((a.Hiz, islenen));
+
+        // Kaynak ve bekleme: bu adımın penceresine düşen örnekler.
+        var pencere = dockerOrnekleri.Where(o => o.T >= a.T0 && o.T < a.T1).ToList();
+        string Cpu(string anahtar)
+        {
+            var tikler = pencere.Where(o => o.Ad.Contains(anahtar, StringComparison.Ordinal)).GroupBy(o => o.T).Select(g => g.Sum(o => o.Cpu)).ToList();
+            return tikler.Count == 0 ? "ölçülmedi" : $"{tikler.Average():F0} / {tikler.Max():F0}";
+        }
+
+        var isciOrnek = pencere.Where(o => o.Ad.Contains("-isci-", StringComparison.Ordinal)).GroupBy(o => o.T).Select(g => g.Average(o => o.Cpu)).ToList();
+        var bek = beklemeOrnekleri.Where(o => o.T >= a.T0 && o.T < a.T1).GroupBy(o => o.Anahtar).Select(g => (Ad: g.Key, N: g.Sum(o => o.Sayi))).OrderByDescending(x => x.N).ToList();
+        var bekToplam = bek.Sum(x => x.N);
+        var bekOzet = bekToplam == 0 ? "ölçülmedi" : string.Join("; ", bek.Take(4).Select(x => $"{x.Ad} {100.0 * x.N / bekToplam:F0} %"));
+        kaynakSatirlari.Add($"| {a.Hiz:F0} | {Cpu("-isci-")} | {(isciOrnek.Count == 0 ? "ölçülmedi" : $"{isciOrnek.Average():F0}")} | {Cpu("-postgres-")} | {Cpu("-api-")} | {Cpu("-gecit-")} | {Cpu("-rabbitmq-")} | {bekOzet} (n={bekToplam}) | {a.Birikim.Bolum} bölümde birikim, en büyük bölüm {a.Birikim.EnBuyuk} |");
+    }
+
+    r.AppendLine();
+    r.AppendLine("Kaynak ve bekleme kanıtı (CPU: `docker stats`, 2 sn'de bir örnek, 100 = bir çekirdek, \"ortalama / en yüksek\"; işçi toplamı bütün işçi kapsayıcılarının toplamıdır; PostgreSQL bekleme: `pg_stat_activity`, boşta olmayan istemci bağlantıları, \"durum/bekleme olayı\" payı):");
+    r.AppendLine();
+    r.AppendLine("| Komut/sn | İşçi toplam CPU | İşçi başına CPU ort. | PostgreSQL CPU | api CPU | gecit CPU | rabbitmq CPU | PostgreSQL bekleme olayları (ilk 4) | Birikimin bölümlere dağılımı (adım sonu) |");
+    r.AppendLine("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+    foreach (var k in kaynakSatirlari) r.AppendLine(k);
+    r.AppendLine();
+    r.AppendLine(kapasite.Count == 0
+        ? "Kapasite K(N): ölçülemedi; hiçbir adımda birikim büyümeden ve p95 < 2 sn kalınmadı."
+        : $"Kapasite K({ayar.Isci ?? "?"}): {kapasite.MaxBy(x => x.Hiz).Islenen:F0} girdi/sn (birikimin büyümediği ve p95 < 2 sn olan en yüksek adım: {kapasite.MaxBy(x => x.Hiz).Hiz:F0} komut/sn).");
+    r.AppendLine();
+    r.AppendLine(await MakineBilgisi());
+    Directory.CreateDirectory("server/yuk-sonuclari");
+    var yol = Array.IndexOf(args, "--rapor-dosya");
+    var hedef = yol >= 0 && yol + 1 < args.Length ? args[yol + 1] : $"server/yuk-sonuclari/{DateTime.Now:yyyy-MM-dd}.md";
+    File.AppendAllText(hedef, r + Environment.NewLine, Encoding.UTF8);
+    Console.WriteLine(r.ToString());
+    Console.WriteLine($"Rapor eklendi: {hedef}");
+    foreach (var ws in soketler)
+    {
+        try { ws.Abort(); } catch (Exception) { /* kapanış */ }
+    }
+
+    return 0;
+}
+
+async Task<(long Toplam, long Bolum, long EnBuyuk)> BirikimOku()
+{
+    var s = await Psql("SELECT coalesce(sum(c),0) || '|' || count(*) || '|' || coalesce(max(c),0) FROM (SELECT bolum, count(*) c FROM (SELECT bolum FROM gelen_kutusu WHERE islendi_ani IS NULL UNION ALL SELECT bolum FROM olay WHERE islendi_ani IS NULL AND an <= now()) x GROUP BY bolum) y");
+    var b = s.Trim().Split('|');
+    return b.Length == 3 ? (long.Parse(b[0], inv), long.Parse(b[1], inv), long.Parse(b[2], inv)) : (0, 0, 0);
+}
+
+static string OyuncuKimligi(int i) => $"00000000-0000-0000-0000-{i:X12}";
+
+static string KoyKimligi(int i) => $"00000000-0000-0000-0001-{i:X12}";
 
 Task<HttpResponseMessage> Oku(int oyuncu)
 {
@@ -242,7 +364,7 @@ async Task Dinle(ClientWebSocket ws, int oyuncu)
             }
 
             if (kaydet) e2eGecikme.Ekle(varis - olayAni);
-            _ = KoyuOku(oyuncu);
+            if (!ayar.OkumaYok) _ = KoyuOku(oyuncu);
         }
     }
     catch (OperationCanceledException) when (bitti.IsCancellationRequested)
@@ -274,7 +396,7 @@ async Task KoyuOku(int oyuncu)
     }
 }
 
-async Task Gonderim(double hiz, int saniye, KomutOlcumu? olcum)
+async Task Gonderim(double hiz, int saniye, KomutOlcumu? olcum, bool bekle = true)
 {
     var sw = Stopwatch.StartNew();
     long gonderilen = 0;
@@ -292,8 +414,10 @@ async Task Gonderim(double hiz, int saniye, KomutOlcumu? olcum)
             }
             else
             {
-                var h = rnd.Next(1, 51);
-                if (h == p) h = h % 50 + 1;
+                // 50 hedef köy; --hedef-aralik K ile hedefler K'şer aralıklı seçilir (1, 1+K, ...). Tohumlanan kimlikler ardışık
+                // olduğundan bölüm baytı da ardışıktır: K=1'de 50 hedef bölüm 1..50'ye yığılır, K=20'de 256 bölüme yayılır.
+                var h = 1 + (rnd.Next(1, 51) - 1) * ayar.HedefAralik;
+                if (h == p) h = h + ayar.HedefAralik > ayar.Oyuncu ? 1 : h + ayar.HedefAralik;
                 gorevler.Add(KomutGonder(p, "ordu-gonder", new { koy = KoyKimligi(p), hedefKoy = KoyKimligi(h), birlik = "birlik-a", sayi = 1 }, olcum));
             }
         }
@@ -302,7 +426,8 @@ async Task Gonderim(double hiz, int saniye, KomutOlcumu? olcum)
         await Task.Delay(5);
     }
 
-    await Task.WhenAll(gorevler);
+    // Rampada adım sınırı zamandır: bitmemiş istekler beklenmez, sonraki adım başlar (kendi adımının ölçümüne yazarlar).
+    if (bekle) await Task.WhenAll(gorevler);
 }
 
 async Task KomutGonder(int oyuncu, string tur, object govde, KomutOlcumu? olcum)
@@ -324,8 +449,8 @@ async Task KomutGonder(int oyuncu, string tur, object govde, KomutOlcumu? olcum)
         olcum.Gecikme.Ekle(sw.Elapsed.TotalMilliseconds);
         Interlocked.Increment(ref olcum.Toplam);
         if (kod == 202) Interlocked.Increment(ref olcum.Iki02);
-        else if (kod >= 500) Interlocked.Increment(ref sayac.Http5xx);
-        else if (kod != 200) Interlocked.Increment(ref sayac.Diger);
+        else if (kod >= 500) { Interlocked.Increment(ref sayac.Http5xx); Interlocked.Increment(ref olcum.Hata5xx); }
+        else if (kod != 200) { Interlocked.Increment(ref sayac.Diger); Interlocked.Increment(ref olcum.DigerHata); }
         else if (metin.Contains("\"kabul\":true", StringComparison.Ordinal)) Interlocked.Increment(ref olcum.Kabul);
     }
     catch (OperationCanceledException)
@@ -333,6 +458,7 @@ async Task KomutGonder(int oyuncu, string tur, object govde, KomutOlcumu? olcum)
         if (olcum is not null && kaydet)
         {
             Interlocked.Increment(ref olcum.Toplam);
+            Interlocked.Increment(ref olcum.ZamanAsimi);
             Interlocked.Increment(ref sayac.ZamanAsimi);
         }
     }
@@ -341,6 +467,7 @@ async Task KomutGonder(int oyuncu, string tur, object govde, KomutOlcumu? olcum)
         if (olcum is not null && kaydet)
         {
             Interlocked.Increment(ref olcum.Toplam);
+            Interlocked.Increment(ref olcum.DigerHata);
             Interlocked.Increment(ref sayac.Diger);
         }
     }
@@ -397,6 +524,7 @@ async Task DockerOrnekle()
         try
         {
             var cikti = await Calistir("docker", "stats", "--no-stream", "--format", "{{.Name}}|{{.CPUPerc}}|{{.MemUsage}}");
+            var tik = genel.Elapsed.TotalSeconds;
             foreach (var satir in cikti.Split('\n', StringSplitOptions.RemoveEmptyEntries))
             {
                 var b = satir.Trim().Split('|');
@@ -407,7 +535,7 @@ async Task DockerOrnekle()
                     : bellek.EndsWith("MiB", StringComparison.Ordinal) ? double.Parse(bellek[..^3], CultureInfo.InvariantCulture)
                     : bellek.EndsWith("KiB", StringComparison.Ordinal) ? double.Parse(bellek[..^3], CultureInfo.InvariantCulture) / 1024
                     : 0;
-                dockerOrnekleri.Add((b[0], cpu, mib));
+                dockerOrnekleri.Add((b[0], cpu, mib, tik));
             }
         }
         catch (Exception)
@@ -415,8 +543,39 @@ async Task DockerOrnekle()
             // örnek alınamadı: atlanır, tahminle doldurulmaz
         }
 
-        try { await Task.Delay(15000, bitti.Token); } catch (OperationCanceledException) { return; }
+        try { await Task.Delay(ayar.Rampa is null ? 15000 : 2000, bitti.Token); } catch (OperationCanceledException) { return; }
     }
+}
+
+// Rampa koşusunda PostgreSQL bekleme olayları saniyede bir örneklenir (pg_stat_activity, boşta olmayan istemci bağlantıları).
+async Task BeklemeIzle()
+{
+    while (!bitti.IsCancellationRequested)
+    {
+        try
+        {
+            var s = await Psql(
+                "SELECT k || '|' || count(*) FROM (SELECT coalesce(state,'?') || '/' || coalesce(wait_event_type || ':' || wait_event, 'bekleme yok') AS k FROM pg_stat_activity WHERE datname = 'kabile' AND backend_type = 'client backend' AND pid <> pg_backend_pid() AND state <> 'idle') x GROUP BY k");
+            var t = genel.Elapsed.TotalSeconds;
+            foreach (var satir in s.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var b = satir.Trim().Split('|');
+                if (b.Length == 2 && long.TryParse(b[1], out var n)) beklemeOrnekleri.Add((t, b[0], n));
+            }
+        }
+        catch (Exception)
+        {
+        }
+
+        try { await Task.Delay(300, bitti.Token); } catch (OperationCanceledException) { return; }
+    }
+}
+
+async Task<string> MakineBilgisi()
+{
+    var gc = GC.GetGCMemoryInfo();
+    return $"Ana makine: {Environment.ProcessorCount} mantıksal çekirdek, {gc.TotalAvailableMemoryBytes / (1024.0 * 1024 * 1024):F1} GiB bellek (.NET'in gördüğü); işletim sistemi {System.Runtime.InteropServices.RuntimeInformation.OSDescription}.\n"
+        + $"Docker (kapsayıcıların koştuğu sanal makine): {await Calistir("docker", "info", "--format", "{{.NCPU}} çekirdek, {{.MemTotal}} bayt bellek")}.\nYuk, API, işçi, geçit, PostgreSQL ve RabbitMQ aynı makinede koştu.\n";
 }
 
 async Task BekleyenIzle()
@@ -490,6 +649,9 @@ sealed class KomutOlcumu
     public long Toplam;
     public long Iki02;
     public long Kabul;
+    public long Hata5xx;
+    public long ZamanAsimi;
+    public long DigerHata;
 
     public string Oran202() => Toplam == 0 ? "ölçülmedi" : $"{Iki02}/{Toplam} = {100.0 * Iki02 / Toplam:F2} %";
 
@@ -521,7 +683,8 @@ sealed class Olcum
     }
 }
 
-sealed record Ayar(int Oyuncu, double KomutHizi, double TepeHizi, int Sure, int AyniAn, bool Yakalama, int Isinma, string Api, string Gecit)
+sealed record Ayar(int Oyuncu, double KomutHizi, double TepeHizi, int Sure, int AyniAn, bool Yakalama, int Isinma, string Api, string Gecit,
+    double[]? Rampa, int AdimSure, string? Isci, bool OkumaYok, int HedefKoy, int HedefAralik)
 {
     public static Ayar Oku(string[] a)
     {
@@ -535,6 +698,12 @@ sealed record Ayar(int Oyuncu, double KomutHizi, double TepeHizi, int Sure, int 
             a.Contains("--yakalama"),
             int.Parse(Deger("--isinma") ?? "20", CultureInfo.InvariantCulture),
             Deger("--api") ?? "http://127.0.0.1:18080",
-            Deger("--gecit") ?? "ws://127.0.0.1:18081");
+            Deger("--gecit") ?? "ws://127.0.0.1:18081",
+            Deger("--rampa")?.Split(',').Select(x => double.Parse(x, CultureInfo.InvariantCulture)).ToArray(),
+            int.Parse(Deger("--adim-sure") ?? "30", CultureInfo.InvariantCulture),
+            Deger("--isci"),
+            a.Contains("--okuma-yok"),
+            int.Parse(Deger("--hedef-koy") ?? "0", CultureInfo.InvariantCulture),
+            int.Parse(Deger("--hedef-aralik") ?? "1", CultureInfo.InvariantCulture));
     }
 }

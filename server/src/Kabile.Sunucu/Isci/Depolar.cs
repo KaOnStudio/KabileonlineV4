@@ -8,12 +8,12 @@ using Npgsql;
 namespace Kabile.Sunucu.Isci;
 
 /// <summary>İşçinin sıradaki girdisi: gelen kutusundan bir komut ya da vakti gelmiş bir olay.</summary>
-public sealed record SiradakiGirdi(string Kaynak, long SiraNo, long AnMs, string Tur, string Govde, Guid? Oyuncu, Guid? IstekKimligi)
+public sealed record SiradakiGirdi(string Kaynak, long SiraNo, long AnMs, string Tur, string Govde, Guid? Oyuncu, Guid? IstekKimligi, short Bolum)
 {
     public bool KomutMu => Kaynak == "komut";
 
     public Girdi Coz(An an) => KomutMu
-        ? GirdiKodu.KomutuCoz(Tur, Govde, Oyuncu ?? throw new InvalidOperationException("Komutun oyuncusu yok."), an, SiraNo)
+        ? GirdiKodu.KomutuCoz(Tur, Govde, Oyuncu ?? throw new InvalidOperationException("Komutun oyuncusu yok."), an, SiraNo, IstekKimligi ?? Guid.Empty)
         : GirdiKodu.OlayiCoz(Tur, Govde, an, SiraNo);
 }
 
@@ -22,20 +22,22 @@ public sealed class GirdiDeposu
 {
     private const string AnMs = "floor(extract(epoch FROM {0}) * 1000)::bigint";
 
-    public async Task<long> SonIslenenAnAsync(NpgsqlDataSource vt, CancellationToken dur, short[]? bolumler = null)
+    /// <summary>Bölüm başına son işlenen an (ms); hiç işlenmemiş bölüm sözlükte yoktur.</summary>
+    public async Task<Dictionary<short, long>> SonIslenenAnlarAsync(NpgsqlDataSource vt, CancellationToken dur, short[] bolumler)
     {
         await using var baglanti = await vt.OpenConnectionAsync(dur);
-        return await baglanti.ExecuteScalarAsync<long>(new CommandDefinition(
+        var satirlar = await baglanti.QueryAsync<(short Bolum, long An)>(new CommandDefinition(
             $"""
-            SELECT coalesce(max(m), 0) FROM (
-              SELECT {string.Format(AnMs, "etki_ani")} AS m FROM gelen_kutusu
+            SELECT bolum, max(m) FROM (
+              SELECT bolum, {string.Format(AnMs, "etki_ani")} AS m FROM gelen_kutusu
               WHERE bolum = ANY(@Bolumler) AND islendi_ani IS NOT NULL AND etki_ani IS NOT NULL
               UNION ALL
-              SELECT {string.Format(AnMs, "an")} FROM olay WHERE bolum = ANY(@Bolumler) AND islendi_ani IS NOT NULL AND hata IS NULL
-            ) x
+              SELECT bolum, {string.Format(AnMs, "an")} FROM olay WHERE bolum = ANY(@Bolumler) AND islendi_ani IS NOT NULL AND hata IS NULL
+            ) x GROUP BY bolum
             """,
-            new { Bolumler = bolumler ?? Bolumler.Hepsi },
+            new { Bolumler = bolumler },
             cancellationToken: dur));
+        return satirlar.ToDictionary(s => s.Bolum, s => s.An);
     }
 
     /// <summary>
@@ -44,10 +46,10 @@ public sealed class GirdiDeposu
     /// atlaması yok, düz <c>bolum = ANY</c> süzgeci tüm bölümleri toplayıp sıralardı).
     /// </summary>
     public const string SiradakiSql = """
-        SELECT kaynak, sira_no AS SiraNo, an_ms AS AnMs, tur, govde, oyuncu, istek_kimligi AS IstekKimligi FROM (
+        SELECT kaynak, sira_no AS SiraNo, an_ms AS AnMs, tur, govde, oyuncu, istek_kimligi AS IstekKimligi, bolum FROM (
           SELECT 'komut' AS kaynak, k.sira_no, k.kabul_ani AS an, k.kok_sira_no,
                  floor(extract(epoch FROM k.kabul_ani) * 1000)::bigint AS an_ms,
-                 k.tur, k.govde::text AS govde, k.oyuncu, k.istek_kimligi
+                 k.tur, k.govde::text AS govde, k.oyuncu, k.istek_kimligi, b.id::smallint AS bolum
           FROM unnest(@Bolumler) AS b(id) CROSS JOIN LATERAL (
             SELECT sira_no, kabul_ani, kok_sira_no, tur, govde, oyuncu, istek_kimligi FROM gelen_kutusu
             WHERE bolum = b.id AND islendi_ani IS NULL
@@ -56,7 +58,7 @@ public sealed class GirdiDeposu
           UNION ALL
           SELECT 'olay', o.sira_no, o.an, o.kok_sira_no,
                  floor(extract(epoch FROM o.an) * 1000)::bigint,
-                 o.tur, o.govde::text, NULL::uuid, NULL::uuid
+                 o.tur, o.govde::text, NULL::uuid, NULL::uuid, b.id::smallint
           FROM unnest(@Bolumler) AS b(id) CROSS JOIN LATERAL (
             SELECT sira_no, an, kok_sira_no, tur, govde FROM olay
             WHERE bolum = b.id AND islendi_ani IS NULL AND an <= @Simdi
@@ -138,10 +140,18 @@ public sealed class SonucDeposu
             var (tur, govde) = GirdiKodu.OlayiYaz(olay);
             await baglanti.ExecuteAsync(new CommandDefinition(
                 $"""
-                INSERT INTO olay (an, tur, govde, kural_surumu, neden_sira_no)
-                VALUES ({AnSql}, @Tur, @Govde::jsonb, @KuralSurumu, @Neden)
+                INSERT INTO olay (an, tur, govde, kural_surumu, neden_sira_no, bolum)
+                VALUES ({AnSql}, @Tur, @Govde::jsonb, @KuralSurumu, @Neden, @Bolum)
                 """,
-                new { AnMs = olay.An.Ms, Tur = tur, Govde = govde, KuralSurumu = kuralSurumu, Neden = girdi.SiraNo },
+                new
+                {
+                    AnMs = olay.An.Ms,
+                    Tur = tur,
+                    Govde = govde,
+                    KuralSurumu = kuralSurumu,
+                    Neden = girdi.SiraNo,
+                    Bolum = BolumKurali.OlayBolumu(olay, okunan),   // yazacağı köyün bölümü; kök sıra no nedenden devralınır (tetikleyici)
+                },
                 tx,
                 cancellationToken: dur));
         }
@@ -182,6 +192,7 @@ public sealed class SonucDeposu
                             islendiAni = simdi.Ms,
                             ilgiliOyuncular = giden.IlgiliOyuncular,
                             metinAnahtari = $"bildirim.{giden.Tur}",
+                            ayrinti = giden.Ayrinti,
                         },
                         GirdiKodu.Secenek),
                 },
@@ -206,7 +217,13 @@ public sealed class SonucDeposu
                 {
                     AnMs = etkiAni.Ms,
                     Sonuc = JsonSerializer.Serialize(
-                        new { kabul = sonuc.KomutSonucu.Kabul, gerekce = sonuc.KomutSonucu.Gerekce }, GirdiKodu.Secenek),
+                        new
+                        {
+                            kabul = sonuc.KomutSonucu.Kabul,
+                            gerekce = sonuc.KomutSonucu.Gerekce,
+                            komutDurumu = sonuc.KomutSonucu.Durum,
+                            tahminiBaslamaMs = sonuc.KomutSonucu.TahminiBaslamaMs,
+                        }, GirdiKodu.Secenek),
                     girdi.SiraNo,
                 },
                 tx,

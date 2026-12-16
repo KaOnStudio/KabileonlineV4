@@ -15,5 +15,6 @@
   "birlikler": {
     "birlik-a": { "koyBasinaBaslangic": 100, "tasima": 10 }
   },
-  "yuruyusSuresiSaniye": 3
+  "yuruyusSuresiSaniye": 3,
+  "bekleyenKomut": { "iadeYuzde": 50, "listeSiniri": 10 }
 }

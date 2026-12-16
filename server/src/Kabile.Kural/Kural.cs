@@ -11,14 +11,19 @@ public static class Kural
     {
         var oAnki = dunya.Ilerlet(girdi.An);
 
-        return girdi switch
+        var sonuc = girdi switch
         {
             YapiEkle g => Yapim.Ekle(oAnki, g, icerik),
             YapiBitti g => Yapim.Bitir(oAnki, g, icerik),
             OrduGonder g => Sefer.Gonder(oAnki, g, icerik),
             OrduVardi g => Sefer.Var(oAnki, g, icerik),
             OrduDondu g => Sefer.Don(oAnki, g),
+            BekleyeniIptal g => Bekleyen.Iptal(oAnki, g, icerik),
+            BekleyenKontrol g => Bekleyen.Kontrol(oAnki, g),
             _ => throw new InvalidOperationException($"Bilinmeyen girdi türü: {girdi.GetType().Name}"),
         };
+
+        // Her işleyiciden sonra ortak adım: değişen köylerin bekleyen komutları aynı ana göre değerlendirilir.
+        return Bekleyen.SonAdim(oAnki, girdi, sonuc, icerik);
     }
 }

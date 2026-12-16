@@ -1,0 +1,38 @@
+        durum        |  tur   |    bekleme     |  n  | yuzde 
+---------------------+--------+----------------+-----+-------
+ active              | -      | -              | 278 |  41.1
+ active              | IO     | WalSync        | 173 |  25.6
+ idle in transaction | Client | ClientRead     | 104 |  15.4
+ idle in transaction | -      | -              |  39 |   5.8
+ active              | Client | ClientRead     |  33 |   4.9
+ active              | LWLock | WALWrite       |  33 |   4.9
+ active              | Lock   | object         |   6 |   0.9
+ idle in transaction | IO     | WalSync        |   4 |   0.6
+ idle in transaction | LWLock | WALWrite       |   2 |   0.3
+ active              | IO     | WalWrite       |   2 |   0.3
+ active              | IO     | DataFileExtend |   1 |   0.1
+ idle in transaction | IO     | WalWrite       |   1 |   0.1
+ active              | IO     | WalInitWrite   |   1 |   0.1
+(13 rows)
+
+ sn  | komut_max | olay_vakti_max | gelen_toplam 
+-----+-----------+----------------+--------------
+   0 |         1 |              0 |        37433
+  10 |        47 |             56 |        38357
+  20 |         1 |              2 |        39264
+  30 |         2 |              4 |        40446
+  40 |        31 |             29 |        41490
+  50 |         7 |              6 |        42406
+  60 |         2 |              7 |        43322
+  70 |         3 |              2 |        44426
+  80 |        25 |             26 |        45350
+  90 |         2 |              2 |        46260
+ 100 |         2 |              3 |        47456
+ 110 |        39 |             71 |        48381
+ 120 |         2 |              1 |        49295
+ 130 |         2 |              3 |        50403
+ 140 |        20 |             84 |        50985
+ 150 |         0 |              1 |        50985
+ 160 |         0 |              0 |        50985
+(17 rows)
+

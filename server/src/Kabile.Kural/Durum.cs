@@ -2,7 +2,14 @@ using System.Collections.Immutable;
 
 namespace Kabile.Kural;
 
-public sealed record YapimKaydi(string Yapi, An BitisAni);
+/// <summary>Başlamış yapım. IstekKimligi başlatan komuttur (iptal ve iade için).</summary>
+public sealed record YapimKaydi(string Yapi, An BitisAni, Guid IstekKimligi = default);
+
+/// <summary>
+/// Hak sırasında bekleyen komut (docs/bekleyen-komut.md). Kuyruk türü "yapim"; ihtiyaç içerikten Ad ile okunur.
+/// TahminiBaslamaMs son değerlendirmedeki tahmindir (yoksa null); "eski tahmin" bildirimi için saklanır.
+/// </summary>
+public sealed record BekleyenKomut(string Kuyruk, Guid IstekKimligi, string Ad, long? TahminiBaslamaMs);
 
 /// <summary>Bir köyün tüm durumu. Değişmezdir: kural yeni bir köy döner, eskisine dokunmaz.</summary>
 public sealed record KoyDurumu(
@@ -14,6 +21,12 @@ public sealed record KoyDurumu(
     ImmutableList<YapimKaydi> YapimKuyrugu,
     ImmutableSortedDictionary<string, long> Birlikler)
 {
+    /// <summary>Köyün tek hak sırası: veriliş sırasıyla bekleyen komutlar (durum şeması 2).</summary>
+    public ImmutableList<BekleyenKomut> Bekleyenler { get; init; } = [];
+
+    /// <summary>Kurulu BekleyenKontrol planının numarası; plan değişince artar, eski olay etkisiz kalır.</summary>
+    public long PlanNo { get; init; }
+
     /// <summary>İçeriğin başlangıç sayılarıyla yeni köy (tohum ve testler için).</summary>
     public static KoyDurumu Yeni(Guid kimlik, Guid sahip, Icerik icerik, An an) => new(
         kimlik,

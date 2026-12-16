@@ -53,7 +53,9 @@ if (ayarlar.IsciAcik)
         var vt = sp.GetRequiredService<NpgsqlDataSource>();
         return new ZamanliOlayDongusu(
             vt,
-            new YaziciKilidi(vt, Anahtarlar.YaziciKilidi),
+            int.TryParse(builder.Configuration["Isci:DengelemeMs"], out var ms) && ms > 0
+                ? TimeSpan.FromMilliseconds(ms)
+                : BolumSahipligi.VarsayilanAralik,
             new GirdiDeposu(),
             new KoyDeposu(),
             new SonucDeposu(),

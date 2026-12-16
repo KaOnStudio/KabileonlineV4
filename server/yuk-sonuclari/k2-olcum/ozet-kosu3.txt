@@ -1,0 +1,37 @@
+        durum        |  tur   |   bekleme   |  n  | yuzde 
+---------------------+--------+-------------+-----+-------
+ active              | -      | -           | 242 |  45.3
+ active              | IO     | WalSync     | 129 |  24.2
+ idle in transaction | Client | ClientRead  |  96 |  18.0
+ idle in transaction | -      | -           |  29 |   5.4
+ active              | LWLock | WALWrite    |  23 |   4.3
+ active              | Client | ClientRead  |  10 |   1.9
+ active              | Lock   | object      |   1 |   0.2
+ active              | IO     | WalWrite    |   1 |   0.2
+ active              | IO     | WalInitSync |   1 |   0.2
+ idle in transaction | LWLock | WALWrite    |   1 |   0.2
+ idle in transaction | IO     | WalSync     |   1 |   0.2
+(11 rows)
+
+ sn  | komut_max | olay_vakti_max 
+-----+-----------+----------------
+   0 |         1 |              0
+  10 |         2 |              2
+  20 |         2 |              1
+  30 |         7 |            111
+  40 |         2 |              2
+  50 |         2 |              2
+  60 |        38 |             37
+  70 |         2 |              2
+  80 |         2 |              3
+  90 |        40 |             34
+ 100 |         2 |              3
+ 110 |         2 |              2
+ 120 |       252 |              2
+ 130 |         0 |            263
+ 140 |         0 |              0
+ 150 |         0 |              0
+ 160 |         0 |              0
+ 170 |         0 |              0
+(18 rows)
+

@@ -41,7 +41,7 @@ public sealed record Ayarlar(
     private static int VarsayilanHavuz(string rol) => rol switch
     {
         "api" => 30,
-        "isci" => 15,
+        "isci" => 5,
         "gecit" => 5,
         _ => 30,
     };
@@ -50,8 +50,14 @@ public sealed record Ayarlar(
 /// <summary>Danışma kilidi anahtarları ve bildirim kanalları: bir yerde tanımlı, iki yerde kullanılır.</summary>
 public static class Anahtarlar
 {
-    public const long YaziciKilidi = 7_002_001;
     public const long AktariciKilidi = 7_002_002;
+
+    /// <summary>
+    /// Bölüm sahipliği (K4) iki tamsayılı danışma kilidi biçimini kullanır; tek bigint anahtarlarla çakışmaz.
+    /// İşçi kilidi (önek, 0) paylaşımlıdır, canlı işçi sayısı buradan sayılır; bölüm kilidi (önek, bölüm) özeldir.
+    /// </summary>
+    public const int IsciOnek = 7_003;
+    public const int BolumOnek = 7_004;
     public const string GirdiKanali = "girdi";
     public const string GidenKanali = "giden";
     public const string SonucKanali = "sonuc";

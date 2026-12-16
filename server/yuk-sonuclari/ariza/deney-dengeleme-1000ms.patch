@@ -1,0 +1,9 @@
+Geçici deney değişikliği (KAON-0034 arıza, 2026-12-16). Uygulandı, koşudan sonra geri alındı; depoda kalıcı değil.
+--- a/server/docker-compose.yml
++++ b/server/docker-compose.yml
+@@ isci:
+     environment:
+       <<: *sunucu-ortam
+       Rol: isci
++      Isci__DengelemeMs: "1000"   # DENEY-ARIZA geçici, geri alınacak
+     depends_on: *rol-bagimliliklari

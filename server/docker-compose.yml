@@ -20,6 +20,9 @@ x-sunucu: &sunucu
   build:
     context: .
   environment: *sunucu-ortam
+  # Sonlandırma sinyalinde işçi yeni girdi almaz, açık adımı bitirir (en çok 25 sn) ve kilit bağlantısını kapatır.
+  # Geçidin WebSocket keep-alive süresi (30 sn) buradan bağımsızdır, değişmez.
+  stop_grace_period: 45s
   depends_on:
     postgres:
       condition: service_healthy
@@ -36,7 +39,7 @@ x-sunucu: &sunucu
 services:
   postgres:
     image: postgres:17-alpine
-    # Bağlantı bütçesi (inceleme E1): havuz tavanları api 30 + isci 15 + gecit 5 + taşıma ~5 (+ test 30) = 85, artı 3 ayrılmış.
+    # Bağlantı bütçesi (K9): havuz tavanları api 30 + gecit 5 + işçi başına 5 (4 işçide 20) = 55; taşıma ~5 ve test 30 eklense 90, 3 ayrılmış bağlantı artar.
     command: ["postgres", "-c", "max_connections=100"]
     environment:
       POSTGRES_USER: ${KABILE_PG_KULLANICI:?server/.env yok; .env.example dosyasını kopyalayın}
@@ -87,6 +90,8 @@ services:
     ports:
       - "127.0.0.1:${KABILE_API_PORT:-18080}:8080"
 
+  # İşçi kopya sayısı parametreyle artırılır: `docker compose -f server/docker-compose.yml up -d --scale isci=N`.
+  # Sabit ad ve ana makine portu yoktur; kopyalar bölümleri BolumSahipligi ile paylaşır (kota ceil(256/canlı), 5 sn'de dengelenir).
   isci:
     <<: *sunucu
     environment:

@@ -127,6 +127,10 @@ export function Akis() {
   const kural = y.kural;
   const gun = gunlukHiz(k, kural);
   const hedef = sonrakiHedef(k, kural);
+  // Oyun saati: köyün adımı (oyun saniyesi) ve kuralın gün uzunluğu (G) sunucudan gelir; yalnız gösterim için bölünür.
+  const gunNo = Math.floor(k.adim / kural.G) + 1;
+  const gunOrani = (k.adim % kural.G) / kural.G;
+  const saat = Math.floor(gunOrani * 24);
 
   const kayitPlan = (plan: AkisPlan) => { if (!mesgul) { const kimlik = crypto.randomUUID(); gonder(() => akisPlanKaydet(plan, kimlik)); } };
   const eylem: Eylem = {
@@ -179,6 +183,12 @@ export function Akis() {
         </div>
       </section>
 
+      <div className="zaman" role="group" aria-label={t("sahne.zaman_ad")} data-gece={String(saat < 6 || saat >= 20)}>
+        <span className="zaman-simge" aria-hidden="true">{saat < 6 || saat >= 20 ? "☾" : "☀"}</span>
+        <span>{t("sahne.zaman_gun", { gun: gunNo, saat: String(saat).padStart(2, "0") })}</span>
+        <span className="zaman-cubuk" aria-hidden="true" style={{ ["--oran" as string]: gunOrani }} />
+      </div>
+
       {y.deneme && (
         <div role="group" aria-label={t("sahne.deneme")} className="hiz-satir">
           {kural.hizlar.map((h) => (
@@ -203,6 +213,7 @@ export function Akis() {
       </div>
 
       <KoySahne k={k} kaynaklar={kaynaklar} kural={kural} hiz={y.hiz} mesgul={mesgul} secili={secili} sec={setSecili} eylem={eylem} />
+      <p className="sanat-baglanti"><a href="gorsel/ornek/karsilastirma.html">{t("sahne.karsilastirma")}</a></p>
     </main>
   );
 }

@@ -1,0 +1,38 @@
+/* İzometrik köy (KAON-0035): zemin karoları, derinlik sırası, yapım ve doluluk göstergeleri. koy.css'ten sonra yüklenir. */
+.sahne-zemin { position: absolute; inset: 0; z-index: 0; }
+.karo { position: absolute; display: block; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--gor-yesil, #8fb36a); }
+.karo:nth-child(even) { background: var(--gor-yesil-koyu, #84a860); }
+.karo img { width: 100%; height: 100%; display: block; }
+.yuva-dugme .bina-yer img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.yuva-dugme.yapimda .bina-yer { opacity: .55; filter: saturate(.7); }
+.yuva-dugme.bos .bina-yer { opacity: .35; }
+.yuva-dugme.bos::before {
+  content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 22%;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: rgba(255, 255, 255, .45);
+}
+.yapim-cubuk, .zaman-cubuk, .doluluk-rozet .doluluk {
+  display: block; height: .5rem; border: 1.5px solid var(--gor-cizgi, #2a2118); border-radius: .3rem; background: #fffdf8; overflow: hidden; position: relative;
+}
+.yapim-cubuk::after, .zaman-cubuk::after, .doluluk-rozet .doluluk::after {
+  content: ""; position: absolute; inset: 0; width: calc(var(--oran, 0) * 100%); background: var(--vurgu, #b5651d); transition: width .9s linear;
+}
+.yapim-cubuk { position: absolute; left: 15%; right: 15%; bottom: 14%; z-index: 2; }
+.doluluk-rozet { position: absolute; left: 50%; top: 2%; transform: translateX(-50%); display: flex; align-items: center; gap: .2rem; width: 70%; pointer-events: none; z-index: 2; }
+.doluluk-rozet .doluluk { flex: 1; height: .6rem; }
+.doluluk-rozet[data-dolu="true"] .doluluk::after { background: #2f6b2f; }
+.doluluk-rozet .kaynak-simge { width: 1rem; height: 1rem; flex: none; }
+.isci-yer img { width: 18px; height: auto; display: block; }
+.halk-onizleme.render { height: 8rem; }
+.halk-onizleme.render .ev { width: 7rem; }
+.halk-onizleme.render img { width: 100%; height: auto; display: block; }
+.zaman { display: flex; align-items: center; gap: .5rem; margin: .5rem 0; font-weight: 700; }
+.zaman[data-gece="true"] .zaman-simge { color: #3b4a8a; }
+.zaman-cubuk { flex: 1; min-width: 4rem; }
+.sanat-baglanti { margin: .75rem 0 0; }
+.sanat-baglanti a { display: inline-block; min-height: 44px; line-height: 44px; }
+@keyframes ziplama { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-8%) scale(1.04, .97); } 65% { transform: translateY(0) scale(.98, 1.02); } }
+.yuva-dugme.ziplama .bina-yer { animation: ziplama .7s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .yuva-dugme.ziplama .bina-yer { animation: none; }
+  .yapim-cubuk::after, .zaman-cubuk::after, .doluluk-rozet .doluluk::after { transition: none; }
+}

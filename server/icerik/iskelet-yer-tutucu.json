@@ -1,0 +1,19 @@
+{
+  "_not": "ISKELET ICIN YER TUTUCU ICERIK VERISI, KURAL DEGIL. Gercek degerler game-design-systems'tan gelir.",
+  "icerikSurumu": "iskelet-0",
+  "kaynaklar": {
+    "kaynak-a": { "baslangic": 1000, "oranSaatte": 3600, "tavan": 10000 }
+  },
+  "yapilar": {
+    "yapi-a": {
+      "sureSaniye": 5,
+      "bedel": { "kaynak-a": 100 },
+      "seviyeBasinaOranArtisi": { "kaynak-a": 3600 }
+    }
+  },
+  "yapimKuyruguKapasitesi": 1,
+  "birlikler": {
+    "birlik-a": { "koyBasinaBaslangic": 100, "tasima": 10 }
+  },
+  "yuruyusSuresiSaniye": 3
+}

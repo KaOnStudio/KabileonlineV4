@@ -2,6 +2,13 @@
 
 Direktif: KAON-0016. **Durum: öneri.** Patron onaylamadan bağlayıcı değildir.
 
+## Onaylı karar: sunucu dili (KAON-0024, Patron, 2026-12-16)
+
+- **Sunucu .NET (C#)**, LTS sürümü üzerinde: [ADR-0001](adr/ADR-0001-sunucu-dili.md). Veri erişimi önerisi: [ADR-0011](adr/ADR-0011-veri-erisimi.md) (Npgsql + Dapper; aşağıdaki tablodaki "EF Core" satırının yerine geçer).
+- **İstemci TypeScript ve React**, değişmedi.
+- Sunucunun yapısı (tek yazıcı, PostgreSQL, RabbitMQ'nun dar rolü, Redis'in ilk sürümde olmaması, WebSocket bildirimi) [sunucu-mimarisi.md](sunucu-mimarisi.md) ve ADR'lerdedir; bu belgedeki "Tavsiye", "Seçenekler" ve "Bilerek eklemediklerimiz" kısımları tarihçe olarak kalır. "Canlı oyunu değiştirmek" bölümü aynen geçerlidir.
+- Uygulama tarifi: [iskelet-tarifi.md](iskelet-tarifi.md).
+
 ## Özet
 
 - **Tavsiye:** uçtan uca TypeScript. Tek sunucu uygulaması (Node.js, Fastify), tek PostgreSQL, React istemci.

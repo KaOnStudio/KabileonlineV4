@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kabile.Kural\Kabile.Kural.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.66" />
+    <PackageReference Include="Npgsql" Version="10.0.0" />
+    <PackageReference Include="RabbitMQ.Client" Version="7.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Taşıma SQL dosyaları derlemeye gömülür; "tasima/" öneki Tasiyici'nin okuduğu addır. -->
+    <EmbeddedResource Include="Veri\Tasimalar\*.sql" LogicalName="tasima/%(Filename)%(Extension)" />
+    <Content Include="..\..\icerik\iskelet-yer-tutucu.json" Link="icerik\iskelet-yer-tutucu.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+</Project>

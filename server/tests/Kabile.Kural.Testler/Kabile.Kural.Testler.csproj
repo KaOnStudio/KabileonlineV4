@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kabile.Kural\Kabile.Kural.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- KuralSafligiTesti çekirdek kaynağını okur -->
+    <None Include="..\..\src\Kabile.Kural\**\*.cs" Exclude="..\..\src\Kabile.Kural\obj\**;..\..\src\Kabile.Kural\bin\**" Link="kaynak\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\icerik\iskelet-yer-tutucu.json" Link="icerik\iskelet-yer-tutucu.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+</Project>

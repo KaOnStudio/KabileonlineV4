@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kabile.Kural/Kabile.Kural.csproj" />
+    <Project Path="src/Kabile.Sunucu/Kabile.Sunucu.csproj" />
+    <Project Path="src/Kabile.Yuk/Kabile.Yuk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kabile.Kural.Testler/Kabile.Kural.Testler.csproj" />
+    <Project Path="tests/Kabile.Sunucu.Testler/Kabile.Sunucu.Testler.csproj" />
+  </Folder>
+</Solution>

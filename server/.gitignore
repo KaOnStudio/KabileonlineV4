@@ -1,0 +1,4 @@
+bin/
+obj/
+.env
+yuk-sonuclari/*.tmp

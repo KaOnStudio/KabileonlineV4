@@ -1,0 +1,107 @@
+# Yalnızca yerel geliştirme ve test içindir; yalnızca 127.0.0.1'e bağlanır.
+# Kullanıcı ve parola server/.env dosyasından ya da ortamdan gelir (örnek: server/.env.example); dosyada parola yoktur.
+name: kabile
+
+x-sunucu-ortam: &sunucu-ortam
+  ConnectionStrings__Vt: "Host=postgres;Port=5432;Database=kabile;Username=${KABILE_PG_KULLANICI:?server/.env yok; .env.example dosyasını kopyalayın};Password=${KABILE_PG_PAROLA:?server/.env yok; .env.example dosyasını kopyalayın}"
+  Rabbit__Uri: "amqp://${KABILE_RABBIT_KULLANICI:?server/.env yok; .env.example dosyasını kopyalayın}:${KABILE_RABBIT_PAROLA:?server/.env yok; .env.example dosyasını kopyalayın}@rabbitmq:5672"
+  Icerik__Dosya: icerik/iskelet-yer-tutucu.json
+
+# Roller şemanın taşınmış olmasını bekler (taşıma ayrı, bir kez çalışan kapsayıcıdır).
+x-rol-bagimliliklari: &rol-bagimliliklari
+  postgres:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
+  tasima:
+    condition: service_completed_successfully
+
+x-sunucu: &sunucu
+  build:
+    context: .
+  environment: *sunucu-ortam
+  depends_on:
+    postgres:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_healthy
+  healthcheck:
+    # İmajda curl yok; sunucunun kendi "saglik" alt komutu 8080/saglik adresine bakar.
+    test: ["CMD", "dotnet", "Kabile.Sunucu.dll", "saglik", "http://127.0.0.1:8080/saglik"]
+    interval: 5s
+    timeout: 5s
+    retries: 12
+    start_period: 5s
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    # Bağlantı bütçesi (inceleme E1): havuz tavanları api 30 + isci 15 + gecit 5 + taşıma ~5 (+ test 30) = 85, artı 3 ayrılmış.
+    command: ["postgres", "-c", "max_connections=100"]
+    environment:
+      POSTGRES_USER: ${KABILE_PG_KULLANICI:?server/.env yok; .env.example dosyasını kopyalayın}
+      POSTGRES_PASSWORD: ${KABILE_PG_PAROLA:?server/.env yok; .env.example dosyasını kopyalayın}
+      POSTGRES_DB: kabile
+    ports:
+      # Tarifteki 5432, bu makinede Windows'un ayırdığı port aralığına düştü ("forbidden by its access permissions"),
+      # bu yüzden yerel sunucu portu 15432'dir (testler ve yük aracı bu portu kullanır).
+      - "127.0.0.1:${KABILE_PG_PORT:-15432}:5432"
+    volumes:
+      - pgveri:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kabile -d kabile"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4.1-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${KABILE_RABBIT_KULLANICI:?server/.env yok; .env.example dosyasını kopyalayın}
+      RABBITMQ_DEFAULT_PASS: ${KABILE_RABBIT_PAROLA:?server/.env yok; .env.example dosyasını kopyalayın}
+    ports:
+      # 5672 de bu makinede Windows'un ayırdığı port aralığına düştü (5432 ile aynı durum); ana makine portları 25672 ve 25673.
+      # testler aynı portu kullanır.
+      - "127.0.0.1:${KABILE_RABBIT_PORT:-25672}:5672"
+      - "127.0.0.1:${KABILE_RABBIT_YONETIM_PORT:-25673}:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Aşağıdaki dört servis aynı imajdır; yalnızca komut ve Rol değişir. Ortak ayarlar x-sunucu çapasındadır.
+  tasima:
+    <<: *sunucu
+    command: ["tasi"]
+    restart: "no"
+    healthcheck:
+      disable: true
+
+  api:
+    <<: *sunucu
+    environment:
+      <<: *sunucu-ortam
+      Rol: api
+    depends_on: *rol-bagimliliklari
+    ports:
+      - "127.0.0.1:${KABILE_API_PORT:-18080}:8080"
+
+  isci:
+    <<: *sunucu
+    environment:
+      <<: *sunucu-ortam
+      Rol: isci
+    depends_on: *rol-bagimliliklari
+
+  gecit:
+    <<: *sunucu
+    environment:
+      <<: *sunucu-ortam
+      Rol: gecit
+    depends_on: *rol-bagimliliklari
+    ports:
+      - "127.0.0.1:${KABILE_GECIT_PORT:-18081}:8080"
+
+volumes:
+  pgveri:

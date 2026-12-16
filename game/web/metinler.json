@@ -232,6 +232,8 @@
     "yuva_sirada": "sırada, bekliyor",
     "yuva_duruyor": "duruyor: {kaynak} deposu dolu",
     "rozet_sn": "{sn} sn",
+    "etiket_duruyor": "duruyor",
+    "kurulabilir_satir": "Kurulabilir:",
     "rozet_kurulabilir": "kurulabilir",
     "rozet_dolu": "dolu",
     "zaman_gun": "Gün {gun}, saat {saat}:00",
@@ -300,6 +302,13 @@
     "yeniden_dene": "Yeniden dene",
     "ag_yok": "Bağlantı yok. Yazdığın hamle duruyor; bağlantı gelince yeniden dene. Köy sayıları son bilinen hızla akmaya devam ediyor.",
     "gonderiliyor": "gönderiliyor"
+  },
+  "giris": {
+    "ad_bos": "Bir kullanıcı adı yaz.",
+    "parola_bos": "Bir parola yaz.",
+    "parola_kisa": "Parola en az 6 karakter olmalı.",
+    "sunucu_hata": "Giriş şu an yapılamadı. Yazdıkların duruyor, yeniden dene.",
+    "ad_alinmis": "Bu ad alınmış, başka bir ad dene."
   },
   "erisim": {
     "is_azalt": "{is}, {kisi} kişi, bir azalt",

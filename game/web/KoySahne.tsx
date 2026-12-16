@@ -8,7 +8,7 @@ import { evGorunum, gunlukHiz, yapiBedeli, yapimKalan, yuvaSeviye, yuvaYapimda, 
 import { adi, t } from "./metin.ts";
 import "./izometrik.css";
 import { binaRender, isciRender } from "./render.ts";
-import { yerlesim } from "./yerlesim.ts";
+import { binaSiniri, yerlesim } from "./yerlesim.ts";
 
 const SAYAC_MS = 750;
 const URETEN: Partial<Record<Yuva, Kaynak>> = { orman: "odun", ocak: "demir", agil: "deri", tarla: "yiyecek" };
@@ -73,16 +73,17 @@ export function KoySahne(p: Props) {
   // Sahne genişliği ölçülür; yerleşim piksel cinsinden saf işlevden gelir (yerlesim.ts). Zoom ve yön değişimi de ResizeObserver'dan geçer.
   const sahneEl = useRef<HTMLDivElement>(null);
   const [sahneGen, setSahneGen] = useState(360);
+  const [dpr, setDpr] = useState(1);
   useLayoutEffect(() => {
     const e = sahneEl.current;
     if (!e) return;
-    const ol = () => setSahneGen(Math.floor(e.clientWidth) || 360);
+    const ol = () => { setSahneGen(Math.floor(e.clientWidth) || 360); setDpr(window.devicePixelRatio || 1); };
     ol();
     const ro = new ResizeObserver(ol);
     ro.observe(e);
     return () => ro.disconnect();
   }, []);
-  const yer = yerlesim(sahneGen, YUVALAR.length);
+  const yer = yerlesim(sahneGen, YUVALAR.length, binaSiniri(dpr));
 
   // Sahnede yalnız kurulmuş ya da yapımda olan bina durur; kalanlar "Kurulabilir" satırındadır.
   const kurulu = (y: Yuva) => yuvaSeviye(k, y) > 0 || yuvaYapimda(k, y);

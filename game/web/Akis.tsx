@@ -17,7 +17,8 @@ import simgeHam from "./gorsel/simge/simge-kaynak.svg?raw";
 const DAKIKA_MS = 60_000;
 const DUYURU_MS = 6000;
 
-export function Akis() {
+// ornekKoy: prototip deneme kipi (`?ekran=koy`); köy yoksa örnek köy (Düğümlü) kurulur, halk seçimi atlanır.
+export function Akis({ ornekKoy = false }: { ornekKoy?: boolean } = {}) {
   const [y, setY] = useState<AkisYaniti | null>(null);
   const [simdi, setSimdi] = useState(() => Date.now());
   const [hata, setHata] = useState<Hata | null>(null);
@@ -38,8 +39,11 @@ export function Akis() {
   const yenile = useCallback(async () => {
     if (okuyor.current) return;
     okuyor.current = true;
-    try { uygula(await akisGetir()); } catch (e) { setHata(hataCoz(e)); } finally { okuyor.current = false; }
-  }, [uygula]);
+    try {
+      const yn = await akisGetir();
+      uygula(ornekKoy && yn.deneme && !yn.kurulu ? await akisIrkSec("dugumlu") : yn);
+    } catch (e) { setHata(hataCoz(e)); } finally { okuyor.current = false; }
+  }, [uygula, ornekKoy]);
 
   useEffect(() => {
     void yenile();

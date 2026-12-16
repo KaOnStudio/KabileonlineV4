@@ -5,17 +5,22 @@ export const SUTUN = 3;
 export const KENAR = 8;
 export const BOSLUK = 8; // en az 4 px (kural 1)
 export const BINA_ENAZ = 64; // kural 2
-export const BINA_ENCOK = 112; // @1x doğal genişliği 128 px; bunun üstü büyütme olur (kural 3)
+export const BINA_ENCOK = 112; // @1x doğal genişliği 128 px, @2x 256 px (testte dosya başlığından doğrulanır)
+export const BINA_DOGAL_ENCOK = 256; // en geniş dosya; gösterim genişliği x ekran oranı bunu aşarsa görüntü büyütülür (kural 3)
 export const HUCRE_ENCOK = 160;
+
+// Kural 3: genişlik x ekran oranı, en büyük dosyanın doğal genişliğini aşmasın. Alt sınır 64 px (kural 2) önceliklidir.
+export const binaSiniri = (dpr: number): number =>
+  Math.max(BINA_ENAZ, Math.min(BINA_ENCOK, Math.floor(BINA_DOGAL_ENCOK / Math.max(1, dpr))));
 export const BINA_EN_BOY = 1.25; // 128x160 render kutusu
 export const ETIKET_YUK = 44; // iki satır + ilerleme çubuğu
 
 export type Kutu = { x: number; y: number; gen: number; yuk: number };
 export type Yerlesim = { gen: number; yuk: number; bina: number; govde: Kutu[]; etiket: Kutu[]; kap: Kutu[] };
 
-export function yerlesim(sahneGen: number, slot = 9): Yerlesim {
+export function yerlesim(sahneGen: number, slot = 9, binaEncok = BINA_ENCOK): Yerlesim {
   const hesap = Math.floor((sahneGen - 2 * KENAR - (SUTUN - 1) * BOSLUK) / SUTUN);
-  const bina = Math.min(BINA_ENCOK, Math.max(BINA_ENAZ, hesap));
+  const bina = Math.min(binaEncok, Math.max(BINA_ENAZ, hesap));
   const hucre = Math.min(HUCRE_ENCOK, Math.max(bina, hesap));
   const govdeYuk = Math.round(bina * BINA_EN_BOY);
   const kapYuk = govdeYuk + ETIKET_YUK;

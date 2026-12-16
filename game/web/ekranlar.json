@@ -1,0 +1,10 @@
+{
+  "not": "Ekran görüntüsü betiği bu listeyi okur. Adresler sunucu kökünden gider (npm --prefix game run dev, --deneme kipi). Giriş durumları yan etkisizdir; /?ekran=koy örnek köyü yalnız sunucu --deneme kipindeyse kurar.",
+  "ekranlar": [
+    { "ad": "giris-kayit", "adres": "/?ekran=giris", "aciklama": "Giriş ekranı, kayıt kipi, boş form" },
+    { "ad": "giris-alan-hatasi", "adres": "/?ekran=giris&durum=hata", "aciklama": "Alan hatası: ad alınmış, ad alanı dolu, odak ad alanında" },
+    { "ad": "giris-yukleniyor", "adres": "/?ekran=giris&durum=yukleniyor", "aciklama": "Düğme 'Giriliyor…', form kilitli" },
+    { "ad": "giris-sunucu-hatasi", "adres": "/?ekran=giris&durum=sunucu-hata", "aciklama": "Formun üstünde uyarı kutusu ve Yeniden dene" },
+    { "ad": "koy", "adres": "/?ekran=koy", "aciklama": "Köy ekranı, örnek köy (halk seçimi atlanır)" }
+  ]
+}

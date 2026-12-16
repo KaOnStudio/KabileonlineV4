@@ -1,0 +1,62 @@
+/* Arayüz belirteçleri (KAON-0036). Renkler docs/stil-rehberi.md "Palet ilkesi"nden; bileşenlerde sabit değer yok.
+   Halk renkleri (ana/açık/çatı/vurgu) buraya alınmadı: rehber arayüzde yalnız vurgu olarak izin verir, değerleri gorsel-dil.md'dedir. */
+:root {
+  /* Renk: ortak */
+  --ui-cizgi: #2a2118;
+  --ui-kagit: #fffdf8;
+  --ui-metal: #5b4b3a;
+  --ui-kagit-rgb: 255 253 248;
+  /* Türetilmiş (kâğıt üstünde karşıtlık: ana düğme 6:1, hata 9:1, odak 3:1 üstü) */
+  --ui-eylem: #9a4a12;
+  --ui-eylem-ustu: var(--ui-kagit);
+  --ui-eylem-bekle: var(--ui-metal);
+  --ui-alan-zemin: var(--ui-kagit);
+  --ui-alan-kilitli: #efe8da;
+  --ui-hata: #8f1d1d;
+  --ui-odak: #1d4f91;
+
+  /* Yazı: yalnız sistem yazı tipi yığını */
+  --ui-yazi: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ui-yazi-xs: 0.875rem;
+  --ui-yazi-s: 1rem;
+  --ui-yazi-m: 1.125rem;
+  --ui-yazi-l: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  --ui-satir: 1.4;
+  --ui-satir-baslik: 1.1;
+  --ui-agirlik: 400;
+  --ui-agirlik-kalin: 700;
+
+  /* Boşluk */
+  --ui-bosluk-1: 4px;
+  --ui-bosluk-2: 8px;
+  --ui-bosluk-3: 12px;
+  --ui-bosluk-4: 16px;
+  --ui-bosluk-5: 24px;
+  --ui-bosluk-6: 32px;
+  --ui-bosluk-7: 48px;
+
+  /* Boyut */
+  --ui-dokunma: 44px;
+  --ui-dokunma-ana: 48px;
+  --ui-okuma-genislik: 440px;
+
+  /* Köşe ve çizgi */
+  --ui-kose: 8px;
+  --ui-cizgi-kalin: 2px;
+  --ui-odak-kalin: 3px;
+
+  /* Gölge */
+  --ui-golge-yazi: 0 1px 2px rgb(var(--ui-kagit-rgb) / 0.9), 0 0 8px rgb(var(--ui-kagit-rgb) / 0.8);
+  --ui-golge-dugme: 0 2px 0 var(--ui-cizgi);
+
+  /* Hareket */
+  --ui-sure-hizli: 120ms;
+  --ui-sure: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-sure-hizli: 0ms;
+    --ui-sure: 0ms;
+  }
+}

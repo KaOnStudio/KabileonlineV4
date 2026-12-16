@@ -1835,6 +1835,70 @@
   "tarih": "2026-12-16",
   "tohum": 7
  },
+ "giris-dar": {
+  "betik": "game/art/blender/kaon_giris.py",
+  "binalar": [
+   "demirhane-s2",
+   "depo-s2",
+   "ev-s2",
+   "ambar-s3",
+   "sarachane-s2"
+  ],
+  "blender": "5.3.1",
+  "boyut": [
+   780,
+   1100
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": 54460,
+  "ek_alanlar": [
+   "tarla-s3",
+   "agil-s2",
+   "ocak-s2",
+   "orman-s2"
+  ],
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "halk": "duglumu",
+  "isci_sayisi": 7,
+  "motor": "CYCLES",
+  "ornek": 96,
+  "render_suresi_sn": 9.7,
+  "sakin_alan": "üst %40",
+  "tohum": 7,
+  "webp_kalite": 84
+ },
+ "giris-genis": {
+  "betik": "game/art/blender/kaon_giris.py",
+  "binalar": [
+   "demirhane-s2",
+   "depo-s2",
+   "ev-s2",
+   "ambar-s3",
+   "sarachane-s2"
+  ],
+  "blender": "5.3.1",
+  "boyut": [
+   2732,
+   1536
+  ],
+  "cihaz": "CPU",
+  "dosya_bayt": 271404,
+  "ek_alanlar": [
+   "tarla-s3",
+   "agil-s2",
+   "ocak-s2",
+   "orman-s2"
+  ],
+  "gurultu_giderici": "OPENIMAGEDENOISE",
+  "halk": "duglumu",
+  "isci_sayisi": 7,
+  "motor": "CYCLES",
+  "ornek": 96,
+  "render_suresi_sn": 45.2,
+  "sakin_alan": "sol yarı",
+  "tohum": 7,
+  "webp_kalite": 84
+ },
  "isci-duglumu": {
   "betik": "game/art/blender/kaon_render.py",
   "blender": "5.3.1",

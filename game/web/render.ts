@@ -23,16 +23,22 @@ export function boyut1x(m?: RenderGirdi): [number, number] {
 export const halkDosya = (irk: Irk): string => (irk === "dugumlu" ? "duglumu" : "yamali");
 
 // gen/yuk: görüntü kutusu, ızgara birimi cinsinden.
-export type RenderKaynak = { src: string; srcSet: string; tabanX: number; tabanY: number; gen: number; yuk: number };
+// srcSetW: genişlik tanımlı küme (64w = "-64", 1x genişliği = "@1x", iki katı = "@2x"); tarayıcı gösterim genişliği x ekran oranına en yakın
+// ve onu karşılayan dosyayı seçer, doğal genişliğin üstüne büyütmez. Varlığı olmayan dosya kümeye girmez.
+export type RenderKaynak = { src: string; srcSet: string; srcSetW: string; tabanX: number; tabanY: number; gen: number; yuk: number };
+
+const url64 = import.meta.glob("./gorsel/render/*-64.webp", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 
 export function renderBul(ad: string, anahtar = ad): RenderKaynak | null {
   const x1 = url[`./gorsel/render/${ad}@1x.webp`];
   if (!x1) return null;
   const x2 = url[`./gorsel/render/${ad}@2x.webp`];
+  const x64 = url64[`./gorsel/render/${ad}-64.webp`];
   const m = manifest[anahtar];
   const [g, y] = boyut1x(m);
   const [px, py] = m?.taban_px ?? [g / 2, y];
-  return { src: x1, srcSet: x2 ? `${x1} 1x, ${x2} 2x` : x1, tabanX: px / g, tabanY: py / y, gen: g / BIRIM_PX, yuk: y / BIRIM_PX };
+  const kume = [x64 && `${x64} ${g / 2}w`, `${x1} ${g}w`, x2 && `${x2} ${g * 2}w`].filter(Boolean).join(", ");
+  return { src: x1, srcSet: x2 ? `${x1} 1x, ${x2} 2x` : x1, srcSetW: kume, tabanX: px / g, tabanY: py / y, gen: g / BIRIM_PX, yuk: y / BIRIM_PX };
 }
 
 export const binaRender = (bina: string, irk: Irk, seviye: number): RenderKaynak | null =>

@@ -1,0 +1,297 @@
+/* Giriş ekranı (KAON-0036). Yalnız belirteç kullanır; sınıflar .giris ile başlar (köy CSS'iyle çakışmaz).
+   Okunurluk: görselin üstüne kutu yok; sol/üst yumuşak gradyan + yazı gölgesi, yazı rengi kâğıt üstünde ~14:1. */
+.giris {
+  --giris-gorsel-yukseklik: min(141vw, 56vh); /* dar: 780x1100 görselin oranı, ekranın en çok %56'sı */
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-kagit);
+  color: var(--ui-cizgi);
+  font-family: var(--ui-yazi);
+  font-size: var(--ui-yazi-s);
+  line-height: var(--ui-satir);
+  overflow-x: clip;
+}
+.giris *,
+.giris *::before,
+.giris *::after {
+  box-sizing: border-box;
+}
+
+/* ---- Görsel ---- */
+.giris__resim {
+  display: block;
+  position: relative;
+  height: var(--giris-gorsel-yukseklik);
+  overflow: hidden;
+  flex: none;
+}
+.giris__resim img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+/* Dar: üst yumuşak gradyan, yalnız başlık bloğunun arkasında (görselin %31 çizgisi ve biraz altı). */
+.giris__resim::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 45%;
+  background: linear-gradient(to bottom, rgb(var(--ui-kagit-rgb) / 0.94) 0, rgb(var(--ui-kagit-rgb) / 0.9) 55%, rgb(var(--ui-kagit-rgb) / 0) 100%);
+  pointer-events: none;
+}
+
+/* ---- Başlık bloğu ---- */
+.giris__baslik {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--giris-gorsel-yukseklik) * 0.31); /* tamamı görselin %31 çizgisinin üstünde */
+  padding: var(--ui-bosluk-4) var(--ui-bosluk-4) 0;
+  z-index: 2;
+  text-shadow: var(--ui-golge-yazi);
+}
+.giris__baslik h1 {
+  margin: 0;
+  font-size: var(--ui-yazi-l);
+  line-height: var(--ui-satir-baslik);
+  font-weight: var(--ui-agirlik-kalin);
+  overflow-wrap: anywhere;
+}
+.giris__motto {
+  margin: var(--ui-bosluk-2) 0 0;
+  font-size: var(--ui-yazi-s);
+  font-weight: var(--ui-agirlik-kalin);
+  line-height: var(--ui-satir);
+  overflow-wrap: break-word;
+}
+
+/* ---- Form ---- */
+.giris__form {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-bosluk-4);
+  width: 100%;
+  padding: var(--ui-bosluk-4);
+  background: var(--ui-kagit);
+}
+.giris__alan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-bosluk-1);
+}
+.giris__alan > label:not(.giris__goster) {
+  font-weight: var(--ui-agirlik-kalin);
+}
+.giris__alan input[type="text"],
+.giris__alan input[type="password"] {
+  width: 100%;
+  min-height: var(--ui-dokunma-ana);
+  padding: var(--ui-bosluk-2) var(--ui-bosluk-3);
+  font: inherit;
+  font-size: var(--ui-yazi-m); /* 16 px altına inmez: mobilde otomatik yakınlaşma olmaz */
+  color: var(--ui-cizgi);
+  background: var(--ui-alan-zemin);
+  border: var(--ui-cizgi-kalin) solid var(--ui-metal);
+  border-radius: var(--ui-kose);
+}
+.giris__alan input[aria-invalid="true"] {
+  border-width: var(--ui-odak-kalin);
+  border-color: var(--ui-hata);
+}
+.giris__alan input[readonly] {
+  background: var(--ui-alan-kilitli);
+}
+.giris__hata {
+  margin: 0;
+  font-size: var(--ui-yazi-xs);
+  font-weight: var(--ui-agirlik-kalin);
+  color: var(--ui-hata);
+}
+.giris__goster {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-bosluk-2);
+  min-height: var(--ui-dokunma);
+  font-size: var(--ui-yazi-xs);
+  cursor: pointer;
+}
+.giris__goster input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--ui-eylem);
+}
+
+/* ---- Düğmeler ---- */
+.giris__ana,
+.giris__ikincil,
+.giris__baglanti {
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--ui-sure-hizli), transform var(--ui-sure-hizli);
+}
+.giris__ana {
+  width: 100%;
+  min-height: var(--ui-dokunma-ana);
+  padding: var(--ui-bosluk-2) var(--ui-bosluk-5);
+  font-size: var(--ui-yazi-m);
+  font-weight: var(--ui-agirlik-kalin);
+  color: var(--ui-eylem-ustu);
+  background: var(--ui-eylem);
+  border: var(--ui-cizgi-kalin) solid var(--ui-cizgi);
+  border-radius: var(--ui-kose);
+  box-shadow: var(--ui-golge-dugme);
+}
+.giris__ana:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.giris__ana[aria-disabled="true"] {
+  background: var(--ui-eylem-bekle);
+  cursor: progress;
+  box-shadow: none;
+  transform: none;
+}
+.giris__ikincil {
+  min-height: var(--ui-dokunma);
+  min-width: var(--ui-dokunma);
+  padding: var(--ui-bosluk-2) var(--ui-bosluk-4);
+  font-weight: var(--ui-agirlik-kalin);
+  color: var(--ui-cizgi);
+  background: var(--ui-kagit);
+  border: var(--ui-cizgi-kalin) solid var(--ui-cizgi);
+  border-radius: var(--ui-kose);
+}
+.giris__alt {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--ui-bosluk-2);
+}
+.giris__baglanti {
+  min-height: var(--ui-dokunma);
+  min-width: var(--ui-dokunma);
+  padding: 0 var(--ui-bosluk-1);
+  color: var(--ui-eylem);
+  background: none;
+  border: 0;
+  font-weight: var(--ui-agirlik-kalin);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.giris__baglanti[aria-disabled="true"] {
+  pointer-events: none;
+  color: var(--ui-metal);
+}
+
+/* ---- Sunucu hatası: formun üstünde, hata yazıyla ---- */
+.giris__sunucu-hata {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ui-bosluk-3);
+  padding: var(--ui-bosluk-3) var(--ui-bosluk-4);
+  color: var(--ui-hata);
+  background: var(--ui-kagit);
+  border: var(--ui-odak-kalin) solid var(--ui-hata);
+  border-radius: var(--ui-kose);
+}
+.giris__sunucu-hata p {
+  margin: 0;
+}
+
+/* ---- Odak: çift halka, her zeminde görünür ---- */
+.giris :is(input, button):focus-visible {
+  outline: var(--ui-odak-kalin) solid var(--ui-odak);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--ui-odak-kalin) + 2px) var(--ui-kagit);
+}
+
+/* ---- İmza: yalnız geniş ---- */
+.giris__imza {
+  display: none;
+}
+
+/* ---- Geniş: görsel tam alan, yazı sol sakin alanda ---- */
+@media (min-width: 768px) {
+  .giris {
+    justify-content: center;
+    align-items: flex-start;
+    padding: var(--ui-bosluk-7);
+    gap: var(--ui-bosluk-5);
+  }
+  .giris__resim {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    z-index: 0;
+  }
+  .giris__resim img {
+    object-position: right center;
+  }
+  /* Sol yumuşak gradyan: yazı ve form alanının arkası; kutu değil, kenarı olmayan geçiş. */
+  .giris__resim::after {
+    inset: 0;
+    height: auto;
+    background: linear-gradient(to right, rgb(var(--ui-kagit-rgb) / 0.95) 0, rgb(var(--ui-kagit-rgb) / 0.92) 560px, rgb(var(--ui-kagit-rgb) / 0) 760px);
+  }
+  .giris__baslik,
+  .giris__form,
+  .giris__imza {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--ui-okuma-genislik);
+  }
+  .giris__baslik {
+    top: auto;
+    left: auto;
+    right: auto;
+    height: auto;
+    padding: 0;
+  }
+  .giris__form {
+    padding: 0;
+    background: none;
+  }
+  .giris__motto {
+    font-size: var(--ui-yazi-m);
+  }
+  .giris__imza {
+    display: block;
+    margin: 0;
+    font-size: var(--ui-yazi-xs);
+    color: var(--ui-metal);
+    text-shadow: var(--ui-golge-yazi);
+  }
+}
+
+/* Çok alçak geniş pencerelerde kart kaydırılabilir kalır, taşma yatayda olmaz. */
+@media (min-width: 768px) and (max-height: 640px) {
+  .giris {
+    padding-block: var(--ui-bosluk-5);
+    gap: var(--ui-bosluk-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .giris__ana,
+  .giris__ikincil,
+  .giris__baglanti {
+    transition: none;
+  }
+  .giris__ana:active {
+    transform: none;
+  }
+}

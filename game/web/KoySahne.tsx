@@ -1,45 +1,19 @@
 // Köy sahnesi ve bina paneli (KAON-0022, docs/koy-ekrani.md). Sayılar sunucunun kuralından ve saf işlevlerden gelir.
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { koyTarlasi, type AkisKoy, type AkisYapi, type Kaynak, type KaynakDurumu } from "../server/akis/akis.ts";
 import type { AkisKurali } from "../server/akis/sayilar.ts";
 import type { Parca } from "../server/kural/kural.ts";
 import { birlikEksik } from "../server/akis/akis.ts";
-import { binaSvg, evGorunum, EV_FIGUR_ENCOK, gunlukHiz, yapiBedeli, yapimKalan, yuvaSeviye, yuvaYapimda, YUVALAR, type Kalan, type Yuva } from "./akisSaf.ts";
+import { evGorunum, gunlukHiz, yapiBedeli, yapimKalan, yuvaSeviye, yuvaYapimda, YUVALAR, type Kalan, type Yuva } from "./akisSaf.ts";
 import { adi, t } from "./metin.ts";
-import iscHam from "./gorsel/isci/isci.svg?raw";
 import "./izometrik.css";
-import { BIRIM_PX, VARSAYILAN_1X, binaRender, isciRender, zeminRender } from "./render.ts";
-import depoHam from "./gorsel/bina/bina-depo.svg?raw";
-import ambarHam from "./gorsel/bina/bina-ambar.svg?raw";
-import evHam from "./gorsel/bina/bina-ev.svg?raw";
-import demirhaneHam from "./gorsel/bina/bina-demirhane.svg?raw";
-import sarachaneHam from "./gorsel/bina/bina-sarachane.svg?raw";
-import tarlaHam from "./gorsel/bina/bina-tarla.svg?raw";
-import ormanHam from "./gorsel/bina/bina-orman.svg?raw";
-import ocakHam from "./gorsel/bina/bina-ocak.svg?raw";
-import agilHam from "./gorsel/bina/bina-agil.svg?raw";
+import { binaRender, isciRender } from "./render.ts";
+import { yerlesim } from "./yerlesim.ts";
 
-const BINA: Record<Yuva, string> = {
-  ev: evHam, depo: depoHam, ambar: ambarHam, demirhane: demirhaneHam, sarachane: sarachaneHam,
-  tarla: tarlaHam, orman: ormanHam, ocak: ocakHam, agil: agilHam,
-};
-// İzometrik 2:1 ızgara (3x3). Birim: karo genişliği 2, yüksekliği 1; sahne 6 x 5.4 birim.
-// Yuva i, satır i/3 ve sütun i%3 hücresine oturur; hücre merkezi binanın taban ortasıdır.
-const SAHNE_GEN = 6;
-const SAHNE_YUK = 5.4;
-const ILK_Y = 2.8;
-// Bina kutusu render'ın kendi boyutundan gelir (render.ts: gen/yuk, 40 px = 1 birim); düşüş SVG'si 128x160 ile aynı kutuyu kullanır.
-const DUSUS_GEN = VARSAYILAN_1X[0] / BIRIM_PX;
-const DUSUS_YUK = VARSAYILAN_1X[1] / BIRIM_PX;
-const hucre = (i: number) => {
-  const c = i % 3, r = Math.floor(i / 3);
-  return { x: 3 + (c - r), y: ILK_Y + (c + r) * 0.5, derinlik: c + r };
-};
-const yuzdeX = (b: number) => `${(b / SAHNE_GEN) * 100}%`;
-const yuzdeY = (b: number) => `${(b / SAHNE_YUK) * 100}%`;
 const SAYAC_MS = 750;
 const URETEN: Partial<Record<Yuva, Kaynak>> = { orman: "odun", ocak: "demir", agil: "deri", tarla: "yiyecek" };
-const ISCI_ENCOK = 5;
+const ISCI_ENCOK = 3;
+const ISCI_PX = 18;
 type Is = "yapi" | "orman" | "ocak" | "agil" | "demirhane" | "sarachane";
 
 export type Eylem = {
@@ -72,8 +46,8 @@ const yapiYuvasi = (k: AkisKoy): Yuva => (k.plan.yapiListe[0] as Yuva | undefine
 
 export function KoySahne(p: Props) {
   const { k, kaynaklar, kural, hiz, secili, sec } = p;
-  const [aktif, setAktif] = useState(0);
-  const slot = useRef<Array<HTMLButtonElement | null>>([]);
+  const [aktif, setAktif] = useState<Yuva>("ev");
+  const slot = useRef<Partial<Record<Yuva, HTMLButtonElement | null>>>({});
   const kalan = yapimKalan(k, kural, hiz);
   const ev = evGorunum(k, kural);
   const gorSev = (y: Yuva): number => (y === "ev" ? ev.seviye : yuvaSeviye(k, y));
@@ -95,14 +69,33 @@ export function KoySahne(p: Props) {
       onceki.current[y] = s;
     }
   });
-  const zemin = zeminRender();
 
-  const git = (i: number) => { const n = (i + YUVALAR.length) % YUVALAR.length; setAktif(n); slot.current[n]?.focus(); };
+  // Sahne genişliği ölçülür; yerleşim piksel cinsinden saf işlevden gelir (yerlesim.ts). Zoom ve yön değişimi de ResizeObserver'dan geçer.
+  const sahneEl = useRef<HTMLDivElement>(null);
+  const [sahneGen, setSahneGen] = useState(360);
+  useLayoutEffect(() => {
+    const e = sahneEl.current;
+    if (!e) return;
+    const ol = () => setSahneGen(Math.floor(e.clientWidth) || 360);
+    ol();
+    const ro = new ResizeObserver(ol);
+    ro.observe(e);
+    return () => ro.disconnect();
+  }, []);
+  const yer = yerlesim(sahneGen, YUVALAR.length);
+
+  // Sahnede yalnız kurulmuş ya da yapımda olan bina durur; kalanlar "Kurulabilir" satırındadır.
+  const kurulu = (y: Yuva) => yuvaSeviye(k, y) > 0 || yuvaYapimda(k, y);
+  const gorunen = YUVALAR.filter(kurulu);
+  const kurulabilir = YUVALAR.filter((y) => !kurulu(y));
+  const aktifYuva = gorunen.includes(aktif) ? aktif : gorunen[0];
+
+  const git = (i: number) => { const n = (i + gorunen.length) % gorunen.length; const y = gorunen[n] as Yuva; setAktif(y); slot.current[y]?.focus(); };
   const tus = (e: KeyboardEvent, i: number) => {
-    const harita: Record<string, number> = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: YUVALAR.length - 1 };
+    const harita: Record<string, number> = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: gorunen.length - 1 };
     if (e.key in harita) { e.preventDefault(); git(harita[e.key] as number); }
   };
-  const kapat = () => { const y = secili; sec(null); if (y) slot.current[YUVALAR.indexOf(y)]?.focus(); };
+  const kapat = () => { const y = secili; sec(null); if (y) slot.current[y]?.focus(); };
 
   const yuvaAdi = (y: Yuva): string => {
     const s = yuvaSeviye(k, y);
@@ -122,78 +115,58 @@ export function KoySahne(p: Props) {
     <div className={`sahne-yer${secili ? " panel-acik" : ""}`}>
       <div className="sahne-kutu">
         <div
-          className="sahne" role="group" aria-label={t("sahne.sahne_ad")}
-          style={{ aspectRatio: `${SAHNE_GEN} / ${SAHNE_YUK}` }}
+          ref={sahneEl} className="sahne" role="group" aria-label={t("sahne.sahne_ad")}
+          style={{ height: yer.yuk }}
         >
-          <div className="sahne-zemin" aria-hidden="true">
-            {YUVALAR.map((y, i) => {
-              const h = hucre(i);
-              return (
-                <span key={y} className="karo" style={{ left: yuzdeX(h.x - 1), top: yuzdeY(h.y - 0.5), width: yuzdeX(2), height: yuzdeY(1) }}>
-                  {zemin && <img src={zemin.src} srcSet={zemin.srcSet} alt="" draggable={false} />}
-                </span>
-              );
-            })}
-          </div>
-          {YUVALAR.map((y, i) => {
-            const h = hucre(i);
+          {gorunen.map((y, i) => {
+            const n = YUVALAR.indexOf(y);
+            const kap = yer.kap[n] as ReturnType<typeof yerlesim>["kap"][number];
+            const gv = yer.govde[n] as typeof kap;
             const s = yuvaSeviye(k, y);
             const yapimda = yuvaYapimda(k, y);
             const ilk = k.plan.yapiListe[0] === y;
             const sayi = isciSayisi(k, y) + (yapiYuvasi(k) === y ? k.plan.yapi : 0) + (y === "ev" ? ev.figur : 0);
             const gorSeviye = gorSev(y);
-            const figurEncok = y === "ev" ? EV_FIGUR_ENCOK : ISCI_ENCOK;
-            const r = (s > 0 || yapimda) ? binaRender(y, k.irk, Math.max(1, gorSeviye)) : null;
+            const r = binaRender(y, k.irk, Math.max(1, gorSeviye));
             const isci = isciRender(k.irk);
-            const dolulukKaynak = y === "depo" ? "odun" : y === "ambar" ? "yiyecek" : null;
-            const doluluk = dolulukKaynak ? kaynaklar[dolulukKaynak] : null;
-            const tx = r?.tabanX ?? 0.5, ty = r?.tabanY ?? 1;
-            const bg = r?.gen ?? DUSUS_GEN, by = r?.yuk ?? DUSUS_YUK;
+            const duruyor = s > 0 && URETEN[y] !== undefined && kaynaklar[URETEN[y] as Kaynak].duruyor;
+            const durum = ilk && kalan ? (kalan.tur === "sure" ? t("sahne.rozet_sn", { sn: kalan.sn }) : kalanMetni(kalan)) : duruyor ? t("sahne.etiket_duruyor") : "";
             return (
               <button
-                key={y} type="button" ref={(e) => { slot.current[i] = e; }}
-                className={`yuva-dugme${zipla === y ? " ziplama" : ""}${yapimda ? " yapimda" : ""}${s === 0 && !yapimda ? " bos" : ""}`}
+                key={y} type="button" ref={(e) => { slot.current[y] = e; }}
+                className={`yuva-dugme${zipla === y ? " ziplama" : ""}${yapimda ? " yapimda" : ""}`}
                 data-yuva={y} data-render={r ? "var" : "yok"} aria-label={yuvaAdi(y)} aria-expanded={secili === y}
-                tabIndex={i === aktif ? 0 : -1}
-                style={{
-                  left: yuzdeX(h.x - tx * bg), top: yuzdeY(h.y - ty * by), width: yuzdeX(bg), height: yuzdeY(by),
-                  zIndex: h.derinlik + 1,
-                }}
-                onFocus={() => setAktif(i)} onKeyDown={(e) => tus(e, i)} onClick={() => sec(y)}
+                tabIndex={y === aktifYuva ? 0 : -1}
+                style={{ left: kap.x, top: kap.y, width: kap.gen, height: kap.yuk }}
+                onFocus={() => setAktif(y)} onKeyDown={(e) => tus(e, i)} onClick={() => sec(y)}
               >
-                {r ? (
-                  <span className="bina-yer" aria-hidden="true">
-                    <img src={r.src} srcSet={r.srcSet} alt="" draggable={false} />
-                  </span>
-                ) : (
-                  <span className="bina-yer" aria-hidden="true" dangerouslySetInnerHTML={{ __html: binaSvg(BINA[y], gorSeviye, yapimda) }} />
-                )}
-                {yapimda && ilk && (
-                  <span className="yapim-cubuk" aria-hidden="true" title={t("sahne.yapim_ilerleme")} style={{ ["--oran" as string]: ilerleme }} />
-                )}
-                {doluluk && dolulukKaynak && s > 0 && (
-                  <span className="doluluk-rozet" aria-hidden="true" data-dolu={String(doluluk.dolu)}>
-                    <svg className="kaynak-simge"><use href={`#k-${dolulukKaynak}`} /></svg>
-                    <span className="doluluk" style={{ ["--oran" as string]: doluluk.kapasite ? doluluk.ekran / doluluk.kapasite : 0 }} />
-                  </span>
-                )}
-                <span className="yuva-yazi" aria-hidden="true">{adi(y)} {s > 0 ? s : ""}</span>
-                {s === 0 && !k.plan.yapiListe.includes(y as AkisYapi) && <span className="rozet" aria-hidden="true">{t("sahne.rozet_kurulabilir")}</span>}
-                {ilk && kalan && <span className="rozet" aria-hidden="true">{kalan.tur === "sure" ? t("sahne.rozet_sn", { sn: kalan.sn }) : kalanMetni(kalan)}</span>}
-                {s > 0 && URETEN[y] && kaynaklar[URETEN[y] as Kaynak].duruyor && <span className="rozet dolu" aria-hidden="true">{t("sahne.rozet_dolu")}</span>}
-                {sayi > 0 && (
-                  <span className="isciler" aria-hidden="true">
-                    {Array.from({ length: Math.min(sayi, figurEncok) }, (_, j) => (isci
-                      ? <span key={j} className="isci-yer"><img src={isci.src} srcSet={isci.srcSet} alt="" draggable={false} /></span>
-                      : <span key={j} className="isci-yer" dangerouslySetInnerHTML={{ __html: iscHam.replace("<svg ", `<svg data-durum="${y === yapiYuvasi(k) && k.plan.yapiListe.length === 0 ? "bos" : "is"}" `) }} />
-                    ))}
-                    {sayi > figurEncok && <span className="isci-sayi">×{sayi}</span>}
-                  </span>
-                )}
+                <span className="bina-yer" aria-hidden="true" style={{ left: gv.x - kap.x, top: 0, width: gv.gen, height: gv.yuk }}>
+                  {r && <img src={r.src} srcSet={r.srcSetW} sizes={`${gv.gen}px`} alt="" draggable={false} />}
+                  {sayi > 0 && isci && (
+                    <span className="isciler">
+                      {Array.from({ length: Math.min(sayi, ISCI_ENCOK) }, (_, j) => (
+                        <span key={j} className="isci-yer"><img src={isci.src} srcSet={isci.srcSet} width={ISCI_PX} alt="" draggable={false} /></span>
+                      ))}
+                    </span>
+                  )}
+                </span>
+                <span className="etiket" aria-hidden="true" style={{ top: gv.yuk, height: yer.etiket[n]?.yuk }}>
+                  <span className="etiket-ad">{adi(y)} {s > 0 ? s : ""}</span>
+                  <span className="etiket-durum">{durum}</span>
+                  {yapimda && ilk && kalan?.tur === "sure" && <span className="yapim-cubuk" style={{ ["--oran" as string]: ilerleme }} />}
+                </span>
               </button>
             );
           })}
         </div>
+        {kurulabilir.length > 0 && (
+          <p className="kurulabilir">
+            <span>{t("sahne.kurulabilir_satir")}</span>
+            {kurulabilir.map((y) => (
+              <button key={y} type="button" ref={(e) => { slot.current[y] = e; }} aria-label={yuvaAdi(y)} aria-expanded={secili === y} onClick={() => sec(y)}>{adi(y)}</button>
+            ))}
+          </p>
+        )}
       </div>
       {secili && <Panel {...p} yuva={secili} kapat={kapat} />}
     </div>

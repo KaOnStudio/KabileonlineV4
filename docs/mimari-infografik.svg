@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 780" width="100%" role="img" aria-labelledby="bsl aciklama" lang="tr">
+  <title id="bsl">Kabile Online sunucu mimarisi: tek sayfa özet</title>
+  <desc id="aciklama">Oyuncunun tarayıcısı komutu API'ye gönderir (1). API komutu PostgreSQL gelen kutusuna yazar (2). Gelen kutusu, NOTIFY girdi ile tek yazıcıyı uyandırır (3). Tek yazıcı, zamanlı olay tablosundan vakti gelen olayı da alır (4), durumu ve olayı PostgreSQL'e yazar (5). Giden kutusu aynı işlemde dolar (6). Yayımlanan olaylar RabbitMQ'ya gider (7), WebSocket geçidine dağıtılır (8) ve oyuncuya ince bildirim olarak iletilir (9). Altta işletme ekibi işletme katmanı tam genişlikte durur. Eşzamanlı oklar düz çizgi, eşzamansız oklar kesik çizgidir. Hedef 500 eşzamanlı oyuncu, sayılar tahmindir.</desc>
+
+  <defs>
+    <marker id="uc-dolu" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2a2118"/>
+    </marker>
+    <marker id="uc-acik" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#2a2118" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <symbol id="ik-ekran" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13"/><path d="M8 21 H16"/></symbol>
+    <symbol id="ik-api" viewBox="0 0 24 24"><path d="M3 8 H19 M15 4 L19 8 L15 12 M21 16 H5 M9 12 L5 16 L9 20"/></symbol>
+    <symbol id="ik-tepsi" viewBox="0 0 24 24"><path d="M3 5 V19 H21 V5 M7 10 H17 M7 15 H17"/></symbol>
+    <symbol id="ik-yazici" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#2a2118"/></symbol>
+    <symbol id="ik-silindir" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6 V18 A8 3 0 0 0 20 18 V6"/></symbol>
+    <symbol id="ik-saat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6 V12 H17"/></symbol>
+    <symbol id="ik-giden" viewBox="0 0 24 24"><path d="M12 12 V3 M8 7 L12 3 L16 7 M4 14 V20 H20 V14"/></symbol>
+    <symbol id="ik-kuyruk" viewBox="0 0 24 24"><path d="M3 5 H21 M3 19 H21"/><path d="M12 8 L7 16 H17 z"/></symbol>
+    <symbol id="ik-yay" viewBox="0 0 24 24"><path d="M8 6 A8 8 0 0 1 8 18 M15 3 A12 12 0 0 1 15 21"/></symbol>
+    <symbol id="ik-katman" viewBox="0 0 24 24"><path d="M3 6 H21 M3 12 H21 M3 18 H21"/></symbol>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="780" fill="#fffdf8"/>
+
+  <g font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#2a2118">
+
+    <!-- Başlık -->
+    <text x="40" y="40" font-size="28" font-weight="bold">Kabile Online: sunucu mimarisi</text>
+    <text x="1200" y="40" text-anchor="end">KAON · KAON-0031</text>
+    <text x="40" y="62">Tek VPS, docker compose. Hedef: 500 eşzamanlı oyuncu; yerel yük denemesi geçti, VPS'te yineleme bekliyor. Sayılar tahmindir.</text>
+    <text x="40" y="80">Bağlantı havuzu tavanı: api 30, isci 15, gecit 5; PostgreSQL max_connections 100.</text>
+
+    <!-- Üst sol: akış adımları -->
+    <text x="40" y="108" font-size="18" font-weight="bold">Akış adımları</text>
+    <text x="40" y="130">1. komut gönderir (HTTPS)</text>
+    <text x="40" y="148">2. gelen kutusuna yazar</text>
+    <text x="40" y="166">3. uyandırır (NOTIFY girdi)</text>
+    <text x="40" y="184">4. vakti gelen olayı verir</text>
+    <text x="40" y="202">5. durum ve olayı yazar</text>
+    <text x="262" y="130">6. giden kutusu aynı işlemde</text>
+    <text x="262" y="148">7. yayımlar (yayıncı onayıyla)</text>
+    <text x="262" y="166">8. dağıtır</text>
+    <text x="262" y="184">9. bildirim iletir (WebSocket)</text>
+
+    <!-- Üst sağ: ana kararlar -->
+    <text x="890" y="108" font-size="18" font-weight="bold">Ana kararlar (ADR no)</text>
+    <text x="890" y="130">0001 Sunucu .NET, istemci React</text>
+    <text x="890" y="148">0002 PostgreSQL tek gerçek kaynak</text>
+    <text x="890" y="166">0003 RabbitMQ yalnız dağıtır</text>
+    <text x="890" y="184">0004 Redis ilk sürümde yok</text>
+    <text x="890" y="202">0005 Tek yazıcı, üç rol, tek ikili</text>
+
+    <!-- Oklar (kutulardan önce, uçlar kenarda biter) -->
+    <g fill="none" stroke="#2a2118" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M240 296 H278" marker-end="url(#uc-dolu)"/>
+      <path d="M480 296 H518" marker-end="url(#uc-dolu)"/>
+      <path d="M720 296 H758" stroke-dasharray="8 5" stroke-linecap="butt" marker-end="url(#uc-acik)"/>
+      <path d="M720 146 H860 V234" stroke-dasharray="8 5" stroke-linecap="butt" marker-end="url(#uc-acik)"/>
+      <path d="M960 296 H998" marker-end="url(#uc-dolu)"/>
+      <path d="M1100 356 V396"/>
+      <path d="M1000 456 H962" stroke-dasharray="8 5" stroke-linecap="butt" marker-end="url(#uc-acik)"/>
+      <path d="M760 456 H482" stroke-dasharray="8 5" stroke-linecap="butt" marker-end="url(#uc-acik)"/>
+      <path d="M280 456 H140 V358" stroke-dasharray="8 5" stroke-linecap="butt" marker-end="url(#uc-acik)"/>
+    </g>
+
+    <!-- Kutular -->
+    <!-- Oyuncu/istemci: dış sistem -->
+    <rect x="40" y="236" width="200" height="120" fill="#efe4d0" stroke="#2a2118" stroke-width="3"/>
+    <rect x="46" y="242" width="188" height="108" fill="none" stroke="#5b4b3a" stroke-width="1.5"/>
+    <use href="#ik-ekran" x="52" y="248" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
+    <text x="84" y="266">dış sistem</text>
+    <text x="56" y="302" font-size="18" font-weight="bold">Oyuncu / istemci</text>
+    <text x="56" y="324">planı gönderir</text>
+    <text x="56" y="342">sonucu yalnız gösterir</text>
+
+    <!-- API: işlem -->
+    <rect x="280" y="236" width="200" height="120" fill="#fffdf8" stroke="#2a2118" stroke-width="3"/>
+    <use href="#ik-api" x="292" y="248" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
+    <text x="324" y="266">işlem</text>
+    <text x="296" y="302" font-size="18" font-weight="bold">API</text>
+    <text x="296" y="324">komutu kabul eder</text>
+    <text x="296" y="342">durumu okur, yazmaz</text>
+
+    <!-- Gelen kutusu: mesajlaşma -->
+    <rect x="520" y="236" width="200" height="120" rx="60" fill="#f1d3b0" stroke="#2a2118" stroke-width="3"/>
+    <use href="#ik-tepsi" x="554" y="256" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
+    <text x="586" y="274">mesajlaşma</text>
+    <text x="620" y="304" font-size="18" font-weight="bold" text-anchor="middle">Gelen kutusu</text>
+    <text x="620" y="324" text-anchor="middle">PostgreSQL tablosu</text>
+    <text x="620" y="340" text-anchor="middle">istek kimliği tekil</text>
+
+    <!-- Tek yazıcı: işlem -->
+    <rect x="760" y="236" width="200" height="120" fill="#fffdf8" stroke="#2a2118" stroke-width="3"/>
+    <use href="#ik-yazici" x="772" y="248" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
+    <text x="804" y="266">işlem</text>
+    <text x="776" y="302" font-size="18" font-weight="bold">Tek yazıcı (isci)</text>
+    <text x="776" y="324">danışma kilidi tutar</text>
+    <text x="776" y="342">komut ve olayı işler</text>
+
+    <!-- PostgreSQL: kalıcı durum -->
+    <path d="M1000 250 a100 14 0 0 1 200 0 v92 a100 14 0 0 1 -200 0 z" fill="#cfe3e0" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M1000 250 a100 14 0 0 0 200 0" fill="none" stroke="#2a2118" stroke-width="3"/>
+    <use href="#ik-silindir" x="1012" y="264" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
+    <text x="1044" y="282">kalıcı durum</text>
+    <text x="1016" y="306" font-size="18" font-weight="bold">PostgreSQL</text>
+    <text x="1016" y="327">gerçeğin tek kaynağı</text>
+    <text x="1016" y="343">max_connections 100</text>
+
+    <!-- Zamanlı olaylar: işlem -->
+    <rect x="520" y="96" width="200" height="100" fill="#fffdf8" stroke="#2a2118" stroke-width="3"/>
+    <use href="#ik-saat" x="532" y="108" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
+    <text x="564" y="126">işlem</text>
+    <text x="536" y="154" font-size="18" font-weight="bold">Zamanlı olaylar</text>
+    <text x="536" y="174">olay tablosu satırı</text>
+    <text x="536" y="190">vakti gelince işlenir</text>
+
+    <!-- WebSocket geçidi: mesajlaşma -->
+    <rect x="280" y="396" width="200" height="120" rx="60" fill="#f1d3b0" stroke="#2a2118" stroke-width="3"/>
+    <use href="#ik-yay" x="314" y="416" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
+    <text x="346" y="434">mesajlaşma</text>
+    <text x="380" y="464" font-size="18" font-weight="bold" text-anchor="middle">WebSocket geçidi</text>
+    <text x="380" y="484" text-anchor="middle">gecit rolü, durumsuz</text>
+    <text x="380" y="500" text-anchor="middle">ince bildirim iletir</text>
+
+    <!-- RabbitMQ: mesajlaşma -->
+    <rect x="760" y="396" width="200" height="120" rx="60" fill="#f1d3b0" stroke="#2a2118" stroke-width="3"/>
+    <use href="#ik-kuyruk" x="794" y="416" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
+    <text x="826" y="434">mesajlaşma</text>
+    <text x="860" y="464" font-size="18" font-weight="bold" text-anchor="middle">RabbitMQ</text>
+    <text x="860" y="484" text-anchor="middle">işlenmiş olay dağıtımı</text>
+    <text x="860" y="500" text-anchor="middle">kritik yolda değil</text>
+
+    <!-- Giden kutusu: kalıcı durum -->
+    <path d="M1000 410 a100 14 0 0 1 200 0 v92 a100 14 0 0 1 -200 0 z" fill="#cfe3e0" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M1000 410 a100 14 0 0 0 200 0" fill="none" stroke="#2a2118" stroke-width="3"/>
+    <use href="#ik-giden" x="1012" y="424" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
+    <text x="1044" y="442">kalıcı durum</text>
+    <text x="1016" y="466" font-size="18" font-weight="bold">Giden kutusu</text>
+    <text x="1016" y="487">PostgreSQL tablosu</text>
+    <text x="1016" y="503">yayıncı onayıyla gider</text>
+
+    <!-- işletme ekibi şeridi: işlem -->
+    <rect x="40" y="580" width="1160" height="90" fill="#fffdf8" stroke="#2a2118" stroke-width="3"/>
+    <use href="#ik-katman" x="52" y="592" width="24" height="24" fill="none" stroke="#2a2118" stroke-width="2"/>
+    <text x="84" y="610">işlem</text>
+    <text x="56" y="642" font-size="18" font-weight="bold">işletme ekibi işletme katmanı</text>
+    <text x="56" y="661">makine, ters vekil, TLS, yedek, toplama, alarm, dağıtım; oyun kuralı içermez</text>
+
+    <!-- Numara daireleri -->
+    <g fill="#2a2118">
+      <circle cx="260" cy="270" r="12"/>
+      <circle cx="500" cy="270" r="12"/>
+      <circle cx="740" cy="270" r="12"/>
+      <circle cx="790" cy="120" r="12"/>
+      <circle cx="980" cy="270" r="12"/>
+      <circle cx="1124" cy="376" r="12"/>
+      <circle cx="980" cy="430" r="12"/>
+      <circle cx="620" cy="430" r="12"/>
+      <circle cx="210" cy="430" r="12"/>
+    </g>
+    <g fill="#fffdf8" font-weight="bold" text-anchor="middle">
+      <text x="260" y="275">1</text>
+      <text x="500" y="275">2</text>
+      <text x="740" y="275">3</text>
+      <text x="790" y="125">4</text>
+      <text x="980" y="275">5</text>
+      <text x="1124" y="381">6</text>
+      <text x="980" y="435">7</text>
+      <text x="620" y="435">8</text>
+      <text x="210" y="435">9</text>
+    </g>
+
+    <!-- Gösterge -->
+    <g stroke="#2a2118" stroke-width="2">
+      <rect x="40" y="702" width="32" height="20" fill="#fffdf8"/>
+      <path d="M200 706 a16 4 0 0 1 32 0 v12 a16 4 0 0 1 -32 0 z" fill="#cfe3e0" stroke-linejoin="round"/>
+      <rect x="400" y="702" width="32" height="20" rx="10" fill="#f1d3b0"/>
+      <rect x="580" y="702" width="32" height="20" fill="#efe4d0"/>
+    </g>
+    <rect x="583" y="705" width="26" height="14" fill="none" stroke="#5b4b3a" stroke-width="1.5"/>
+    <text x="80" y="717">işlem</text>
+    <text x="240" y="717">kalıcı durum</text>
+    <text x="440" y="717">mesajlaşma</text>
+    <text x="620" y="717">dış sistem</text>
+
+    <g fill="none" stroke="#2a2118" stroke-width="3" stroke-linejoin="round">
+      <path d="M40 738 H88" marker-end="url(#uc-dolu)"/>
+      <path d="M330 738 H378" stroke-dasharray="8 5" marker-end="url(#uc-acik)"/>
+      <path d="M600 738 H650"/>
+    </g>
+    <text x="100" y="743">eşzamanlı: yanıt beklenir</text>
+    <text x="390" y="743">eşzamansız: bekleme yok</text>
+    <text x="660" y="743">aynı işlem içinde</text>
+    <text x="800" y="743">Kaynak ve durumlar: mimari-hld.md, mimari-kararlar.md</text>
+  </g>
+</svg>

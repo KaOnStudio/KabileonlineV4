@@ -38,6 +38,7 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 | [iskelet-tarifi.md](iskelet-tarifi.md) | Yürüyen iskeletin .NET tarifi: proje yapısı, sabit sürümlü paketler, tablo şeması ve taşıma, tek yazıcı döngüsü, yer tutucu içerik, birim ve entegrasyon testleri, 500 eşzamanlı yük denemesi, uzmanın tam komut listesi, sıralı kalemler | KAON-0024 |
 | [sunucu-mimarisi-akislar.md](sunucu-mimarisi-akislar.md) | Öneri: kalıcı sunucu, bölüm 4-7: yedi akışın ortak yolu ve farkları, tutarlılık modeli (aynı anda varan saldırı, çift komut, giden kutusu, kapalı sunucu), WebSocket ve istemcide akan sayı, izleyen YZ'nin sınırı | KAON-0024 |
 | [sunucu-mimarisi-isletme.md](sunucu-mimarisi-isletme.md) | Öneri: kalıcı sunucu, bölüm 8-9: 1000'den 10000 oyuncuya büyüme ve darboğaz, log, metrik ve iz, yayın topolojisi, işletme ekibi'ya sayılı istek listesi | KAON-0024 |
+| [mimari.md](mimari.md) | Mimari doküman setinin giriş kapısı: özet, okuma rehberi (Patron, geliştirici, tasarımcı, işletme ekibi), çelişkiler. Parçaları: [mimari-hld.md](mimari-hld.md) (C4, sınırlar, topoloji), [mimari-kararlar.md](mimari-kararlar.md) (11 ADR tek tabloda, kaynak Patron kararı), [mimari-lld.md](mimari-lld.md) (.NET çözüm, sınıflar, hata/yeniden deneme), [mimari-akislar.md](mimari-akislar.md), [mimari-er.md](mimari-er.md), [mimari-sequence.md](mimari-sequence.md), [mimari-işletme ekibi.md](mimari-işletme ekibi.md), [mimari-infografik.svg](mimari-infografik.svg) | KAON-0031 |
 | [adr/](adr/) | Karar kayıtları: ADR-0001 sunucu dili .NET (kabul edildi), öneri olarak 0002 PostgreSQL, 0003 RabbitMQ, 0004 Redis (ilk sürümde yok), 0005 tek yazıcı ve roller, 0006 gelen ve giden kutusu, 0007 gerçek zaman ve akan sayı, 0008 izleyen YZ sınırı, 0009 gözlemlenebilirlik ve yayın, 0010 bölge başına yazıcı (ertelenmiş), 0011 veri erişimi Npgsql + Dapper | KAON-0024 |
 | [teknoloji-karari.md](teknoloji-karari.md) | Onaylı sunucu dili .NET (ADR-0001), istemci TypeScript/React; eski üç seçenek tarihçe; canlı oyunu emek yitirmeden değiştirme kuralları geçerli | KAON-0016, KAON-0024 |
 | [gorsel-dil.md](gorsel-dil.md) | Görsel dil: iki halkın biçim ve motif farkı, palet, kontrast tablosu, seviye kuralı, bilinen sınırlar; dosyalar `game/web/gorsel/` | KAON-0022 |
@@ -45,6 +46,7 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 | [gorsel-yon-teknik.md](gorsel-yon-teknik.md) | Öneri: 2B, izometrik 2.5B ve 3B'nin istemci katmanına, telefona, harita ölçeğine ve indirmeye etkisi; PixiJS ve Three.js'e geçiş eşikleri | KAON-0025 |
 | [gorsel-yon.md](gorsel-yon.md) | Öneri: 2B / izometrik 2.5B / 3B karşılaştırması ve tek tavsiye (vektör izometrik), tür örnekleri, altı üretim yöntemi tablosu, önerilen hat (parça setinden SVG), araçla seçenek; Patron onayı bekliyor | KAON-0025 |
 | [stil-rehberi.md](stil-rehberi.md) | Öneri: 2:1 dimetrik ızgara, palet ilkesi, ışık ve ton kuralı, halk ayrımı, arayüzle uyum, yapılmayacaklar, Demirhane örnek teslim tarifi, gorsel-dil ile çelişkiler | KAON-0025 |
+| [mimari-infografik-dil.md](mimari-infografik-dil.md) | Öneri: mimari infografiği için tuval, ızgara, tür renkleri, yazı, ok stili, simge, WCAG AA değerleri, yapılmayacaklar | KAON-0031 |
 | [varlik-kayit.md](varlik-kayit.md) | Varlık kaynak ve lisans kaydı: kurallar, şablon, `game/web/gorsel/` dosyaları (özgün, KAON), Blender render dosyaları (6 satır, 43 dosya), Blender araç kaydı, kütüphane lisans notları | KAON-0027 |
 | [uretim-plani.md](uretim-plani.md) | Öneri: Travian ve FoE çıtası altı ölçüt, SVG paftanın puanı, hat karşılaştırması (tavsiye Blender + Python), araç ve uzman girdisi; bölüm 8: ilk Blender render turunun puanı (6 ölçütün 6'sı en az 2) ve 6 maddelik düzeltme listesi | KAON-0027 |
 | [gelistirme-plani.md](gelistirme-plani.md) | Öneri: işletme ekibi sınırı, kod öncesi kararlar, prototipin kalemleri, sahipleri ve maliyeti | KAON-0016 |
@@ -79,6 +81,7 @@ Her belge için tek satır: yol, ne içerdiği, son güncelleyen direktif. Belge
 | [eski-surum-dongu-ve-ekonomi.md](eski-surum-dongu-ve-ekonomi.md) | Sürümler, döngü, ekonomi, binalar, birlikler, harita | KAON-0010 |
 | [eski-surum-savas-ve-etkilesim.md](eski-surum-savas-ve-etkilesim.md) | Savaş çözümü, etkileşim, korunacaklar ve eskiyenler | KAON-0010 |
 | [fark-analizi.md](fark-analizi.md) | Eski sürüm ile hedef arasındaki farklar, T1-T18 kararları | KAON-0010 |
+| [inceleme-KAON-0031-kural.md](inceleme-KAON-0031-kural.md), [inceleme-KAON-0031-oyuncu.md](inceleme-KAON-0031-oyuncu.md), [inceleme-KAON-0031-kod.md](inceleme-KAON-0031-kod.md) | Mimari setin kural, oyuncu ve kod incelemeleri; bulgular mimari belgelere işlendi | KAON-0031 |
 
 ## Yerini yenisi alanlar (kayıt için)
 
